@@ -1,0 +1,139 @@
+{#
+    Page d'exemple : le tableau de bord de l'application inventée — les chiffres du mois, ce qui
+    est en retard, et ce qui vient de se passer.
+#}
+{% extends '@DesignSystem/examples/base.html.twig' %}
+
+{% block current %}dashboard{% endblock %}
+{% block page_title %}{{ 'styleguide.example.page.dashboard'|trans({}, 'design_system') }}{% endblock %}
+
+{% block breadcrumb %}
+    <li><span aria-current="page">{{ 'styleguide.example.page.dashboard'|trans({}, 'design_system') }}</span></li>
+{% endblock %}
+
+{% block body %}
+    {# Le jour où l'application inventée est consultée : les retards se comptent depuis lui. #}
+    {% set today = date('2026-12-17') %}
+    {% set late = records|filter((item) => item.status == 'late')|sort((a, b) => a.due <=> b.due) %}
+    {% set activity = [
+        {who: 'Camille Laurent', initials: 'CL', hue: 2, what: 'a clos le dossier DOS-2026-124', when: 'il y a 12 minutes'},
+        {who: 'Yanis Morel', initials: 'YM', hue: 4, what: 'a ajouté une intervention chez Garage Lemoine', when: 'il y a 1 heure'},
+        {who: 'Inès Garnier', initials: 'IG', hue: 6, what: 'a envoyé le devis DEV-2026-088', when: 'hier à 17 h 40'},
+        {who: 'Yanis Morel', initials: 'YM', hue: 4, what: 'a ouvert le dossier DOS-2026-131', when: 'hier à 9 h 05'},
+    ] %}
+
+    <div class="app-stack">
+        <div>
+            <h1>{{ 'styleguide.example.dashboard.title'|trans({}, 'design_system') }}</h1>
+            <p class="app-muted">{{ 'styleguide.example.dashboard.intro'|trans({}, 'design_system') }}</p>
+        </div>
+
+        <div class="app-grid" data-cols="4">
+            <div class="app-stat" data-hue="1">
+                <span class="app-stat-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="22 12 16 12 14 15 10 15 8 12 2 12" />
+                    <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11" />
+                </svg></span>
+                <p class="app-stat-label">{{ 'styleguide.example.dashboard.open'|trans({}, 'design_system') }}</p>
+                <p class="app-stat-value">42</p>
+                <p class="app-stat-hint">{{ 'styleguide.example.dashboard.open_hint'|trans({}, 'design_system') }}</p>
+            </div>
+            <div class="app-stat" data-hue="4">
+                <span class="app-stat-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="m16 9-5.5 5.5L8 12" />
+                </svg></span>
+                <p class="app-stat-label">{{ 'styleguide.example.dashboard.closed'|trans({}, 'design_system') }}</p>
+                <p class="app-stat-value">87</p>
+                <p class="app-stat-hint">{{ 'styleguide.example.dashboard.closed_hint'|trans({}, 'design_system') }}</p>
+            </div>
+            <div class="app-stat" data-hue="5">
+                <span class="app-stat-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M17 15.5v1.7l1 .625" />
+                    <path d="M8.512 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v1.516" />
+                    <circle cx="17" cy="17" r="5" />
+                </svg></span>
+                <p class="app-stat-label">{{ 'styleguide.example.dashboard.delay'|trans({}, 'design_system') }}</p>
+                <p class="app-stat-value">2,4 j</p>
+                <p class="app-stat-hint">{{ 'styleguide.example.dashboard.delay_hint'|trans({}, 'design_system') }}</p>
+            </div>
+            <div class="app-stat" data-tone="danger">
+                <span class="app-stat-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+                    <path d="M12 9v4" />
+                    <path d="M12 17h.01" />
+                </svg></span>
+                <p class="app-stat-label">{{ 'styleguide.example.dashboard.late'|trans({}, 'design_system') }}</p>
+                <p class="app-stat-value">{{ late_count }}</p>
+                <p class="app-stat-hint">{{ 'styleguide.example.dashboard.late_hint'|trans({}, 'design_system') }}</p>
+            </div>
+        </div>
+
+        <div class="app-grid" data-cols="2">
+            <section class="app-card">
+                <div>
+                    <h2 class="app-card-title">{{ 'styleguide.example.dashboard.late_title'|trans({}, 'design_system') }}</h2>
+                    <p class="app-card-meta">{{ 'styleguide.example.dashboard.late_meta'|trans({}, 'design_system') }}</p>
+                </div>
+                <ul class="app-list">
+                    {% for item in late %}
+                        <li class="app-list-item">
+                            <div>
+                                <p class="app-list-title"><a href="{{ path('design_system_styleguide_example', {page: 'records', record: item.ref}) }}">{{ item.client }} — {{ item.subject }}</a></p>
+                                <p class="app-list-meta">{{ item.ref }} · {{ 'styleguide.example.due'|trans({}, 'design_system') }} {{ item.due|date('d/m/Y') }}</p>
+                            </div>
+                            <span class="app-badge" data-tone="danger">{{ 'styleguide.example.dashboard.late_days'|trans({'%days%': today.diff(date(item.due)).days}, 'design_system') }}</span>
+                        </li>
+                    {% endfor %}
+                </ul>
+                <div class="app-card-footer">
+                    <a class="app-btn" data-variant="subtle" data-size="sm" href="{{ path('design_system_styleguide_example', {page: 'records'}) }}">{{ 'styleguide.example.dashboard.see_all'|trans({}, 'design_system') }}</a>
+                </div>
+            </section>
+
+            <section class="app-card">
+                <div>
+                    <h2 class="app-card-title">{{ 'styleguide.example.dashboard.activity'|trans({}, 'design_system') }}</h2>
+                    <p class="app-card-meta">{{ 'styleguide.example.dashboard.activity_meta'|trans({}, 'design_system') }}</p>
+                </div>
+                <ul class="app-list">
+                    {% for entry in activity %}
+                        <li class="app-list-item">
+                            <div class="app-row">
+                                <span class="app-avatar" data-hue="{{ entry.hue }}" data-size="sm">{{ entry.initials }}</span>
+                                <div>
+                                    <p class="app-list-title">{{ entry.who }} {{ entry.what }}</p>
+                                    <p class="app-list-meta">{{ entry.when }}</p>
+                                </div>
+                            </div>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </section>
+        </div>
+
+        <section class="app-card">
+            <div>
+                <h2 class="app-card-title">{{ 'styleguide.example.dashboard.goals'|trans({}, 'design_system') }}</h2>
+                <p class="app-card-meta">{{ 'styleguide.example.dashboard.goals_meta'|trans({}, 'design_system') }}</p>
+            </div>
+            {# Chaque barre se remplit vers ce qu'on veut atteindre. Pour les retards, c'est donc la
+               marge qui reste qui se dessine, et non les retards déjà pris. #}
+            <div class="app-grid">
+                {% for goal in [
+                    {key: 'goal_closed', value: 87, max: 120, tone: 'success'},
+                    {key: 'goal_quotes', value: 14, max: 20, tone: 'accent'},
+                    {key: 'goal_late', value: 1, max: 4, tone: 'warning'},
+                ] %}
+                    {% set percent = (goal.value * 100 / goal.max)|round %}
+                    <div class="app-field">
+                        <span class="app-field-label" id="goal-{{ loop.index }}">{{ ('styleguide.example.dashboard.' ~ goal.key)|trans({}, 'design_system') }} — <span class="app-tabular-nums">{{ goal.value }} / {{ goal.max }}</span></span>
+                        <div class="app-progress" data-tone="{{ goal.tone }}" style="--app-progress: {{ percent }}%"
+                             role="progressbar" aria-labelledby="goal-{{ loop.index }}"
+                             aria-valuenow="{{ goal.value }}" aria-valuemin="0" aria-valuemax="{{ goal.max }}"></div>
+                    </div>
+                {% endfor %}
+            </div>
+        </section>
+    </div>
+{% endblock %}

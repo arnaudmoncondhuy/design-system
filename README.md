@@ -41,7 +41,7 @@ espacement, largeur de contenu, ordre d'empilement et durée sont des alias eux 
   déclarerait là-bas, sans reprendre une ligne du catalogue.
 - **`hidden` cache, quoi que porte l'élément.** L'attribut du HTML l'emporte sur le `display` que
   déclare un composant, sans quoi une alerte ou une carte cachée par le HTML resterait à l'écran.
-- **Le thème et le mode sont deux choix.** Le thème dit quelles couleurs — Indigo, Violet,
+- **Le thème et le mode sont deux choix.** Le thème dit quelles couleurs — Indigo, Registre,
   Contraste renforcé… —, le mode dit clair, sombre ou automatique. Un thème qui n'a pas le mode
   choisi cède la place, dans ce mode, au thème par défaut de l'application.
 - **Le thème est rendu par le serveur**, donc sans clignotement au chargement. Un seul cas pose
@@ -168,7 +168,7 @@ design_system:
 
     # Les palettes réellement proposées, dans l'ordre du menu. Absente : toutes, dans l'ordre
     # des feuilles, celles à contraste renforcé en dernier.
-    themes: ['indigo', 'violet', 'contrast']
+    themes: ['indigo', 'galet', 'contrast']
 
     # Le thème d'ouverture, tant que le visiteur n'en a choisi aucun.
     default_theme: indigo
@@ -282,13 +282,31 @@ numéros :
 <td class="app-tabular-nums">1 280,00 €</td>
 ```
 
+Dans un tableau, une colonne de nombres porte `data-numeric` sur son entête et sur ses cellules :
+elle s'aligne à droite, du côté des unités, avec des chiffres de même largeur. Empilé sur un
+téléphone, le tableau la remet à gauche, comme le reste de la ligne.
+
+```twig
+<th scope="col" data-numeric>Montant</th>
+…
+<td data-numeric>1 280,00 €</td>
+```
+
 Un lien téléphone, `<a href="tel:…">`, a d'office des chiffres de même largeur.
 
-La règle demande ces chiffres à la police, qui doit les avoir. La police du système et celle du
-thème Multicolore les ont ; celle du thème Magenta n'en connaît pas d'autres. Poppins, celle du
-thème Violet, n'en a pas : le thème lui prend ses chiffres dans « Poppins Figures », les dix
-chiffres de Poppins recentrés chacun sur la même largeur. Sous Violet, comme sous Magenta, tous
-les chiffres s'alignent donc, avec ou sans la classe.
+La règle demande ces chiffres à la police, qui doit les avoir : la police du système et celles
+des thèmes livrés les ont toutes.
+
+### Des blocs en grille
+
+`app-grid` range des blocs côte à côte, et les replie d'eux-mêmes quand la place manque. Sans
+attribut, chaque colonne garde au moins 15 rem. `data-cols="2"` ou `data-cols="4"` dit le nombre
+**maximal** de colonnes : jamais plus, même sur un grand écran. Sur un téléphone, `data-cols="2"`
+passe à une colonne, et `data-cols="4"` à deux sur deux.
+
+```twig
+<div class="app-grid" data-cols="4">…quatre statistiques…</div>
+```
 
 ### La densité
 
@@ -327,8 +345,9 @@ journal d'appels : le titre et l'action en haut, le reste dessous. La cellule ch
 | --- | --- |
 | `lead` | en tête de la première ligne, avant le titre : une icône, un repère |
 | `title` | la première ligne, en plus gros |
-| `aside` | à droite de la première ligne, pour l'action |
-| aucun | la seconde ligne, atténuée ; les cellules s'y suivent dans l'ordre de la page |
+| `aside` | à droite de la première ligne, pour l'action ou l'état |
+| `detail` | une ligne entière sous le titre, au corps du texte : ce qui précise le titre |
+| aucun | la dernière ligne, atténuée ; les cellules s'y suivent dans l'ordre de la page, et chacune passe à la ligne en entier plutôt que de se couper |
 
 Sur grand écran, une cellule `lead` est la colonne de tête : elle se serre contre le bord.
 
@@ -366,7 +385,13 @@ en a un, dans l'en-tête sinon. Le bloc `brand` est le même dans les deux cas.
 
 **Un lien porte son icône** en tête, collée telle quelle dans le `<a>`, et une étiquette en bout
 de ligne pour dire ce qui attend derrière lui — `<span class="app-badge" data-variant="solid"
-data-tone="danger">8</span>`.
+data-tone="danger">8</span>`. Ce que compte l'étiquette se dit en toutes lettres pour les
+lecteurs d'écran — `8<span class="app-sr-only"> en retard</span>` — et le menu replié le reprend
+dans l'infobulle du lien : « Dossiers — 8 en retard ».
+
+**Une entrée qu'on ne peut pas suivre** — une page fermée à ce compte — garde sa place : sans
+`href`, avec `aria-disabled="true"`, elle s'estompe et ne prend plus le clic. Il en va de même
+pour une ligne de `app-menu`.
 
 **Un groupe de liens se nomme** par un intertitre posé entre eux — `<span
 class="app-nav-heading">Standard</span>`. Un espace et un trait le détachent du groupe qui
@@ -443,9 +468,15 @@ Ce que le panneau sait faire, et qu'il ne faut pas réécrire :
 - **`app-dot`** sur le déclencheur dit qu'il y a du nouveau, sans dire combien. Le compte, quand
   il compte, s'écrit dans un `app-badge`.
 
-Le choix du thème et du mode se rend par défaut dans la barre, en deux menus côte à côte. Pour
-le poser dans son propre menu de compte, une application vide son emplacement et appelle le
-contrôle où elle veut — les deux menus ensemble, ou chacun sous sa propre étiquette :
+Le choix du thème et du mode se rend par défaut dans la barre, en deux menus côte à côte. Avec
+un menu latéral, sur un écran de moins de 60 em, il quitte la barre — qui garde ainsi une seule
+ligne — et s'affiche au bas du menu ☰, juste au-dessus du compte. C'est un choix qu'on fait
+rarement : la place qu'il prendrait en permanence revient au contenu.
+
+Sa vraie place, dans une application, est le menu du compte ou celui des réglages, comme le
+montrent les pages d'exemple. Pour l'y poser, une application vide son emplacement — ce qui le
+retire aussi du menu ☰ — et appelle le contrôle où elle veut, les deux menus ensemble ou chacun
+sous sa propre étiquette. Dans un `app-menu-panel`, les deux menus se partagent la ligne :
 
 ```twig
 {% block theme_picker %}{% endblock %}
@@ -475,7 +506,7 @@ menu latéral, s'il y en a un, l'emporte sur ce choix. La largeur de la colonne 
 
 ### Les comportements
 
-Six gestes que chaque application finit par écrire, et que le navigateur ne fait pas seul. Chacun
+Huit gestes que chaque application finit par écrire, et que le navigateur ne fait pas seul. Chacun
 s'enregistre sous le nom de son fichier, comme `menu` ou `dialog`.
 
 | Comportement | Ce qu'il fait | Où le poser |
@@ -486,6 +517,8 @@ s'enregistre sous le nom de son fichier, comme `menu` ou `dialog`.
 | `filter` | ne garde que les éléments qui contiennent les mots saisis | ce qui contient le champ et la liste |
 | `tabs` | n'affiche qu'un panneau à la fois | ce qui contient les onglets et les panneaux |
 | `confirm` | pose une question avant une action qui ne se rattrape pas | un formulaire ou un lien |
+| `unsaved` | prévient avant de quitter un formulaire dont les modifications ne sont pas enregistrées | le formulaire |
+| `copy` | copie un texte dans le presse-papiers, et le dit sur le bouton | le bouton, ou ce qui contient le bouton et le texte |
 
 ```twig
 {# Le bouton tourne pendant l'envoi ; la liste s'applique d'elle-même. #}
@@ -499,6 +532,23 @@ s'enregistre sous le nom de son fichier, comme `menu` ou `dialog`.
       data-confirm-question-value="{{ 'dossier.supprimer.question'|trans({'%nom%': dossier.nom}) }}">
     <button type="submit" class="app-btn" data-tone="danger">Supprimer</button>
 </form>
+
+{# Une question avant de quitter, si un champ a changé. La cible `notice` se montre tant qu'il y a
+   quelque chose à enregistrer. #}
+<form method="post" data-controller="unsaved">
+    <p class="app-alert" data-tone="warning" hidden data-unsaved-target="notice">Des modifications ne sont pas encore enregistrées.</p>
+    …
+</form>
+
+{# Copier : le bouton reste caché tant que le script ne l'a pas découvert. La coche remplace
+   l'icône un instant, et le libellé dit « Copié ». #}
+<button type="button" class="app-btn" data-variant="subtle" hidden
+        data-controller="copy" data-action="copy#copy" data-copy-text-value="{{ lien }}"
+        data-copy-done-value="{{ 'copy.done'|trans({}, 'design_system') }}">
+    <svg data-copy-target="icon" …>…</svg>
+    <svg data-copy-target="doneIcon" hidden …>…</svg>
+    <span data-copy-target="label" aria-live="polite">{{ 'copy.label'|trans({}, 'design_system') }}</span>
+</button>
 
 {# Rechargé chaque minute ; 15 secondes sans valeur. #}
 <turbo-frame id="etat" data-controller="autorefresh" data-autorefresh-interval-value="60000">…</turbo-frame>
@@ -523,6 +573,41 @@ s'enregistre sous le nom de son fichier, comme `menu` ou `dialog`.
 </div>
 ```
 
+Trois autres sont posés par le gabarit lui-même, une fois pour toute la page — il n'y a rien à
+brancher :
+
+- **La fenêtre de confirmation.** `confirm`, `unsaved` et l'attribut `data-turbo-confirm` de Turbo
+  posent leur question dans la même fenêtre, aux couleurs du thème, à la place de la boîte grise du
+  navigateur. Le bouton d'action reprend le nom et le ton du bouton qui a demandé — « Supprimer »,
+  en rouge — et le focus se pose d'abord sur « Annuler ». Échap, un clic à côté ou « Annuler »
+  ne déclenchent rien. Une page qui vide le bloc `confirm_dialog` retrouve la boîte du navigateur.
+- **Les infobulles.** Tout élément qui porte `data-tooltip="…"` reçoit une bulle au survol et au
+  focus du clavier ; `data-tooltip-side="end"` la pose à côté plutôt qu'au-dessus. Elle montre un
+  nom à l'œil, et ne remplace pas celui de l'élément : un bouton d'icône garde son libellé caché.
+  Le menu réduit s'en sert pour le nom de ses liens.
+- **Les messages lancés depuis la page.** Le cadre des messages éphémères est toujours là, caché
+  quand il est vide. Un script y ajoute un message sans rechargement :
+
+  ```js
+  window.dispatchEvent(new CustomEvent('flashes:show', { detail: { message: 'Lien copié.', tone: 'success' } }));
+  ```
+
+  Le message a la forme de ceux du serveur, et part seul s'il dit que tout va bien. Le cadre porte
+  l'identifiant `app-flashes` : c'est aussi la cible d'un flux Turbo qui en ajoute.
+
+La forme d'un contenu qui arrive se pose à sa place, dans le bloc qui le recevra, et ce bloc porte
+`aria-busy` : c'est lui que le lecteur d'écran annonce.
+
+```twig
+<div class="app-card" aria-busy="true">
+    <div aria-hidden="true">
+        <span class="app-skeleton" data-size="lg"></span>
+        <span class="app-skeleton"></span>
+        <span class="app-skeleton"></span>
+    </div>
+</div>
+```
+
 Ce qu'ils ne font pas, exprès :
 
 - **`busy` ne suit que les envois que Turbo conduit**, les seuls dont on sait quand ils finissent :
@@ -530,7 +615,11 @@ Ce qu'ils ne font pas, exprès :
   tourner pour toujours. Le bouton n'est pas désactivé — il ne serait plus transmis ;
 - **`autorefresh` attend** quand l'onglet est caché, qu'une fenêtre est ouverte, qu'un champ du
   cadre a le focus ou que le cadre charge déjà : un rechargement ne doit rien faire perdre ;
-- **`tabs` laisse tout affiché sans script**, et le lien saute au panneau.
+- **`tabs` laisse tout affiché sans script**, et le lien saute au panneau ;
+- **`unsaved` ne surveille que les champs qui ont un nom** — les seuls que le formulaire envoie —
+  et compare le contenu : une valeur remise comme elle était ne retient plus personne. Une
+  fermeture d'onglet ne montre que la boîte du navigateur, qui ne se personnalise pas ;
+- **une infobulle ne s'ouvre pas au toucher** : un appui déclenche déjà l'élément.
 
 **Le nom d'un comportement du paquet l'emporte sur celui d'une application** : StimulusBundle lit
 le dossier du paquet après celui de l'application, et le dernier lu gagne. Une application qui
@@ -627,16 +716,12 @@ une palette claire seulement, choisie en mode sombre, montre ce thème-là en so
   proposée sans jamais arriver au navigateur.
 - **Dans le paquet** — `public/themes/`, pour une palette qui appartient au design system
   lui-même. C'est là que vivent « contraste renforcé » (`contrast`, en sombre seulement), et trois
-  thèmes plus colorés, chacun en clair et en sombre : « violet » (`violet` — menu en aplat
-  violet, police Poppins), « magenta » (`magenta` — page en cours et boutons en dégradé, police
-  Nunito) et « multicolore » (`multicolor` — quatre couleurs vives, police Montserrat). Leurs
+  thèmes qui changent aussi l'allure des blocs, chacun en clair et en sombre : « registre »
+  (`registre` — une page de registre, sans cadre autour des blocs, titres en Source Serif 4),
+  « atelier » (`atelier` — des blocs serrés et des filets nets, police IBM Plex Sans) et « galet »
+  (`galet` — un menu qui flotte et des blocs arrondis, titres en Bricolage Grotesque). Leurs
   polices sont dans `public/fonts/`, avec leur licence (SIL Open Font License). Le thème de base,
   celui de `tokens.css`, s'appelle « Indigo » (`indigo`), en clair et en sombre.
-
-  Les chiffres de Poppins y ont leur propre fichier par graisse, `poppins-figures-<graisse>.woff2` :
-  un peu plus d'un kilo-octet chacun, sous la licence de Poppins. `tools/poppins_figures.py` les
-  produit depuis les graisses livrées, et dit comment le relancer — quand une graisse de Poppins
-  est ajoutée ou remplacée.
 
 `theme_stylesheets` couvre l'autre cas : une feuille que l'application sert **déjà** — sa
 `app.css`, par exemple — et où une palette est écrite au milieu d'autre chose. Le paquet l'y lit,

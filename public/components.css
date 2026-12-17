@@ -29,7 +29,7 @@
     justify-content: center;
     gap: var(--app-space-sm);
     padding: var(--app-space-md) var(--app-space-lg);
-    border: 1px solid transparent;
+    border: var(--app-line-width) solid transparent;
     border-radius: var(--app-radius-ui);
     font: inherit;
     font-size: var(--app-text);
@@ -172,14 +172,17 @@
     display: flex;
     flex-direction: column;
     gap: var(--app-space-md);
-    padding: var(--app-space-xl);
-    background: var(--app-surface);
-    border: 1px solid var(--app-card-line);
+    padding: var(--app-card-padding);
+    background: var(--app-card-bg);
+    border: var(--app-line-width) solid var(--app-card-line);
     border-radius: var(--app-radius);
     box-shadow: var(--app-card-shadow);
 }
 
+/* Une carte qui porte un ton le dit par son cadre : même là où la palette ôte le cadre et la
+   marge des cartes, elle garde de quoi ne pas coller son texte au trait. */
 .app-card[data-tone] {
+    padding: max(var(--app-card-padding), var(--app-space-lg));
     border-color: var(--app-tone);
 }
 
@@ -196,9 +199,10 @@
 
 .app-card-footer {
     display: flex;
+    flex-wrap: wrap;
     gap: var(--app-space-sm);
     padding-top: var(--app-space-md);
-    border-top: 1px solid var(--app-line);
+    border-top: var(--app-line-width) solid var(--app-line);
 }
 
 /* Carte cliquable : c'est la carte entière qui est le lien. */
@@ -222,7 +226,7 @@
     padding: var(--app-space-2xs) var(--app-space-md);
     /* Le filet est discret tant que le thème le veut discret ; sur une palette à contraste
        renforcé, où tous les fonds sont noirs, c'est lui qui redonne sa forme à l'étiquette. */
-    border: 1px solid var(--app-line);
+    border: var(--app-line-width) solid var(--app-line);
     border-radius: var(--app-radius-pill);
     font-size: var(--app-text-xs);
     font-weight: var(--app-weight-semibold);
@@ -299,8 +303,8 @@ fieldset.app-field {
    la mise en forme d'une ligne de saisie les déformerait. Ils ont leur composant plus bas. */
 .app-field :is(select, textarea, input:not([type="checkbox"], [type="radio"])) {
     width: 100%;
-    padding: var(--app-space-md);
-    border: 1px solid var(--app-line-control);
+    padding: var(--app-space-sm) var(--app-space-md);
+    border: var(--app-line-width) solid var(--app-line-control);
     border-radius: var(--app-radius-ui);
     font: inherit;
     color: var(--app-ink);
@@ -326,6 +330,22 @@ fieldset.app-field {
     min-height: var(--app-touch);
 }
 
+/* Une ligne de saisie a la hauteur d'un bouton : posés côte à côte, un champ et son bouton
+   s'alignent, et un champ de date ne dépasse pas ses voisins. Le texte invité reprend le gris
+   discret, mesuré sur ce fond, plutôt que celui du navigateur, qui varie et pâlit trop. */
+.app-field :is(select:not([multiple], [size]), input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"])) {
+    height: var(--app-touch);
+}
+
+.app-field textarea {
+    padding-block: var(--app-space-md);
+}
+
+.app-field :is(textarea, input)::placeholder {
+    color: var(--app-ink-muted);
+    opacity: 1;
+}
+
 /* Un champ qui annonce combien de caractères il porte n'a pas à prendre toute la ligne : un code
    à six chiffres dans un champ large se lit comme s'il en attendait trente. C'est `size` qui le
    dit, l'attribut que le navigateur emploie déjà pour cela, et lui qui fixe alors la largeur. */
@@ -334,8 +354,9 @@ fieldset.app-field {
     align-self: start;
 }
 
+/* Le champ garde le halo commun du focus clavier, mesuré sur la page : la bordure qui change de
+   teinte ne suffit pas à le voir. */
 .app-field :is(select, textarea, input:not([type="checkbox"], [type="radio"])):focus {
-    outline: none;
     border-color: var(--app-accent);
     box-shadow: var(--app-shadow-focus);
 }
@@ -393,13 +414,18 @@ fieldset.app-field {
     min-width: 0;
 }
 
+/* Le bouton garde sa largeur : c'est le champ qui cède la place, jamais le libellé de l'action. */
+.app-input-group > .app-btn {
+    flex: none;
+}
+
 .app-input-group > :is(input, select, .app-btn):not(:last-child) {
     border-top-right-radius: 0;
     border-bottom-right-radius: 0;
 }
 
 .app-input-group > :is(input, select, .app-btn):not(:first-child) {
-    margin-left: -1px;
+    margin-left: calc(-1 * var(--app-line-width));
     border-top-left-radius: 0;
     border-bottom-left-radius: 0;
 }
@@ -460,7 +486,7 @@ fieldset.app-field {
     width: 2.4em;
     height: 1.35em;
     appearance: none;
-    border: 1px solid var(--app-line-control);
+    border: var(--app-line-width) solid var(--app-line-control);
     border-radius: var(--app-radius-pill);
     background-color: var(--app-raised);
     background-image: radial-gradient(circle .45em at center, var(--app-line-control) 96%, transparent 100%);
@@ -498,7 +524,7 @@ fieldset.app-field {
     gap: var(--app-space-2xs);
     padding: var(--app-space-2xs);
     background: var(--app-raised);
-    border: 1px solid var(--app-line);
+    border: var(--app-line-width) solid var(--app-line);
     border-radius: var(--app-radius-ui);
 }
 
@@ -554,8 +580,8 @@ fieldset.app-field {
     position: relative;
     min-width: 0;
     overflow-x: auto;
-    background: var(--app-surface);
-    border: 1px solid var(--app-card-line);
+    background: var(--app-card-bg);
+    border: var(--app-line-width) solid var(--app-card-line);
     border-radius: var(--app-radius);
 }
 
@@ -568,7 +594,7 @@ fieldset.app-field {
 .app-table :is(th, td) {
     padding: var(--app-space-md) var(--app-space-lg);
     text-align: left;
-    border-bottom: 1px solid var(--app-line);
+    border-bottom: var(--app-line-width) solid var(--app-line);
 }
 
 /* L'entête porte du contenu, pas une mention accessoire : elle prend l'encre atténuée, et non
@@ -591,9 +617,21 @@ fieldset.app-field {
 }
 
 /* La ligne retenue se marque par `aria-selected`, que le lecteur d'écran annonce déjà. La
-   règle suit celle du survol : une ligne retenue le reste sous le pointeur. */
+   règle suit celle du survol : une ligne retenue le reste sous le pointeur. Le fond teinté
+   seul ressemblerait à une étiquette d'état ; le trait sur le bord gauche n'appartient qu'à la
+   ligne retenue. Il se pose sur la première cellule, seule à toucher ce bord. */
 .app-table tbody tr[aria-selected="true"] {
     background: var(--app-accent-soft);
+}
+
+.app-table tbody tr[aria-selected="true"] > :first-child {
+    box-shadow: inset 3px 0 0 var(--app-accent);
+}
+
+/* Sur la ligne retenue, une étiquette teintée de l'accent aurait le fond de la ligne et perdrait
+   sa forme : elle se pose sur la surface. */
+.app-table tbody tr[aria-selected="true"] .app-badge[data-tone] {
+    background: var(--app-surface);
 }
 
 /* La colonne des actions se serre contre le bord et ne se coupe jamais en deux lignes. */
@@ -601,6 +639,13 @@ fieldset.app-field {
     width: 1%;
     text-align: right;
     white-space: nowrap;
+}
+
+/* Une colonne de nombres se lit du côté des unités : alignés à droite, avec des chiffres de même
+   largeur, les montants se comparent d'un coup d'œil. L'entête suit sa colonne. */
+.app-table :is(th, td)[data-numeric] {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
 }
 
 /* La colonne de tête — une icône, un repère — se serre contre le bord et ne se coupe jamais. */
@@ -618,8 +663,14 @@ fieldset.app-field {
  *
  *   - `lead` : en tête de la première ligne, avant le titre — une icône, un repère ;
  *   - `title` : la première ligne, celle qu'on lit d'abord ;
- *   - `aside` : à droite de la première ligne, pour l'action ;
- *   - sans emplacement : la seconde ligne, atténuée, où les cellules se suivent.
+ *   - `aside` : à droite de la première ligne, pour l'action ou l'état ;
+ *   - `detail` : une ligne entière sous la première — ce qui décrit l'élément, sur plusieurs
+ *     lignes au besoin ;
+ *   - sans emplacement : la dernière ligne, atténuée, où les cellules se suivent sans se couper.
+ *
+ * Chaque ligne du tableau garde ainsi la même disposition, quelle que soit la longueur de ce
+ * qu'elle contient : une cellule passe à la ligne entière, et ne se coupe en son milieu que si
+ * elle est plus large que l'écran.
  *
  * Une longue liste reste ainsi lisible : une ligne en prend deux, et non une par colonne. Pour
  * garder l'étiquette de chaque colonne, `data-stack="labels"` pose une fiche à la place, où chaque
@@ -643,11 +694,20 @@ fieldset.app-field {
     }
 
     .app-table[data-stack] tbody tr {
-        border-bottom: 1px solid var(--app-line);
+        border-bottom: var(--app-line-width) solid var(--app-line);
     }
 
     .app-table[data-stack] tbody tr:last-child {
         border-bottom: 0;
+    }
+
+    /* Empilée, la ligne est une boîte : c'est elle qui touche le bord, et qui porte le trait. */
+    .app-table[data-stack] tbody tr[aria-selected="true"] {
+        box-shadow: inset 3px 0 0 var(--app-accent);
+    }
+
+    .app-table[data-stack] tbody tr[aria-selected="true"] > :first-child {
+        box-shadow: none;
     }
 
     /* Les lignes : le titre et l'action sur la première, le reste sur la seconde. Le filet de
@@ -668,14 +728,22 @@ fieldset.app-field {
     }
 
     .app-table[data-stack=""] tbody :is(th, td) {
-        order: 3;
+        order: 4;
+        flex: none;
         width: auto;
+        max-width: 100%;
         padding: 0;
         border-bottom: 0;
         text-align: left;
         white-space: normal;
         font-size: var(--app-text-sm);
         color: var(--app-ink-soft);
+    }
+
+    .app-table[data-stack=""] tbody :is(th, td)[data-slot="detail"] {
+        order: 3;
+        flex-basis: 100%;
+        font-size: var(--app-text);
     }
 
     .app-table[data-stack=""] tbody :is(th, td)[data-slot="lead"] {
@@ -808,12 +876,19 @@ fieldset.app-field {
     justify-content: space-between;
     gap: var(--app-space-md);
     padding: var(--app-space-md) 0;
-    border-bottom: 1px solid var(--app-line);
+    border-bottom: var(--app-line-width) solid var(--app-line);
 }
 
 /* Le premier et le dernier ne creusent pas l'écart que la carte a déjà posé. */
 .app-list-item:first-child {
     padding-top: 0;
+}
+
+/* Le texte de la ligne prend la place, et ce qui le suit — une étiquette, une action — reste à
+   sa droite tant que le texte garde une largeur lisible ; en deçà seulement, il passe dessous. */
+.app-list-item > :first-child:not(:only-child) {
+    flex: 1 1 12rem;
+    min-width: 0;
 }
 
 .app-list-item:last-child {
@@ -859,7 +934,7 @@ fieldset.app-field {
     align-items: center;
     gap: var(--app-space-sm);
     padding: var(--app-space-3xl) var(--app-space-xl);
-    border: 1px dashed var(--app-line-strong);
+    border: var(--app-line-width) dashed var(--app-line-strong);
     border-radius: var(--app-radius);
     text-align: center;
     color: var(--app-ink-muted);
@@ -891,9 +966,11 @@ fieldset.app-field {
     margin: 0;
 }
 
+/* La colonne des intitulés prend la largeur du plus long, sans dépasser 14 rem : dans un tiroir,
+   les valeurs gardent la place qui leur revient. */
 @media (min-width: 40em) {
     .app-dl {
-        grid-template-columns: minmax(6rem, 14rem) 1fr;
+        grid-template-columns: fit-content(14rem) 1fr;
     }
 }
 
@@ -904,9 +981,9 @@ fieldset.app-field {
     display: flex;
     flex-direction: column;
     gap: var(--app-space-xs);
-    padding: var(--app-space-xl);
-    background: var(--app-surface);
-    border: 1px solid var(--app-card-line);
+    padding: var(--app-card-padding);
+    background: var(--app-card-bg);
+    border: var(--app-line-width) solid var(--app-card-line);
     border-radius: var(--app-radius);
     box-shadow: var(--app-card-shadow);
 }
@@ -984,6 +1061,19 @@ fieldset.app-field {
     grid-column: 1 / -1;
 }
 
+/* Quatre statistiques côte à côte passent deux par deux sur un téléphone : la place manque alors
+   pour la pastille à gauche, et elle se pose au-dessus du libellé. */
+@media (max-width: 40em) {
+    .app-grid[data-cols="4"] > .app-stat:has(> .app-stat-icon) {
+        display: flex;
+        align-items: stretch;
+    }
+
+    .app-grid[data-cols="4"] > .app-stat:has(> .app-stat-icon) > .app-stat-icon {
+        align-self: flex-start;
+    }
+}
+
 /* ═══ Progression ══════════════════════════════════════════════════════════════════════ */
 
 /* L'avancement se pose sur l'instance : `style="--app-progress: 60%"`. Le rôle et les valeurs
@@ -991,7 +1081,7 @@ fieldset.app-field {
 .app-progress {
     overflow: hidden;
     height: var(--app-space-md);
-    border: 1px solid var(--app-line-control);
+    border: var(--app-line-width) solid var(--app-line-control);
     border-radius: var(--app-radius-pill);
     background: var(--app-raised);
 }
@@ -1048,7 +1138,7 @@ fieldset.app-field {
     flex: none;
     width: 1.9em;
     height: 1.9em;
-    border: 1px solid var(--app-line-control);
+    border: var(--app-line-width) solid var(--app-line-control);
     border-radius: var(--app-radius-pill);
     font-weight: var(--app-weight-bold);
 }
@@ -1062,7 +1152,7 @@ fieldset.app-field {
     content: "";
     flex: 1;
     min-width: var(--app-space-lg);
-    height: 1px;
+    height: var(--app-line-width);
     background: var(--app-line-strong);
 }
 
@@ -1096,8 +1186,8 @@ fieldset.app-field {
 /* Un `<details>` : le navigateur porte l'ouverture, la fermeture et l'annonce de l'état. Le
    même attribut `name` sur plusieurs d'entre eux n'en laisse qu'un ouvert à la fois. */
 .app-accordion {
-    background: var(--app-surface);
-    border: 1px solid var(--app-card-line);
+    background: var(--app-card-bg);
+    border: var(--app-line-width) solid var(--app-card-line);
     border-radius: var(--app-radius);
 }
 
@@ -1106,7 +1196,7 @@ fieldset.app-field {
     align-items: center;
     justify-content: space-between;
     gap: var(--app-space-sm);
-    padding: var(--app-space-lg) var(--app-space-xl);
+    padding: var(--app-space-lg) var(--app-card-padding);
     font-weight: var(--app-weight-semibold);
     cursor: pointer;
     list-style: none;
@@ -1133,7 +1223,7 @@ fieldset.app-field {
 }
 
 .app-accordion-body {
-    padding: 0 var(--app-space-xl) var(--app-space-xl);
+    padding: 0 var(--app-card-padding) var(--app-card-padding);
 }
 
 /* ═══ Modale ═══════════════════════════════════════════════════════════════════════════ */
@@ -1143,7 +1233,7 @@ fieldset.app-field {
 .app-modal {
     width: min(32rem, calc(100vw - var(--app-space-2xl)));
     padding: var(--app-space-xl);
-    border: 1px solid var(--app-line);
+    border: var(--app-line-width) solid var(--app-line);
     border-radius: var(--app-radius);
     background: var(--app-surface);
     color: var(--app-ink);
@@ -1167,6 +1257,134 @@ fieldset.app-field {
     justify-content: flex-end;
     gap: var(--app-space-sm);
     margin-top: var(--app-space-xl);
+}
+
+/* Une fenêtre qui porte un formulaire de plusieurs colonnes, ou un tableau. */
+.app-modal[data-size="lg"] {
+    width: min(48rem, calc(100vw - var(--app-space-2xl)));
+}
+
+/*
+ * Le tiroir : la même fenêtre, posée contre un bord de l'écran et sur toute sa hauteur. C'est la
+ * forme d'une fiche qu'on ouvre depuis une liste — on la lit sans perdre la liste de vue, et on la
+ * referme pour retrouver sa ligne. `data-side` dit de quel côté : `end`, le bord où se lit la fin
+ * d'une ligne, ou `start`. Sur un téléphone, le tiroir prend tout l'écran.
+ *
+ * Tout ce qu'une fenêtre sait faire, il le garde : `showModal()`, le voile, le piège au clavier,
+ * Échap, et la fermeture par un clic sur le voile que donne le comportement `dialog`.
+ */
+.app-modal[data-side] {
+    position: fixed;
+    inset-block: 0;
+    width: min(28rem, 100vw);
+    max-width: 100vw;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    overflow-y: auto;
+    border-radius: 0;
+}
+
+.app-modal[data-side][data-size="lg"] {
+    width: min(44rem, 100vw);
+}
+
+.app-modal[data-side="end"] {
+    inset-inline: auto 0;
+    border-block: 0;
+    border-inline-end: 0;
+    animation: app-drawer-from-end var(--app-speed-slow) var(--app-ease);
+}
+
+.app-modal[data-side="start"] {
+    inset-inline: 0 auto;
+    border-block: 0;
+    border-inline-start: 0;
+    animation: app-drawer-from-start var(--app-speed-slow) var(--app-ease);
+}
+
+/* Le pied d'un tiroir reste au bas de l'écran, quelle que soit la longueur de la fiche : c'est là
+   qu'on cherche le bouton qui enregistre. Une fiche courte le pousse en bas par la marge, une
+   longue le laisse collé au bord pendant qu'elle défile. La colonne n'est posée que sur le
+   tiroir ouvert : un dialogue fermé reste caché par le navigateur. */
+.app-modal[data-side][open] {
+    display: flex;
+    flex-direction: column;
+}
+
+.app-modal[data-side] > .app-modal-footer {
+    margin-top: auto;
+    position: sticky;
+    bottom: calc(-1 * var(--app-space-xl));
+    margin-inline: calc(-1 * var(--app-space-xl));
+    margin-bottom: calc(-1 * var(--app-space-xl));
+    padding: var(--app-space-lg) var(--app-space-xl);
+    border-top: var(--app-line-width) solid var(--app-line);
+    background: var(--app-surface);
+}
+
+@keyframes app-drawer-from-end {
+    from {
+        transform: translateX(100%);
+    }
+}
+
+@keyframes app-drawer-from-start {
+    from {
+        transform: translateX(-100%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .app-modal[data-side] {
+        animation: none;
+    }
+}
+
+/* ═══ Chargement ═══════════════════════════════════════════════════════════════════════ */
+
+/*
+ * La forme d'un contenu qui n'est pas encore arrivé : une ligne de texte grise, qui respire. Elle
+ * se pose à la place du contenu, dans le bloc qui le recevra, et ce bloc porte `aria-busy` : c'est
+ * lui que le lecteur d'écran annonce, la forme lui est cachée. Plusieurs lignes à la suite
+ * s'espacent comme un paragraphe, et la dernière s'arrête avant le bord, comme une phrase.
+ */
+.app-skeleton {
+    display: block;
+    height: 1em;
+    border-radius: var(--app-radius-ui);
+    background: var(--app-skeleton);
+    animation: app-skeleton-pulse 1.6s var(--app-ease) infinite;
+}
+
+.app-skeleton + .app-skeleton {
+    margin-top: var(--app-space-sm);
+}
+
+.app-skeleton:last-child:not(:first-child) {
+    width: 60%;
+}
+
+/* Un bloc entier : une image, un graphique, une carte qui se remplira. Le texte qui le suit s'en
+   écarte comme d'une image. */
+.app-skeleton[data-size="lg"] {
+    height: 8em;
+}
+
+.app-skeleton[data-size="lg"] + .app-skeleton {
+    margin-top: var(--app-space-lg);
+}
+
+@keyframes app-skeleton-pulse {
+    50% {
+        opacity: .55;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .app-skeleton {
+        animation: none;
+    }
 }
 
 /* ═══ Menu déroulant ═══════════════════════════════════════════════════════════════════ */
@@ -1203,7 +1421,7 @@ fieldset.app-field {
     padding: var(--app-space-xs);
     background: var(--app-surface);
     color: var(--app-ink);
-    border: 1px solid var(--app-line);
+    border: var(--app-line-width) solid var(--app-line);
     border-radius: var(--app-radius-ui);
     box-shadow: var(--app-shadow-pop);
 }
@@ -1269,7 +1487,7 @@ fieldset.app-field {
     justify-content: space-between;
     gap: var(--app-space-md);
     padding: var(--app-space-md);
-    border-bottom: 1px solid var(--app-line);
+    border-bottom: var(--app-line-width) solid var(--app-line);
 }
 
 /*
@@ -1385,13 +1603,15 @@ fieldset.app-field {
     gap: var(--app-space-sm);
     margin-bottom: var(--app-space-lg);
     padding-bottom: var(--app-space-sm);
-    border-bottom: 1px solid var(--app-line);
+    border-bottom: var(--app-line-width) solid var(--app-line);
 }
 
 /* ═══ Grilles ══════════════════════════════════════════════════════════════════════════ */
 
 /* Le nombre de colonnes est un plafond, pas une consigne : chaque colonne cesse de rétrécir
-   sous 15rem et la grille se replie d'elle-même. */
+   sous 15rem et la grille se replie d'elle-même. `data-cols` fixe ce plafond — jamais plus de
+   colonnes qu'il n'en dit, même sur un grand écran : chaque colonne garde au moins sa part de
+   la largeur. */
 .app-grid {
     display: grid;
     gap: var(--app-space-lg);
@@ -1399,17 +1619,20 @@ fieldset.app-field {
 }
 
 .app-grid[data-cols="2"] {
-    grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(max(min(20rem, 100%), calc((100% - var(--app-space-lg)) / 2)), 1fr));
 }
 
+/* Quatre chiffres se rangent en deux sur deux plutôt qu'en une colonne : sur un téléphone, une
+   colonne de quatre blocs repousse le dernier — souvent le plus urgent — sous le pli. */
 .app-grid[data-cols="4"] {
-    grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(max(min(11rem, calc(50% - var(--app-space-lg) / 2)), calc((100% - var(--app-space-lg) * 3) / 4)), 1fr));
 }
 
 /* ═══ Avatar ═══════════════════════════════════════════════════════════════════════════ */
 
 .app-avatar {
     display: inline-flex;
+    flex: none;
     align-items: center;
     justify-content: center;
     width: 2.25rem;
@@ -1514,6 +1737,14 @@ fieldset.app-field {
     color: var(--app-accent-ink);
 }
 
+/* Une entrée qu'on ne peut pas suivre — une page fermée à ce compte, ou pas encore construite —
+   garde sa place, s'estompe et ne prend plus le clic, comme un bouton désactivé. Sans `href`, le
+   lien n'est pas non plus atteignable au clavier. */
+:is(.app-nav-item, .app-menu-item)[aria-disabled="true"] {
+    opacity: .5;
+    pointer-events: none;
+}
+
 .app-nav-item > svg {
     flex: none;
 }
@@ -1528,7 +1759,7 @@ fieldset.app-field {
 .app-nav-heading {
     margin-top: var(--app-space-md);
     padding: var(--app-space-md) var(--app-space-md) var(--app-space-2xs);
-    border-top: 1px solid var(--app-line);
+    border-top: var(--app-line-width) solid var(--app-line);
     font-size: var(--app-text-xs);
     font-weight: var(--app-weight-semibold);
     letter-spacing: .06em;
@@ -1577,6 +1808,45 @@ fieldset.app-field {
 
 .app-sidebar .app-account:hover {
     background: var(--app-sidebar-hover);
+}
+
+/* Une destination de la barre d'onglets d'un téléphone : le dessin au-dessus, un nom court
+   dessous. La page courante se marque par `aria-current`, et la teinte se pose derrière le seul
+   dessin — c'est lui que l'œil cherche. */
+.app-tabbar-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--app-space-2xs);
+    min-height: var(--app-touch);
+    padding: var(--app-space-xs);
+    font-size: var(--app-text-xs);
+    font-weight: var(--app-weight-medium);
+    color: var(--app-ink-soft);
+    text-align: center;
+    text-decoration: none;
+}
+
+.app-tabbar-item:hover {
+    color: var(--app-ink);
+    text-decoration: none;
+}
+
+.app-tabbar-item > svg {
+    flex: none;
+    box-sizing: content-box;
+    padding: var(--app-space-2xs) var(--app-space-md);
+    border-radius: var(--app-radius-pill);
+}
+
+.app-tabbar-item[aria-current="page"] {
+    color: var(--app-accent-ink);
+    font-weight: var(--app-weight-semibold);
+}
+
+.app-tabbar-item[aria-current="page"] > svg {
+    background: var(--app-accent-soft);
 }
 
 /* ═══ Fil d'Ariane ═════════════════════════════════════════════════════════════════════ */
@@ -1631,7 +1901,7 @@ fieldset.app-field {
     min-width: 0;
     gap: var(--app-space-xs);
     overflow-x: auto;
-    box-shadow: inset 0 -1px var(--app-line);
+    box-shadow: inset 0 calc(-1 * var(--app-line-width)) var(--app-line);
 }
 
 /* Le trait est déjà réservé par les onglets au repos : porté par le seul onglet courant, il
@@ -1681,7 +1951,7 @@ fieldset.app-field {
     justify-content: center;
     min-width: 2.25rem;
     padding: var(--app-space-xs) var(--app-space-sm);
-    border: 1px solid transparent;
+    border: var(--app-line-width) solid transparent;
     border-radius: var(--app-radius-ui);
     font-size: var(--app-text);
     font-weight: var(--app-weight-medium);

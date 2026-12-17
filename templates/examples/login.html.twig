@@ -1,0 +1,49 @@
+{#
+    Page d'exemple : la connexion, seule au milieu de l'écran, sans menu. Le choix de la palette
+    reste dans la barre du haut, joignable avant même d'entrer.
+
+    Le formulaire s'envoie pour de bon, en POST : une adresse et un mot de passe mènent au tableau
+    de bord, un champ vide ou une adresse sans « @ » revient ici, avec un message sous le champ en cause.
+#}
+{% extends 'base.html.twig' %}
+
+{% set sent = app.request.request %}
+{# Un envoi refusé dit, au champ, ce qui manque. #}
+{% set email_invalid = refused and '@' not in sent.getString('email') %}
+{% set password_missing = refused and sent.getString('password') is empty %}
+
+{% block title %}{{ 'styleguide.example.login.title'|trans({}, 'design_system') }} — {{ 'styleguide.example.app'|trans({}, 'design_system') }}{% endblock %}
+
+{% block brand_label %}{{ 'styleguide.example.app'|trans({}, 'design_system') }}{% endblock %}
+
+{% block layout %}centered{% endblock %}
+
+{% block body %}
+    <form class="app-card" method="post" action="{{ path('design_system_styleguide_example', {page: 'login'}) }}" novalidate>
+        <div>
+            <h1>{{ 'styleguide.example.login.title'|trans({}, 'design_system') }}</h1>
+            <p class="app-muted">{{ 'styleguide.example.login.intro'|trans({}, 'design_system') }}</p>
+        </div>
+        <div class="app-field">
+            <label class="app-field-label" for="login-email">{{ 'styleguide.example.form.email'|trans({}, 'design_system') }}</label>
+            <input id="login-email" name="email" type="email" autocomplete="username" value="{{ sent.get('email', 'camille.laurent@example.org') }}"{% if email_invalid %} aria-invalid="true" aria-describedby="login-email-error" autofocus{% endif %}>
+            {% if email_invalid %}
+                <span class="app-field-error" id="login-email-error">{{ 'styleguide.form.error'|trans({}, 'design_system') }}</span>
+            {% endif %}
+        </div>
+        <div class="app-field">
+            <label class="app-field-label" for="login-password">{{ 'styleguide.example.login.password'|trans({}, 'design_system') }}</label>
+            <input id="login-password" name="password" type="password" autocomplete="current-password"{% if password_missing %} aria-invalid="true" aria-describedby="login-password-error"{% if not email_invalid %} autofocus{% endif %}{% endif %}>
+            {% if password_missing %}
+                <span class="app-field-error" id="login-password-error">{{ 'styleguide.example.login.password_missing'|trans({}, 'design_system') }}</span>
+            {% endif %}
+        </div>
+        <label class="app-check">
+            <input type="checkbox" name="remember" value="1" checked>
+            <span>{{ 'styleguide.example.login.remember'|trans({}, 'design_system') }}</span>
+        </label>
+        <div class="app-card-footer">
+            <button type="submit" class="app-btn" data-tone="accent">{{ 'styleguide.example.login.submit'|trans({}, 'design_system') }}</button>
+        </div>
+    </form>
+{% endblock %}

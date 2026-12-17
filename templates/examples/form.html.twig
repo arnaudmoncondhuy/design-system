@@ -1,0 +1,148 @@
+{#
+    Page d'exemple : la modification d'un dossier, en plusieurs blocs, et les boutons qui
+    enregistrent. La page s'ouvre sur le dossier tel qu'il est ; l'envoi revient sur elle, et dit
+    ce qui ne va pas — une adresse e-mail sans « @ » ni domaine — ou que tout est enregistré.
+#}
+{% extends '@DesignSystem/examples/base.html.twig' %}
+
+{% set query = app.request.query %}
+{% set sent = query.has('saved') %}
+{% set initial = {
+    client: record.client,
+    contact: record.contact,
+    email: record.email,
+    phone: record.phone,
+    subject: record.subject,
+    details: record.details ?? '',
+    owner: record.owner,
+    due: record.due,
+    amount: (record.amount ?? '')|replace({' €': ''}),
+    priority: 'normal',
+} %}
+{# Après un envoi, chaque champ reprend ce qui a été envoyé ; avant, ce que le dossier contient. #}
+{% set field = sent ? query.all : initial %}
+{% set email = field.email ?? '' %}
+{% set email_invalid = sent and not (email matches '/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/') %}
+
+{% block current %}records{% endblock %}
+{% block page_title %}{{ 'styleguide.example.page.form'|trans({}, 'design_system') }}{% endblock %}
+
+{% block breadcrumb %}
+    <li><a href="{{ path('design_system_styleguide_example', {page: 'records'}) }}">{{ 'styleguide.example.page.records'|trans({}, 'design_system') }}</a></li>
+    <li><span aria-current="page">{{ record.ref }}</span></li>
+{% endblock %}
+
+{# Un envoi refusé n'enregistre rien : le message de réussite ne s'affiche pas, mais la zone
+   des messages reste là pour ceux que la page lancerait. #}
+{% block flashes %}
+    {% if email_invalid %}
+        {{ include('@DesignSystem/flashes.html.twig', {flashes: {}}) }}
+    {% else %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}
+
+{% block body %}
+    <form class="app-stack" method="get" action="{{ path('design_system_styleguide_example', {page: 'form'}) }}" novalidate
+          data-controller="unsaved" data-unsaved-question-value="{{ 'confirm.unsaved'|trans({}, 'design_system') }}"{% if email_invalid %} data-unsaved-dirty-value="true"{% endif %}>
+        <input type="hidden" name="record" value="{{ record.ref }}">
+        <input type="hidden" name="saved" value="{{ record.ref }}">
+        <div>
+            <h1>{{ 'styleguide.example.form.title'|trans({}, 'design_system') }}</h1>
+            <p class="app-muted">{{ record.client }} — {{ record.subject }}</p>
+        </div>
+
+        {% if email_invalid %}
+            <div class="app-alert" data-tone="danger" role="alert">
+                <p>{{ 'styleguide.example.form.alert'|trans({}, 'design_system') }} <a href="#form-email">{{ 'styleguide.example.form.alert_link'|trans({}, 'design_system') }}</a></p>
+            </div>
+        {% endif %}
+
+        <section class="app-card">
+            <h2 class="app-card-title">{{ 'styleguide.example.form.client'|trans({}, 'design_system') }}</h2>
+            <div class="app-grid" data-cols="2">
+                <div class="app-field">
+                    <label class="app-field-label" for="form-client">{{ 'styleguide.example.form.client_name'|trans({}, 'design_system') }}</label>
+                    <input id="form-client" name="client" type="text" value="{{ field.client ?? '' }}">
+                </div>
+                <div class="app-field">
+                    <label class="app-field-label" for="form-contact">{{ 'styleguide.example.records.contact'|trans({}, 'design_system') }}</label>
+                    <input id="form-contact" name="contact" type="text" value="{{ field.contact ?? '' }}">
+                </div>
+                <div class="app-field"{% if email_invalid %} data-invalid{% endif %}>
+                    <label class="app-field-label" for="form-email">{{ 'styleguide.example.form.email'|trans({}, 'design_system') }}</label>
+                    <input id="form-email" name="email" type="email" value="{{ email }}"{% if email_invalid %} aria-invalid="true" aria-describedby="form-email-error"{% endif %}>
+                    {% if email_invalid %}
+                        <span class="app-field-error" id="form-email-error">{{ 'styleguide.form.error'|trans({}, 'design_system') }}</span>
+                    {% endif %}
+                </div>
+                <div class="app-field">
+                    <label class="app-field-label" for="form-phone">{{ 'styleguide.example.form.phone'|trans({}, 'design_system') }}</label>
+                    <input id="form-phone" name="phone" type="tel" value="{{ field.phone ?? '' }}">
+                </div>
+            </div>
+        </section>
+
+        <section class="app-card">
+            <h2 class="app-card-title">{{ 'styleguide.example.form.work'|trans({}, 'design_system') }}</h2>
+            <div class="app-field">
+                <label class="app-field-label" for="form-subject">{{ 'styleguide.example.form.subject'|trans({}, 'design_system') }}</label>
+                <input id="form-subject" name="subject" type="text" value="{{ field.subject ?? '' }}">
+            </div>
+            <div class="app-field">
+                <label class="app-field-label" for="form-details">{{ 'styleguide.example.form.details'|trans({}, 'design_system') }}</label>
+                <textarea id="form-details" name="details" rows="4" aria-describedby="form-details-hint">{{ field.details ?? '' }}</textarea>
+                <span class="app-field-hint" id="form-details-hint">{{ 'styleguide.example.form.details_hint'|trans({}, 'design_system') }}</span>
+            </div>
+            <div class="app-grid">
+                <div class="app-field">
+                    <label class="app-field-label" for="form-owner">{{ 'styleguide.example.records.col_owner'|trans({}, 'design_system') }}</label>
+                    {% set owner = field.owner ?? '' %}
+                    <select id="form-owner" name="owner">
+                        {% for person in ['Camille Laurent', 'Inès Garnier', 'Yanis Morel'] %}
+                            <option{{ person == owner ? ' selected' : '' }}>{{ person }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="app-field">
+                    <label class="app-field-label" for="form-due">{{ 'styleguide.example.records.col_due'|trans({}, 'design_system') }}</label>
+                    <input id="form-due" name="due" type="date" value="{{ field.due ?? '' }}">
+                </div>
+                <div class="app-field">
+                    <label class="app-field-label" for="form-amount">{{ 'styleguide.example.form.amount'|trans({}, 'design_system') }}</label>
+                    <input id="form-amount" name="amount" type="text" inputmode="decimal" size="10" value="{{ field.amount ?? '' }}">
+                </div>
+            </div>
+            <fieldset class="app-field">
+                <legend class="app-field-label">{{ 'styleguide.example.form.priority'|trans({}, 'design_system') }}</legend>
+                {% set priority = field.priority ?? 'normal' %}
+                <div class="app-segmented">
+                    {% for level in ['low', 'normal', 'high'] %}
+                        <label>
+                            <input type="radio" name="priority" value="{{ level }}"{{ level == priority ? ' checked' : '' }}>
+                            <span>{{ ('styleguide.example.form.priority_' ~ level)|trans({}, 'design_system') }}</span>
+                        </label>
+                    {% endfor %}
+                </div>
+            </fieldset>
+        </section>
+
+        <section class="app-card">
+            <h2 class="app-card-title">{{ 'styleguide.example.form.notify'|trans({}, 'design_system') }}</h2>
+            {% for name, checked in {notify_client: true, notify_team: false, billable: true} %}
+                <label class="app-check">
+                    <input type="checkbox" name="{{ name }}" value="1"{{ (sent ? query.has(name) : checked) ? ' checked' : '' }}>
+                    <span>{{ ('styleguide.example.form.' ~ name)|trans({}, 'design_system') }}</span>
+                </label>
+            {% endfor %}
+        </section>
+
+        {# Le rappel se pose à côté du bouton qui enregistre : il n'apparaît que là où l'on agit,
+           et ne déplace rien au-dessus. #}
+        <div class="app-row">
+            <button type="submit" class="app-btn" data-tone="accent">{{ 'action.save'|trans({}, 'design_system') }}</button>
+            <a class="app-btn" data-variant="ghost" href="{{ path('design_system_styleguide_example', {page: 'records'}) }}">{{ 'action.cancel'|trans({}, 'design_system') }}</a>
+            <span class="app-badge" data-tone="warning" hidden data-unsaved-target="notice">{{ 'styleguide.example.form.unsaved'|trans({}, 'design_system') }}</span>
+        </div>
+    </form>
+{% endblock %}

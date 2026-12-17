@@ -15,26 +15,33 @@
 
     Le comportement `flashes` les pose par-dessus la page et découvre le bouton qui les ferme ;
     sans lui, ils restent là où le gabarit les rend, dans le flux.
+
+    Le cadre est rendu même vide, caché : c'est là qu'arrivent les messages nés dans la page, par
+    l'événement `flashes:show`, d'après le modèle qu'il garde. Son identifiant, `app-flashes`, est
+    la cible d'un flux Turbo qui en ajoute.
 #}
 {% set flashes = flashes ?? app.flashes %}
 
-{% if flashes is not empty %}
-    {% set tones = {'error': 'danger', 'notice': 'info'} %}
-    <div class="app-flashes" data-controller="flashes">
-        {% for type, messages in flashes %}
-            {% for message in messages %}
-                <p class="app-alert" data-tone="{{ tones[type] ?? type }}" role="status" data-flashes-target="message">
-                    <span>{{ message|trans }}</span>
-                    <button type="button" class="app-btn" data-variant="ghost" data-size="sm" data-icon hidden
-                            data-flashes-target="close" data-action="flashes#close">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M18 6 6 18" />
-                            <path d="m6 6 12 12" />
-                        </svg>
-                        <span class="app-sr-only">{{ 'action.close'|trans({}, 'design_system') }}</span>
-                    </button>
-                </p>
-            {% endfor %}
+{% set tones = {'error': 'danger', 'notice': 'info'} %}
+<div class="app-flashes" id="app-flashes" data-controller="flashes"{{ flashes is empty ? ' hidden' : '' }}>
+    {% for type, messages in flashes %}
+        {% for message in messages %}
+            {{ _self.message(tones[type] ?? type, message|trans) }}
         {% endfor %}
-    </div>
-{% endif %}
+    {% endfor %}
+    <template data-flashes-target="template">{{ _self.message('info', '') }}</template>
+</div>
+
+{% macro message(tone, text) %}
+    <p class="app-alert" data-tone="{{ tone }}" role="status" data-flashes-target="message">
+        <span data-flashes-text>{{ text }}</span>
+        <button type="button" class="app-btn" data-variant="ghost" data-size="sm" data-icon hidden
+                data-flashes-target="close" data-action="flashes#close">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+            </svg>
+            <span class="app-sr-only">{{ 'action.close'|trans({}, 'design_system') }}</span>
+        </button>
+    </p>
+{% endmacro %}

@@ -3,10 +3,11 @@
 declare(strict_types=1);
 
 use ArnaudMoncondhuy\DesignSystem\Controller\StyleguideController;
+use ArnaudMoncondhuy\DesignSystem\Controller\StyleguideExampleController;
 use Symfony\Component\Routing\Loader\Configurator\RoutingConfigurator;
 
 /**
- * La route de la vitrine.
+ * Les routes de la vitrine : la page du catalogue, et ses pages d'exemple.
  *
  * Elle ne s'ajoute pas d'elle-même : l'application l'importe, et décide sous quel chemin, dans
  * quel environnement et pour qui. La déclaration ci-dessous, dans `config/routes/dev/`, la
@@ -25,5 +26,11 @@ return static function (RoutingConfigurator $routes): void {
     $routes->add('design_system_styleguide', '')
         ->controller(StyleguideController::class)
         ->methods(['GET'])
+    ;
+
+    $routes->add('design_system_styleguide_example', '/examples/{page}')
+        ->controller(StyleguideExampleController::class)
+        ->requirements(['page' => implode('|', array_keys(StyleguideExampleController::PAGES))])
+        ->methods(['GET', 'POST'])
     ;
 };

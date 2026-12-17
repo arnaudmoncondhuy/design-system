@@ -22,10 +22,12 @@
 
 /* La taille se pose sur la racine, et non sur `body` : c'est elle que `rem` mesure, donc la
    seule qui entraîne l'interface entière quand une palette la relève. */
+/* Une ancre suivie s'arrête sous la barre qui reste collée en haut, et non derrière elle. */
 html {
     font-size: var(--app-font-size);
     -webkit-text-size-adjust: 100%;
     scrollbar-gutter: stable;
+    scroll-padding-top: calc(var(--app-topbar-height) + var(--app-space-lg));
 }
 
 body {
@@ -56,11 +58,12 @@ h4 {
     font-family: var(--app-font-display);
     font-weight: var(--app-weight-bold);
     line-height: var(--app-leading-tight);
-    letter-spacing: -.01em;
+    letter-spacing: var(--app-title-tracking);
 }
 
 h1 {
-    font-size: var(--app-text-2xl);
+    font-size: var(--app-title-size);
+    font-weight: var(--app-title-weight);
 }
 
 h2 {
@@ -85,9 +88,11 @@ a:hover {
 }
 
 /* Les chiffres d'un numéro de téléphone prennent tous la même largeur : deux numéros posés l'un
-   sous l'autre s'alignent chiffre à chiffre. La police reste celle du texte. */
+   sous l'autre s'alignent chiffre à chiffre. La police reste celle du texte. Un numéro ne se
+   coupe pas en deux : il se lit, et se recopie, d'un seul tenant. */
 a[href^="tel:"] {
     font-variant-numeric: tabular-nums;
+    white-space: nowrap;
 }
 
 code,
@@ -107,7 +112,7 @@ code {
 }
 
 hr {
-    height: 1px;
+    height: var(--app-line-width);
     margin: var(--app-space-xl) 0;
     border: 0;
     background: var(--app-line);
@@ -129,7 +134,7 @@ hr {
     left: var(--app-space-sm);
     z-index: var(--app-z-skip);
     padding: var(--app-space-md) var(--app-space-lg);
-    border: 1px solid var(--app-line-control);
+    border: var(--app-line-width) solid var(--app-line-control);
     border-radius: var(--app-radius-ui);
     background: var(--app-surface);
     color: var(--app-ink);
@@ -218,6 +223,16 @@ hr {
         top: 0;
         z-index: var(--app-z-sticky);
     }
+
+    /* Le menu réduit à ses icônes rend sa largeur au contenu. Le changement se fait en glissant,
+       et d'un coup quand le système demande moins d'animation : la durée suit alors le jeton. */
+    .app-shell[data-layout="sidebar"] {
+        transition: grid-template-columns var(--app-speed-slow) var(--app-ease);
+    }
+
+    .app-shell[data-layout="sidebar"][data-sidebar-size="narrow"] {
+        grid-template-columns: var(--app-sidebar-narrow) minmax(0, 1fr);
+    }
 }
 
 /*
@@ -249,7 +264,7 @@ hr {
     flex-direction: column;
     background: var(--app-sidebar-bg);
     color: var(--app-sidebar-ink-strong);
-    border-bottom: 1px solid var(--app-sidebar-line);
+    border-bottom: var(--app-line-width) solid var(--app-sidebar-line);
     box-shadow: var(--app-sidebar-shadow);
 }
 
@@ -264,7 +279,7 @@ hr {
     gap: var(--app-space-sm);
     min-height: var(--app-topbar-height);
     padding: var(--app-space-sm) var(--app-space-lg);
-    border-bottom: 1px solid var(--app-sidebar-line);
+    border-bottom: var(--app-line-width) solid var(--app-sidebar-line);
 }
 
 /* La marque prend la place libre : ce qui la suit — les actions de la tête, puis le bouton de
@@ -333,7 +348,7 @@ hr {
     max-height: none;
     margin: 0;
     border: 0;
-    border-left: 1px solid var(--app-sidebar-line);
+    border-left: var(--app-line-width) solid var(--app-sidebar-line);
     background: var(--app-sidebar-bg);
     color: inherit;
     box-shadow: var(--app-shadow-pop);
@@ -378,7 +393,13 @@ hr {
 .app-sidebar-footer {
     margin-top: auto;
     padding-top: var(--app-space-md);
-    border-top: 1px solid var(--app-sidebar-line);
+    border-top: var(--app-line-width) solid var(--app-sidebar-line);
+}
+
+/* Le pied reste la dernière chose du menu : le compte se trouve toujours tout en bas, à
+   l'endroit où on le cherche, quel que soit l'ordre où le gabarit l'écrit. */
+.app-sidebar-panel > .app-sidebar-footer {
+    order: 1;
 }
 
 @media (min-width: 60em) {
@@ -404,7 +425,7 @@ hr {
         align-self: start;
         height: 100dvh;
         border-bottom: 0;
-        border-right: 1px solid var(--app-sidebar-line);
+        border-right: var(--app-line-width) solid var(--app-sidebar-line);
     }
 
     .app-shell > .app-sidebar > .app-sidebar-head {
@@ -432,16 +453,138 @@ hr {
         min-height: 0;
         overflow-y: auto;
     }
+
+    /* La barre de défilement des liens est fine et peinte aux couleurs du menu : elle ne se
+       montre que lorsque le pointeur ou le clavier est dans le menu. Un navigateur qui ignore
+       ces deux propriétés garde sa barre ordinaire, qui défile tout autant. */
+    .app-shell > .app-sidebar > .app-sidebar-panel > .app-nav {
+        scrollbar-width: thin;
+        scrollbar-color: transparent transparent;
+    }
+
+    .app-shell > .app-sidebar:is(:hover, :focus-within) > .app-sidebar-panel > .app-nav {
+        scrollbar-color: var(--app-sidebar-ink-muted) transparent;
+    }
+
+    /* Le menu qui flotte : écarté des bords de la fenêtre, arrondi comme une carte. À zéro, les
+       deux jetons le laissent collé au bord, et ces lignes ne changent rien. Le bas de la colonne
+       suit l'écart du haut, pour que le menu reste entier sous les yeux. */
+    .app-shell > .app-sidebar {
+        top: var(--app-sidebar-inset);
+        height: calc(100dvh - 2 * var(--app-sidebar-inset));
+        margin: var(--app-sidebar-inset) 0 var(--app-sidebar-inset) var(--app-sidebar-inset);
+        border-radius: var(--app-sidebar-radius);
+    }
 }
 
+/*
+ * ── Le menu réduit à ses icônes ───────────────────────────────────────────────────────────────
+ *
+ * C'est la personne qui le réduit, par le bouton de la tête du menu, et non la palette : elle gagne la
+ * largeur du menu pour le contenu, et garde ses liens à portée. L'état se pose sur la charpente et
+ * sur le menu, rendu par le serveur — le menu ne s'ouvre pas pour se refermer sous les yeux.
+ *
+ * Ce qui disparaît reste lu : les noms des liens, de la marque et du compte sortent du cadre sans
+ * quitter la page, et le lecteur d'écran les annonce comme avant. Chaque lien garde ainsi son nom
+ * accessible ; le comportement `sidebar` le reprend dans une infobulle pour l'œil.
+ *
+ * Un écran étroit n'est pas concerné : le menu y est un tiroir, qui a la place de tout dire.
+ */
+.app-sidebar-collapse > svg:last-of-type {
+    display: none;
+}
+
+@media (min-width: 60em) {
+    .app-sidebar[data-sidebar-size="narrow"] :is(.app-nav-label, .app-brand-label, .app-account-name) {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    .app-sidebar[data-sidebar-size="narrow"] > .app-sidebar-head {
+        flex-direction: column;
+        padding-inline: var(--app-space-sm);
+    }
+
+    .app-sidebar[data-sidebar-size="narrow"] > .app-sidebar-head > :first-child {
+        margin-right: 0;
+    }
+
+    .app-sidebar[data-sidebar-size="narrow"] > .app-sidebar-panel {
+        padding-inline: var(--app-space-sm);
+    }
+
+    /* Un lien n'est plus qu'un dessin, centré dans sa case ; ce qui l'attend en bout de ligne
+       se pose dans son coin, comme sur l'icône d'une application. */
+    .app-sidebar[data-sidebar-size="narrow"] .app-nav-item {
+        position: relative;
+        justify-content: center;
+        padding-inline: 0;
+    }
+
+    .app-sidebar[data-sidebar-size="narrow"] .app-nav-item > .app-badge {
+        position: absolute;
+        top: 0;
+        right: 0;
+        margin: 0;
+        padding-inline: var(--app-space-xs);
+    }
+
+    /* L'intertitre d'un groupe ne laisse que son filet : le groupe reste séparé du précédent,
+       et son nom reste lu. */
+    .app-sidebar[data-sidebar-size="narrow"] .app-nav-heading {
+        margin-block: var(--app-space-xs);
+        padding: 0;
+        font-size: 0;
+    }
+
+    .app-sidebar[data-sidebar-size="narrow"] .app-account {
+        justify-content: center;
+    }
+
+    /* Le bouton dit ce qu'il fera : la flèche de repli, puis celle de dépli. */
+    .app-sidebar[data-sidebar-size="narrow"] .app-sidebar-collapse > svg:first-of-type {
+        display: none;
+    }
+
+    .app-sidebar[data-sidebar-size="narrow"] .app-sidebar-collapse > svg:last-of-type {
+        display: block;
+    }
+}
+
+/* Le bouton de réduction se tient dans la tête du menu, à droite de la marque : c'est là qu'on
+   cherche ce qui agit sur le menu entier, et il ne laisse aucune ligne seule au bas de la
+   colonne. Il n'a de sens qu'en colonne : dans le tiroir d'un écran étroit, le menu a toute la
+   place. Le sélecteur passe par le parent, pour l'emporter sur `app-btn`. */
+.app-sidebar > .app-sidebar-head > .app-sidebar-collapse {
+    color: var(--app-sidebar-ink-muted);
+}
+
+.app-sidebar > .app-sidebar-head > .app-sidebar-collapse:hover {
+    background: var(--app-sidebar-hover);
+    color: var(--app-sidebar-ink-strong);
+}
+
+@media (max-width: 59.99em) {
+    .app-sidebar > .app-sidebar-head > .app-sidebar-collapse {
+        display: none;
+    }
+}
+
+/* Ce qui ne tient pas sur la ligne passe sur la suivante, entier, plutôt que d'être écrasé : sur
+   un téléphone sans menu latéral, le choix du thème se pose ainsi sous la marque. */
 .app-header {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: var(--app-space-lg);
+    gap: var(--app-space-sm) var(--app-space-lg);
     min-height: var(--app-topbar-height);
     padding: var(--app-space-sm) var(--app-space-lg);
-    background: var(--app-surface);
-    border-bottom: 1px solid var(--app-line);
+    background: var(--app-header-bg);
+    border-bottom: var(--app-line-width) solid var(--app-header-line);
 }
 
 /* L'en-tête qui reste sous les yeux quand la page défile. */
@@ -469,6 +612,18 @@ hr {
     text-decoration: none;
 }
 
+/* Dans la barre, la marque tient sur une ligne : seul un nom plus large que l'écran se termine
+   par des points de suspension. */
+.app-header > .app-brand {
+    min-width: 0;
+}
+
+.app-header > .app-brand > .app-brand-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
 /* Pousse ce qui suit contre le bord droit de l'en-tête. */
 .app-header-spacer {
     flex: 1;
@@ -485,6 +640,58 @@ hr {
 
 .app-theme-picker > .app-field {
     max-width: 13rem;
+}
+
+/* Dans la barre, les deux champs restent côte à côte, et contre le bord droit même quand ils
+   passent sous la marque. */
+.app-header > .app-theme-picker {
+    flex-wrap: nowrap;
+    margin-left: auto;
+}
+
+/* Dans un menu de compte, les deux champs se partagent la ligne et partent du bord des
+   commandes voisines. */
+.app-menu-panel > .app-theme-picker {
+    flex-wrap: nowrap;
+    padding: var(--app-space-sm) var(--app-space-md);
+}
+
+.app-menu-panel > .app-theme-picker > .app-field {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: none;
+}
+
+/* Le même choix, au bas du tiroir, juste au-dessus du compte : il n'y sert que sur un écran
+   étroit, où l'en-tête le cède. Le sélecteur de l'en-tête passe par la charpente, seule à savoir
+   qu'un menu latéral existe. Un navigateur qui ignore `:has` le pose sous le compte. */
+.app-sidebar-theme {
+    order: 1;
+    margin-top: auto;
+    padding-top: var(--app-space-md);
+    border-top: var(--app-line-width) solid var(--app-sidebar-line);
+}
+
+.app-sidebar-panel:has(> .app-sidebar-theme) > .app-sidebar-footer {
+    order: 2;
+    margin-top: 0;
+}
+
+.app-sidebar-theme > .app-theme-picker > .app-field {
+    flex: 1 1 0;
+    max-width: none;
+}
+
+@media (max-width: 59.99em) {
+    .app-shell[data-layout="sidebar"] > .app-header > .app-theme-picker {
+        display: none;
+    }
+}
+
+@media (min-width: 60em) {
+    .app-sidebar-theme {
+        display: none;
+    }
 }
 
 .app-main {
@@ -510,6 +717,44 @@ hr {
     text-align: center;
     font-size: var(--app-text-sm);
     color: var(--app-ink-muted);
+}
+
+/*
+ * ── La barre d'onglets d'un téléphone ─────────────────────────────────────────────────────────
+ *
+ * Sur un écran qu'on tient d'une main, les quatre ou cinq destinations les plus courantes passent
+ * au bas de l'écran, sous le pouce. Le menu complet reste derrière son bouton, en haut : la barre
+ * ne remplace rien, elle raccourcit le chemin.
+ *
+ * Au-delà de la largeur d'un téléphone, la colonne du menu porte déjà les mêmes liens : la barre
+ * disparaît. Le contenu réserve sa hauteur, sans quoi la dernière ligne de la page passerait
+ * dessous ; l'encoche du bas de certains téléphones s'y ajoute.
+ */
+.app-tabbar {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: var(--app-z-sticky);
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    min-height: var(--app-tabbar-height);
+    padding-bottom: env(safe-area-inset-bottom);
+    background: var(--app-header-bg);
+    border-top: var(--app-line-width) solid var(--app-header-line);
+}
+
+.app-shell[data-tabbar] > .app-main {
+    padding-bottom: calc(var(--app-tabbar-height) + env(safe-area-inset-bottom) + var(--app-space-2xl));
+}
+
+@media (min-width: 60em) {
+    .app-tabbar {
+        display: none;
+    }
+
+    .app-shell[data-tabbar] > .app-main {
+        padding-bottom: var(--app-space-2xl);
+    }
 }
 
 /* ═══ Messages éphémères ═══════════════════════════════════════════════════════════════ */
@@ -559,6 +804,56 @@ hr {
     }
 }
 
+/* ═══ Confirmation et infobulle ═══════════════════════════════════════════════════════ */
+
+/*
+ * La question posée avant une action, rendue une fois par le gabarit. Elle est courte et dite
+ * en toutes lettres : la fenêtre se resserre autour d'elle, et les deux boutons se rangent à
+ * droite, l'action en dernier. Le sélecteur porte les deux classes : la fenêtre ordinaire est
+ * déclarée dans la feuille suivante, et l'emporterait à égalité.
+ */
+.app-modal.app-confirm {
+    width: min(26rem, calc(100vw - var(--app-space-2xl)));
+}
+
+.app-confirm-question {
+    margin: 0;
+    font-size: var(--app-text-lg);
+    color: var(--app-ink);
+    text-wrap: pretty;
+}
+
+.app-confirm > form > .app-modal-footer {
+    margin-top: var(--app-space-xl);
+}
+
+/*
+ * La bulle que le comportement `tooltip` pose près d'un élément. Sa place est calculée par le
+ * script, en coordonnées de la fenêtre ; la marge est l'écart qu'il garde avec l'élément. Elle
+ * ne reçoit jamais le pointeur : passer dessus ne la retient pas, et ne cache rien.
+ */
+.app-tooltip {
+    position: fixed;
+    z-index: var(--app-z-tooltip);
+    max-width: min(20rem, calc(100vw - var(--app-space-xl)));
+    margin: var(--app-space-sm);
+    padding: var(--app-space-2xs) var(--app-space-sm);
+    border-radius: var(--app-radius-ui);
+    background: var(--app-tooltip-bg);
+    color: var(--app-tooltip-ink);
+    font-size: var(--app-text-sm);
+    line-height: var(--app-leading-tight);
+    box-shadow: var(--app-shadow-pop);
+    pointer-events: none;
+    animation: app-tooltip-in var(--app-speed) var(--app-ease);
+}
+
+@keyframes app-tooltip-in {
+    from {
+        opacity: 0;
+    }
+}
+
 /* ═══ Utilitaires ══════════════════════════════════════════════════════════════════════ */
 
 /* Empile ses enfants ; l'écart se règle par `--app-stack-gap` sur l'instance. */
@@ -574,6 +869,16 @@ hr {
     flex-wrap: wrap;
     align-items: center;
     gap: var(--app-row-gap, var(--app-space-sm));
+}
+
+/* Une rangée qui commence par un avatar est une personne et ce qu'on dit d'elle : le texte reste
+   à côté de l'avatar et passe à la ligne en lui-même, plutôt que de tomber dessous. */
+.app-row:has(> .app-avatar) {
+    flex-wrap: nowrap;
+}
+
+.app-row:has(> .app-avatar) > :not(.app-avatar) {
+    min-width: 0;
 }
 
 .app-muted {

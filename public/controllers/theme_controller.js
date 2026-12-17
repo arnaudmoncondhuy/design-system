@@ -39,13 +39,22 @@ export default class extends Controller {
         root.dataset.themeLight = option.dataset.light;
         root.dataset.themeDark = option.dataset.dark;
         this.remember(this.cookieValue, option.value);
+        this.align('chooseTheme', option.value);
         this.render();
     }
 
     chooseMode(event) {
         document.documentElement.dataset.mode = event.target.value;
         this.remember(`${this.cookieValue}_mode`, event.target.value);
+        this.align('chooseMode', event.target.value);
         this.render();
+    }
+
+    /* Le même choix peut s'afficher à deux endroits — l'en-tête et le tiroir : l'autre menu suit. */
+    align(action, value) {
+        document.querySelectorAll(`select[data-action~="theme#${action}"]`).forEach((select) => {
+            select.value = value;
+        });
     }
 
     /* Le thème du côté que le mode désigne ; en automatique, du côté que le système réclame. */

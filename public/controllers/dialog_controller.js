@@ -7,6 +7,10 @@ import { Controller } from '@hotwired/stimulus';
  * fermeture par Échap. Ce qu'il n'apporte pas, c'est la fermeture par un clic sur le fond :
  * le voile étant peint par le dialogue lui-même, un clic dessus lui parvient. Ce sont donc les
  * coordonnées du clic, et non sa cible, qui disent s'il est tombé dedans.
+ *
+ * Un même contrôleur peut porter plusieurs fenêtres — une fiche par ligne d'une liste. Le
+ * déclencheur nomme alors la sienne par son identifiant : `data-dialog-id-param="…"`. Sans ce
+ * nom, c'est la première qui s'ouvre.
  */
 export default class extends Controller {
     static targets = ['dialog'];
@@ -32,11 +36,14 @@ export default class extends Controller {
         dialog.removeEventListener('click', this.dismiss);
     }
 
-    open() {
-        this.dialogTarget.showModal();
+    open(event) {
+        const id = event?.params?.id;
+        const dialog = id ? this.dialogTargets.find((target) => target.id === id) : this.dialogTarget;
+
+        dialog?.showModal();
     }
 
     close() {
-        this.dialogTarget.close();
+        this.dialogTargets.find((target) => target.open)?.close();
     }
 }

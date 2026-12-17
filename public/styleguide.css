@@ -201,3 +201,25 @@
     padding: var(--app-space-xl);
     background: var(--app-bg);
 }
+
+/* Le menu réduit montré de près : sa colonne prend la largeur que la charpente lui donnerait. */
+@media (min-width: 60em) {
+    .app-sg-shell[data-sidebar-size="narrow"] {
+        grid-template-columns: var(--app-sidebar-narrow) minmax(0, 1fr);
+    }
+}
+
+/* La barre d'onglets montrée dans une boîte, à toute largeur : dans la charpente, elle se colle au
+   bas de l'écran et ne s'affiche que sur un téléphone. */
+.app-sg-tabbar {
+    max-width: 26rem;
+    border: var(--app-line-width) solid var(--app-line);
+    border-radius: var(--app-radius);
+    overflow: hidden;
+}
+
+.app-sg-tabbar > .app-tabbar {
+    position: static;
+    display: grid;
+    border-top: 0;
+}

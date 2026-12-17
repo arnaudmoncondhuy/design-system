@@ -35,12 +35,44 @@
     disclosure: 'styleguide.section.disclosure',
     topbar: 'styleguide.section.topbar',
     modal: 'styleguide.section.modal',
+    feedback: 'styleguide.section.feedback',
     behaviors: 'styleguide.section.behaviors',
+} %}
+
+{# L'icône de chaque section, copiée de Lucide : le menu réduit ne montre plus qu'elle. #}
+{% set icons = {
+    tokens: '<path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z" /> <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /> <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /> <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /> <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />',
+    typography: '<path d="M12 4v16" /> <path d="M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2" /> <path d="M9 20h6" />',
+    spacing: '<path d="m18 8 4 4-4 4" /> <path d="M2 12h20" /> <path d="m6 8-4 4 4 4" />',
+    shapes: '<path d="M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z" /> <rect x="3" y="14" width="7" height="7" rx="1" /> <circle cx="17.5" cy="17.5" r="3.5" />',
+    motion: '<path d="m12 14 4-4" /> <path d="M3.34 19a10 10 0 1 1 17.32 0" />',
+    measures: '<path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z" /> <path d="m14.5 12.5 2-2" /> <path d="m11.5 9.5 2-2" /> <path d="m8.5 6.5 2-2" /> <path d="m17.5 15.5 2-2" />',
+    buttons: '<path d="M14 4.1 12 6" /> <path d="m5.1 8-2.9-.8" /> <path d="m6 12-1.9 2" /> <path d="M7.2 2.2 8 5.1" /> <path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z" />',
+    badges: '<path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z" /> <circle cx="7.5" cy="7.5" r=".5" fill="currentColor" />',
+    cards: '<rect x="2" y="5" width="20" height="14" rx="2" />',
+    dashboard: '<path d="M3 3v16a2 2 0 0 0 2 2h16" /> <path d="M18 17V9" /> <path d="M13 17V5" /> <path d="M8 17v-3" />',
+    forms: '<path d="M12 20h-1a2 2 0 0 1-2-2 2 2 0 0 1-2 2H6" /> <path d="M13 8h7a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-7" /> <path d="M5 16H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h1" /> <path d="M6 4h1a2 2 0 0 1 2 2 2 2 0 0 1 2-2h1" /> <path d="M9 6v12" />',
+    checks: '<rect width="18" height="18" x="3" y="3" rx="2" /> <path d="m16 9-5.5 5.5L8 12" />',
+    tables: '<path d="M12 3v18" /> <rect width="18" height="18" x="3" y="3" rx="2" /> <path d="M3 9h18" /> <path d="M3 15h18" />',
+    lists: '<path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" />',
+    alerts: '<path d="M10.268 21a2 2 0 0 0 3.464 0" /> <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" />',
+    detail: '<path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" />',
+    steps: '<path d="M11 5h10" /> <path d="M11 12h10" /> <path d="M11 19h10" /> <path d="M4 4h1v5" /> <path d="M4 9h2" /> <path d="M6.5 20H3.4c0-1 2.6-1.925 2.6-3.5a1.5 1.5 0 0 0-2.6-1.02" />',
+    navigation: '<circle cx="12" cy="12" r="10" /> <path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" />',
+    layout: '<rect width="18" height="18" x="3" y="3" rx="2" /> <path d="M3 9h18" /> <path d="M9 21V9" />',
+    disclosure: '<path d="m7 15 5 5 5-5" /> <path d="m7 9 5-5 5 5" />',
+    topbar: '<rect width="18" height="18" x="3" y="3" rx="2" /> <path d="M3 9h18" />',
+    modal: '<rect x="2" y="4" width="20" height="16" rx="2" /> <path d="M14 4v4" /> <path d="M18 4v4" /> <path d="M2 8h20" />',
+    feedback: '<path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /> <path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" />',
+    behaviors: '<path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" />',
 } %}
 
 {% block title %}{{ 'styleguide.title'|trans({}, 'design_system') }}{% endblock %}
 
 {% block brand_label %}{{ 'styleguide.title'|trans({}, 'design_system') }}{% endblock %}
+
+{# La colonne de gauche se réduit à ses icônes : la page montre le geste sur elle-même. #}
+{% block sidebar_collapsible %}1{% endblock %}
 
 {# La feuille de la vitrine ne sert qu'à cette page : elle ne part pas dans le lot commun. #}
 {% block stylesheets %}
@@ -68,13 +100,23 @@
             {% if anchor in ['tokens', 'buttons'] %}
                 <span class="app-nav-heading">{{ ('styleguide.sidebar.' ~ anchor)|trans({}, 'design_system') }}</span>
             {% endif %}
-            <a class="app-nav-item" href="#{{ anchor }}">{{ label|trans({}, 'design_system') }}</a>
+            <a class="app-nav-item" href="#{{ anchor }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ icons[anchor]|raw }}</svg><span class="app-nav-label">{{ label|trans({}, 'design_system') }}</span></a>
+        {% endfor %}
+        {# Les mêmes composants assemblés en écrans d'une application inventée. #}
+        <span class="app-nav-heading">{{ 'styleguide.example.sidebar'|trans({}, 'design_system') }}</span>
+        {% for page, icon in {
+            dashboard: '<rect width="7" height="9" x="3" y="3" rx="1" /> <rect width="7" height="5" x="14" y="3" rx="1" /> <rect width="7" height="9" x="14" y="12" rx="1" /> <rect width="7" height="5" x="3" y="16" rx="1" />',
+            records: '<path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2" />',
+            form: '<path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" /> <path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z" />',
+            login: '<path d="m10 17 5-5-5-5" /> <path d="M15 12H3" /> <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />',
+        } %}
+            <a class="app-nav-item" href="{{ path('design_system_styleguide_example', {page: page}) }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ icon|raw }}</svg><span class="app-nav-label">{{ ('styleguide.example.page.' ~ page)|trans({}, 'design_system') }}</span></a>
         {% endfor %}
     </nav>
     {# Ce qui reste au bas du menu quand les liens défilent au-dessus. #}
     <div class="app-sidebar-footer app-row">
         <span class="app-avatar">AM</span>
-        <span class="app-muted">{{ 'styleguide.sidebar.footer'|trans({}, 'design_system') }}</span>
+        <span class="app-muted app-nav-label">{{ 'styleguide.sidebar.footer'|trans({}, 'design_system') }}</span>
     </div>
 {% endblock %}
 
@@ -92,7 +134,7 @@
             </div>
             <div class="app-stack">
                 <div class="app-sg-palette">
-                    {% for token in ['app-bg', 'app-surface', 'app-raised', 'app-hover', 'app-ink', 'app-ink-soft', 'app-ink-muted', 'app-ink-inverse', 'app-line', 'app-line-strong', 'app-line-control', 'app-card-line', 'app-backdrop'] %}
+                    {% for token in ['app-bg', 'app-surface', 'app-raised', 'app-hover', 'app-ink', 'app-ink-soft', 'app-ink-muted', 'app-ink-inverse', 'app-line', 'app-line-strong', 'app-line-control', 'app-card-bg', 'app-card-line', 'app-header-bg', 'app-header-line', 'app-backdrop', 'app-tooltip-bg', 'app-tooltip-ink', 'app-skeleton'] %}
                         <span class="app-sg-swatch" style="--app-sg-color: var(--{{ token }})">--{{ token }}</span>
                     {% endfor %}
                 </div>
@@ -195,6 +237,9 @@
                 {% for token, label in {
                     'app-font-size': 'styleguide.measures.font_size',
                     'app-link-decoration': 'styleguide.measures.link_decoration',
+                    'app-title-size': 'styleguide.measures.title_size',
+                    'app-title-weight': 'styleguide.measures.title_weight',
+                    'app-title-tracking': 'styleguide.measures.title_tracking',
                 } %}
                     <p class="app-sg-setting">
                         <span>{{ label|trans({}, 'design_system') }}</span>
@@ -272,11 +317,18 @@
                     'app-content-width': 'styleguide.measures.content_width',
                     'app-content-narrow': 'styleguide.measures.content_narrow',
                     'app-sidebar-width': 'styleguide.measures.sidebar_width',
+                    'app-sidebar-narrow': 'styleguide.measures.sidebar_narrow',
+                    'app-sidebar-inset': 'styleguide.measures.sidebar_inset',
+                    'app-sidebar-radius': 'styleguide.measures.sidebar_radius',
                     'app-topbar-height': 'styleguide.measures.topbar_height',
+                    'app-tabbar-height': 'styleguide.measures.tabbar_height',
+                    'app-card-padding': 'styleguide.measures.card_padding',
+                    'app-line-width': 'styleguide.measures.line_width',
                     'app-focus-width': 'styleguide.measures.focus_width',
                     'app-focus-offset': 'styleguide.measures.focus_offset',
                     'app-z-sticky': 'styleguide.measures.z_sticky',
                     'app-z-dropdown': 'styleguide.measures.z_dropdown',
+                    'app-z-tooltip': 'styleguide.measures.z_tooltip',
                     'app-z-skip': 'styleguide.measures.z_skip',
                 } %}
                     <p class="app-sg-setting">
@@ -784,31 +836,92 @@
                 <h2>{{ 'styleguide.section.layout'|trans({}, 'design_system') }}</h2>
                 <span class="app-muted">{{ 'styleguide.layout.hint'|trans({}, 'design_system') }}</span>
             </div>
-            {# La colonne de gauche de cette page en est déjà une ; celle-ci n'est là que pour la
-               montrer de près, avec ses états. #}
-            <div class="app-sg-shell">
-                {# Chaque lien porte son icône, et celui qui a du travail en attente en dit le
-                   nombre. #}
-                <div class="app-sidebar">
-                    <nav class="app-nav" data-orientation="vertical" aria-label="{{ 'styleguide.layout.example'|trans({}, 'design_system') }}">
-                        <a class="app-nav-item" href="#layout" aria-current="page"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <rect width="7" height="9" x="3" y="3" rx="1" />
-                                <rect width="7" height="5" x="14" y="3" rx="1" />
-                                <rect width="7" height="9" x="14" y="12" rx="1" />
-                                <rect width="7" height="5" x="3" y="16" rx="1" />
-                            </svg>{{ 'styleguide.nav.overview'|trans({}, 'design_system') }}</a>
-                        <a class="app-nav-item" href="#layout"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
-                                <path d="M14 2v5a1 1 0 0 0 1 1h5" />
-                            </svg>{{ 'styleguide.nav.files'|trans({}, 'design_system') }}<span class="app-badge" data-variant="solid" data-tone="danger">3</span></a>
-                        <a class="app-nav-item" href="#layout"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" />
-                                <circle cx="12" cy="12" r="3" />
-                            </svg>{{ 'styleguide.nav.settings'|trans({}, 'design_system') }}</a>
-                    </nav>
+            <div class="app-stack">
+                {# La colonne de gauche de cette page en est déjà une ; celle-ci n'est là que pour la
+                   montrer de près, avec ses états. #}
+                <div class="app-sg-shell">
+                    {# Chaque lien porte son icône, et celui qui a du travail en attente en dit le
+                       nombre. #}
+                    <div class="app-sidebar">
+                        <nav class="app-nav" data-orientation="vertical" aria-label="{{ 'styleguide.layout.example'|trans({}, 'design_system') }}">
+                            <a class="app-nav-item" href="#layout" aria-current="page"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect width="7" height="9" x="3" y="3" rx="1" />
+                                    <rect width="7" height="5" x="14" y="3" rx="1" />
+                                    <rect width="7" height="9" x="14" y="12" rx="1" />
+                                    <rect width="7" height="5" x="3" y="16" rx="1" />
+                                </svg>{{ 'styleguide.nav.overview'|trans({}, 'design_system') }}</a>
+                            <a class="app-nav-item" href="#layout"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+                                    <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+                                </svg>{{ 'styleguide.nav.files'|trans({}, 'design_system') }}<span class="app-badge" data-variant="solid" data-tone="danger">3</span></a>
+                            <a class="app-nav-item" href="#layout"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" />
+                                    <circle cx="12" cy="12" r="3" />
+                                </svg>{{ 'styleguide.nav.settings'|trans({}, 'design_system') }}</a>
+                        </nav>
+                    </div>
+                    <div class="app-sg-shell-main">
+                        <p class="app-muted">{{ 'styleguide.layout.body'|trans({}, 'design_system') }}</p>
+                    </div>
                 </div>
-                <div class="app-sg-shell-main">
-                    <p class="app-muted">{{ 'styleguide.layout.body'|trans({}, 'design_system') }}</p>
+
+                {# Le même menu réduit à ses icônes, tel que le bouton du bas de la colonne le laisse :
+                   chaque nom reste lu, et le nombre en attente passe dans le coin de son icône. #}
+                <p class="app-sg-setting">
+                    <span>{{ 'styleguide.layout.narrow'|trans({}, 'design_system') }}</span>
+                    <code>data-sidebar-size="narrow"</code>
+                </p>
+                <div class="app-sg-shell" data-sidebar-size="narrow">
+                    <div class="app-sidebar" data-sidebar-size="narrow">
+                        <nav class="app-nav" data-orientation="vertical" aria-label="{{ 'styleguide.layout.example_narrow'|trans({}, 'design_system') }}">
+                            <a class="app-nav-item" href="#layout" aria-current="page" title="{{ 'styleguide.nav.overview'|trans({}, 'design_system') }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect width="7" height="9" x="3" y="3" rx="1" />
+                                    <rect width="7" height="5" x="14" y="3" rx="1" />
+                                    <rect width="7" height="9" x="14" y="12" rx="1" />
+                                    <rect width="7" height="5" x="3" y="16" rx="1" />
+                                </svg><span class="app-nav-label">{{ 'styleguide.nav.overview'|trans({}, 'design_system') }}</span></a>
+                            <a class="app-nav-item" href="#layout" title="{{ 'styleguide.nav.files'|trans({}, 'design_system') }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+                                    <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+                                </svg><span class="app-nav-label">{{ 'styleguide.nav.files'|trans({}, 'design_system') }}</span><span class="app-badge" data-variant="solid" data-tone="danger">3</span></a>
+                            <a class="app-nav-item" href="#layout" title="{{ 'styleguide.nav.settings'|trans({}, 'design_system') }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" />
+                                    <circle cx="12" cy="12" r="3" />
+                                </svg><span class="app-nav-label">{{ 'styleguide.nav.settings'|trans({}, 'design_system') }}</span></a>
+                        </nav>
+                    </div>
+                    <div class="app-sg-shell-main">
+                        <p class="app-muted">{{ 'styleguide.layout.body_narrow'|trans({}, 'design_system') }}</p>
+                    </div>
+                </div>
+
+                {# La barre d'onglets du bas d'un écran de téléphone, montrée ici à sa place dans une
+                   boîte : dans la charpente, elle se colle au bas de l'écran et disparaît dès qu'il y a
+                   la place d'un menu latéral. #}
+                <p class="app-sg-setting">
+                    <span>{{ 'styleguide.layout.tabbar'|trans({}, 'design_system') }}</span>
+                    <code>{% verbatim %}{% block tabbar %}{% endverbatim %}</code>
+                </p>
+                <div class="app-sg-tabbar">
+                    <nav class="app-tabbar" aria-label="{{ 'styleguide.layout.tabbar'|trans({}, 'design_system') }}">
+                        <a class="app-tabbar-item" href="#layout" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+                                <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                            </svg>{{ 'styleguide.tabbar.home'|trans({}, 'design_system') }}</a>
+                        <a class="app-tabbar-item" href="#layout"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="m21 21-4.34-4.34" />
+                                <circle cx="11" cy="11" r="8" />
+                            </svg>{{ 'styleguide.tabbar.search'|trans({}, 'design_system') }}</a>
+                        <a class="app-tabbar-item" href="#layout"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M10.268 21a2 2 0 0 0 3.464 0" />
+                                <path d="M11.68 2.009A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673c-.824-.85-1.678-1.731-2.21-3.348" />
+                                <circle cx="18" cy="5" r="3" />
+                            </svg>{{ 'styleguide.tabbar.alerts'|trans({}, 'design_system') }}</a>
+                        <a class="app-tabbar-item" href="#layout"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                                <circle cx="12" cy="7" r="4" />
+                            </svg>{{ 'styleguide.tabbar.account'|trans({}, 'design_system') }}</a>
+                    </nav>
                 </div>
             </div>
         </section>
@@ -1003,6 +1116,185 @@
                         <button type="button" class="app-btn" data-tone="danger" data-action="dialog#close">{{ 'action.confirm'|trans({}, 'design_system') }}</button>
                     </div>
                 </dialog>
+            </div>
+            {# La même fenêtre, plus large, puis posée contre un bord : le tiroir. #}
+            <div class="app-sg-demo" data-controller="dialog">
+                <button type="button" class="app-btn" data-variant="subtle" data-action="dialog#open">{{ 'styleguide.modal.open_wide'|trans({}, 'design_system') }}</button>
+                <dialog class="app-modal" data-size="lg" data-dialog-target="dialog" aria-labelledby="sg-modal-wide-title">
+                    <div class="app-modal-header">
+                        <h3 id="sg-modal-wide-title">{{ 'styleguide.modal.title_wide'|trans({}, 'design_system') }}</h3>
+                        <button type="button" class="app-btn" data-variant="ghost" data-size="sm" data-icon
+                                data-action="dialog#close" aria-label="{{ 'action.close'|trans({}, 'design_system') }}">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M18 6 6 18" />
+                                <path d="m6 6 12 12" />
+                            </svg>
+                        </button>
+                    </div>
+                    <p>{{ 'styleguide.modal.body_wide'|trans({}, 'design_system') }}</p>
+                    <div class="app-modal-footer">
+                        <button type="button" class="app-btn" data-variant="ghost" data-action="dialog#close">{{ 'action.cancel'|trans({}, 'design_system') }}</button>
+                        <button type="button" class="app-btn" data-tone="accent" data-action="dialog#close">{{ 'action.save'|trans({}, 'design_system') }}</button>
+                    </div>
+                </dialog>
+            </div>
+            <div class="app-sg-demo" data-controller="dialog">
+                <button type="button" class="app-btn" data-variant="subtle" data-action="dialog#open">{{ 'styleguide.modal.open_end'|trans({}, 'design_system') }}</button>
+                <dialog class="app-modal" data-side="end" data-dialog-target="dialog" aria-labelledby="sg-modal-end-title">
+                    <div class="app-modal-header">
+                        <h3 id="sg-modal-end-title">{{ 'styleguide.modal.title_end'|trans({}, 'design_system') }}</h3>
+                        <button type="button" class="app-btn" data-variant="ghost" data-size="sm" data-icon
+                                data-action="dialog#close" aria-label="{{ 'action.close'|trans({}, 'design_system') }}">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M18 6 6 18" />
+                                <path d="m6 6 12 12" />
+                            </svg>
+                        </button>
+                    </div>
+                    <p>{{ 'styleguide.modal.body_end'|trans({}, 'design_system') }}</p>
+                    <div class="app-modal-footer">
+                        <button type="button" class="app-btn" data-variant="ghost" data-action="dialog#close">{{ 'action.cancel'|trans({}, 'design_system') }}</button>
+                        <button type="button" class="app-btn" data-tone="accent" data-action="dialog#close">{{ 'action.save'|trans({}, 'design_system') }}</button>
+                    </div>
+                </dialog>
+            </div>
+            <div class="app-sg-demo" data-controller="dialog">
+                <button type="button" class="app-btn" data-variant="subtle" data-action="dialog#open">{{ 'styleguide.modal.open_start'|trans({}, 'design_system') }}</button>
+                <dialog class="app-modal" data-side="start" data-dialog-target="dialog" aria-labelledby="sg-modal-start-title">
+                    <div class="app-modal-header">
+                        <h3 id="sg-modal-start-title">{{ 'styleguide.modal.title_start'|trans({}, 'design_system') }}</h3>
+                        <button type="button" class="app-btn" data-variant="ghost" data-size="sm" data-icon
+                                data-action="dialog#close" aria-label="{{ 'action.close'|trans({}, 'design_system') }}">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M18 6 6 18" />
+                                <path d="m6 6 12 12" />
+                            </svg>
+                        </button>
+                    </div>
+                    <p>{{ 'styleguide.modal.body_start'|trans({}, 'design_system') }}</p>
+                    <div class="app-modal-footer">
+                        <button type="button" class="app-btn" data-variant="ghost" data-action="dialog#close">{{ 'action.cancel'|trans({}, 'design_system') }}</button>
+                        <button type="button" class="app-btn" data-tone="accent" data-action="dialog#close">{{ 'action.save'|trans({}, 'design_system') }}</button>
+                    </div>
+                </dialog>
+            </div>
+        </section>
+
+        <section class="app-sg-section" id="feedback">
+            <div class="app-section-title">
+                <h2>{{ 'styleguide.section.feedback'|trans({}, 'design_system') }}</h2>
+                <span class="app-muted">{{ 'styleguide.feedback.hint'|trans({}, 'design_system') }}</span>
+            </div>
+            <div class="app-stack">
+                {# Les infobulles : `data-tooltip` suffit, le gabarit pose le comportement sur la
+                   page. Le libellé caché du bouton reste son nom ; la bulle le montre à l'œil. #}
+                <div class="app-card">
+                    <h3>{{ 'styleguide.feedback.tooltip'|trans({}, 'design_system') }}</h3>
+                    <div class="app-sg-demo">
+                        <button type="button" class="app-btn" data-variant="ghost" data-icon data-tooltip="{{ 'action.edit'|trans({}, 'design_system') }}">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" />
+                                <path d="m15 5 4 4" />
+                            </svg>
+                            <span class="app-sr-only">{{ 'action.edit'|trans({}, 'design_system') }}</span>
+                        </button>
+                        <button type="button" class="app-btn" data-variant="ghost" data-tone="danger" data-icon data-tooltip="{{ 'action.delete'|trans({}, 'design_system') }}">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M10 11v6" />
+                                <path d="M14 11v6" />
+                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+                                <path d="M3 6h18" />
+                                <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                            </svg>
+                            <span class="app-sr-only">{{ 'action.delete'|trans({}, 'design_system') }}</span>
+                        </button>
+                        <span class="app-badge" tabindex="0" data-tooltip="{{ 'styleguide.feedback.tooltip_more'|trans({}, 'design_system') }}">{{ 'styleguide.feedback.tooltip_badge'|trans({}, 'design_system') }}</span>
+                    </div>
+                </div>
+
+                {# La confirmation : `confirm` sur un formulaire, et `data-turbo-confirm` de Turbo,
+                   passent tous deux par la fenêtre du gabarit. Le bouton d'action y reprend le
+                   nom et le ton du bouton qui a demandé. #}
+                <turbo-frame id="sg-confirm" class="app-card">
+                    <h3>{{ 'styleguide.feedback.confirm'|trans({}, 'design_system') }}</h3>
+                    <div class="app-sg-demo">
+                        <form method="get" data-controller="confirm" data-action="submit->confirm#ask"
+                              data-confirm-question-value="{{ 'styleguide.confirm.question'|trans({}, 'design_system') }}">
+                            <button type="submit" class="app-btn" data-tone="danger" name="sg-confirmed" value="delete">{{ 'action.delete'|trans({}, 'design_system') }}</button>
+                        </form>
+                        <form method="get" data-turbo-confirm="{{ 'styleguide.feedback.turbo_question'|trans({}, 'design_system') }}">
+                            <button type="submit" class="app-btn" data-variant="subtle" name="sg-confirmed" value="send">{{ 'styleguide.feedback.turbo_send'|trans({}, 'design_system') }}</button>
+                        </form>
+                        {% if app.request.query.has('sg-confirmed') %}
+                            <p class="app-muted" role="status">{{ ('styleguide.feedback.confirmed_' ~ app.request.query.get('sg-confirmed'))|trans({'%time%': 'now'|date('H:i:s')}, 'design_system') }}</p>
+                        {% endif %}
+                    </div>
+                </turbo-frame>
+
+                {# Les messages nés dans la page : l'événement `flashes:show`, envoyé ici par le
+                   bouton lui-même pour la démonstration ; dans une application, par son script. #}
+                <div class="app-card">
+                    <h3>{{ 'styleguide.feedback.toast'|trans({}, 'design_system') }}</h3>
+                    <div class="app-sg-demo">
+                        {% for tone, key in {success: 'success', info: 'notice', warning: 'warning', danger: 'error'} %}
+                            <button type="button" class="app-btn" data-variant="subtle" data-tone="{{ tone }}"
+                                    onclick="window.dispatchEvent(new CustomEvent('flashes:show', { detail: { message: this.dataset.message, tone: this.dataset.tone } }))"
+                                    data-message="{{ ('styleguide.flash.' ~ key)|trans({}, 'design_system') }}">
+                                {{ ('styleguide.feedback.toast_' ~ tone)|trans({}, 'design_system') }}
+                            </button>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                {# Le bouton copier : caché tant que le comportement ne l'a pas découvert. #}
+                <div class="app-card">
+                    <h3>{{ 'styleguide.feedback.copy'|trans({}, 'design_system') }}</h3>
+                    <div class="app-sg-demo" data-stacked>
+                        <div class="app-field" data-controller="copy" data-copy-done-value="{{ 'copy.done'|trans({}, 'design_system') }}">
+                            <label class="app-field-label" for="sg-copy">{{ 'styleguide.feedback.copy_label'|trans({}, 'design_system') }}</label>
+                            <div class="app-input-group">
+                                <input id="sg-copy" type="text" readonly value="https://exemple.org/partage/7f3k-2m9q" data-copy-target="source">
+                                <button type="button" class="app-btn" data-variant="subtle" hidden data-copy-target="button" data-action="copy#copy">
+                                    <svg data-copy-target="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                                        <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+                                    </svg>
+                                    <svg data-copy-target="doneIcon" hidden width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M20 6 9 17l-5-5" />
+                                    </svg>
+                                    <span data-copy-target="label" aria-live="polite">{{ 'copy.label'|trans({}, 'design_system') }}</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                {# L'alerte avant de quitter : changer un champ, puis suivre un lien du menu. #}
+                <form class="app-card" method="get" data-controller="unsaved"
+                      data-unsaved-question-value="{{ 'confirm.unsaved'|trans({}, 'design_system') }}">
+                    <h3>{{ 'styleguide.feedback.unsaved'|trans({}, 'design_system') }}</h3>
+                    <div class="app-sg-demo" data-stacked>
+                        <div class="app-field">
+                            <label class="app-field-label" for="sg-unsaved">{{ 'styleguide.feedback.unsaved_label'|trans({}, 'design_system') }}</label>
+                            <input id="sg-unsaved" type="text" name="sg-unsaved" value="{{ 'styleguide.feedback.unsaved_value'|trans({}, 'design_system') }}">
+                        </div>
+                        <div class="app-row">
+                            <button type="submit" class="app-btn">{{ 'action.save'|trans({}, 'design_system') }}</button>
+                            <span class="app-badge" data-tone="warning" hidden data-unsaved-target="notice">{{ 'styleguide.feedback.unsaved_notice'|trans({}, 'design_system') }}</span>
+                        </div>
+                    </div>
+                </form>
+
+                {# Le chargement : le bloc qui attend porte `aria-busy`, les formes lui sont cachées. #}
+                <div class="app-card" aria-busy="true">
+                    <h3>{{ 'styleguide.feedback.skeleton'|trans({}, 'design_system') }}</h3>
+                    <div aria-hidden="true">
+                        <span class="app-skeleton" data-size="lg"></span>
+                        <span class="app-skeleton"></span>
+                        <span class="app-skeleton"></span>
+                        <span class="app-skeleton"></span>
+                    </div>
+                </div>
             </div>
         </section>
 

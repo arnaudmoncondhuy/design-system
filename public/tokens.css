@@ -100,7 +100,9 @@
 
     --app-teal-400: #2dd4bf;
     --app-teal-700: #0f766e;
+    --app-teal-800: #115e59;
 
+    --app-orange-350: #ff9566;
     --app-orange-400: #fb923c;
     --app-orange-700: #c2410c;
 
@@ -208,9 +210,9 @@
     --app-on-hue-2: var(--app-ink-inverse);
     --app-hue-3: light-dark(var(--app-fuchsia-600), var(--app-fuchsia-400));
     --app-on-hue-3: var(--app-ink-inverse);
-    --app-hue-4: light-dark(var(--app-teal-700), var(--app-teal-400));
+    --app-hue-4: light-dark(var(--app-teal-800), var(--app-teal-400));
     --app-on-hue-4: var(--app-ink-inverse);
-    --app-hue-5: light-dark(var(--app-orange-700), var(--app-orange-400));
+    --app-hue-5: light-dark(var(--app-orange-700), var(--app-orange-350));
     --app-on-hue-5: var(--app-ink-inverse);
     --app-hue-6: light-dark(var(--app-cyan-700), var(--app-cyan-400));
     --app-on-hue-6: var(--app-ink-inverse);
@@ -238,6 +240,24 @@
        palette qui détache ses blocs par l'ombre plutôt que par le trait le rend transparent. */
     --app-card-line: var(--app-line);
     --app-card-shadow: var(--app-shadow-sm);
+
+    /* Le fond d'une carte. Une palette qui renonce aux cartes lui donne celui de la page : les
+       blocs ne se séparent plus que par l'espace et par les filets. */
+    --app-card-bg: var(--app-surface);
+
+    /* La barre du haut, et la barre d'onglets qui en tient lieu au bas d'un téléphone. Une
+       palette qui la fond dans la page lui donne le fond de la page et un filet transparent. */
+    --app-header-bg: var(--app-surface);
+    --app-header-line: var(--app-line);
+
+    /* L'infobulle : un mot posé sur la page, à l'encre de la page en guise de fond, pour se
+       détacher de tout ce qu'elle recouvre. */
+    --app-tooltip-bg: var(--app-ink);
+    --app-tooltip-ink: var(--app-ink-inverse);
+
+    /* La forme grise d'un contenu qui arrive : celle des filets, assez marquée pour se voir sur
+       un bloc comme sur la page, assez sourde pour ne rien signaler. */
+    --app-skeleton: var(--app-line-strong);
 
     /* ═══ Hors couleur ═════════════════════════════════════════════════════════════════ */
 
@@ -280,11 +300,22 @@
        et qu'un composant ne doit donc pas écrire en dur. */
     --app-link-decoration: none;
 
+    /* Le titre de page : sa taille, sa graisse et l'approche de ses lettres. Une palette en fait
+       un titre discret ou un titre d'affiche ; l'approche vaut pour tous les intertitres. */
+    --app-title-size: var(--app-text-2xl);
+    --app-title-weight: var(--app-weight-bold);
+    --app-title-tracking: -.01em;
+
     /* Deux rayons, plus la pilule. Le rayon des petits éléments se déduit de celui des
        conteneurs : les deux restent proportionnés quand on ne change que le premier. */
     --app-radius: 14px;
     --app-radius-ui: calc(var(--app-radius) * 0.6);
     --app-radius-pill: 9999px;
+
+    /* L'épaisseur de tous les traits qui dessinent une forme : carte, champ, bouton bordé,
+       filet de séparation. Les marques d'état — le trait d'un onglet, le liseré d'une alerte —
+       gardent la leur. */
+    --app-line-width: 1px;
 
     /* La gouttière, dont tout espacement est un multiple : la réduire resserre l'interface
        entière, sans qu'aucune règle soit reprise. C'est le réglage de densité. */
@@ -307,8 +338,22 @@
     /* La largeur d'une page qui ne porte qu'une chose : un formulaire, un message, une étape. */
     --app-content-narrow: 26rem;
 
-    /* La largeur du menu latéral, quand la charpente en porte un. */
+    /* La marge intérieure d'une carte, et de ce qui en tient lieu. Une palette sans cartes la
+       ramène à zéro : le contenu s'aligne alors sur le reste de la page. */
+    --app-card-padding: var(--app-space-xl);
+
+    /* La largeur du menu latéral, quand la charpente en porte un, et celle qu'il garde une fois
+       réduit à ses icônes. */
     --app-sidebar-width: 15rem;
+    --app-sidebar-narrow: 4.5rem;
+
+    /* L'écart entre le menu latéral et les bords de la fenêtre, et l'arrondi de ses coins. À
+       zéro, il est collé au bord ; au-delà, il flotte comme une carte posée sur la page. */
+    --app-sidebar-inset: 0px;
+    --app-sidebar-radius: 0px;
+
+    /* La hauteur de la barre d'onglets qui porte la navigation au bas d'un téléphone. */
+    --app-tabbar-height: 4rem;
 
     /* La hauteur des barres du haut. Une seule valeur pour les deux : la marque, à gauche, et
        le contexte de la page, à droite, se posent alors sur la même ligne, et leurs filets se
@@ -340,6 +385,7 @@
        chose qui doive rester atteignable quoi qu'il arrive. */
     --app-z-sticky: 100;
     --app-z-dropdown: 200;
+    --app-z-tooltip: 250;
     --app-z-skip: 300;
 }
 

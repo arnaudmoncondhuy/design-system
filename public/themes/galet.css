@@ -1,0 +1,109 @@
+/*
+ * GALET — des formes douces posées sur du sable : le menu flotte, détaché des bords, les blocs
+ * sont très arrondis et sans contour, et la barre du haut se fond dans la page. Bleu canard pour
+ * l'accent, froid sur le sable chaud. Titres en Bricolage Grotesque, texte en Manrope.
+ *
+ * Le thème a ses deux modes : chaque alias y porte sa valeur claire et sa valeur sombre, et le
+ * mode choisi décide laquelle s'affiche. Il ne redéfinit que des alias, et les polices qu'il
+ * emploie ; aucun composant n'est repris ici.
+ */
+@font-face {
+    font-family: "Bricolage Grotesque";
+    font-style: normal;
+    font-weight: 200 800;
+    font-display: swap;
+    src: url("../fonts/bricolage-grotesque.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: "Manrope";
+    font-style: normal;
+    font-weight: 200 800;
+    font-display: swap;
+    src: url("../fonts/manrope.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+[data-theme="galet"] {
+    --app-font: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --app-font-display: "Bricolage Grotesque", "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --app-weight-medium: 500;
+    --app-weight-semibold: 600;
+    --app-weight-bold: 700;
+    --app-weight-heavy: 800;
+    --app-title-size: 2.25rem;
+    --app-title-weight: 700;
+    --app-title-tracking: -.025em;
+    --app-radius: 22px;
+    --app-radius-ui: 12px;
+
+    --app-bg: light-dark(#f2ece3, #1a1613);
+    --app-surface: light-dark(#fffdf9, #241f1b);
+    --app-raised: light-dark(#f7f1e8, #2c2621);
+    --app-hover: light-dark(#efe6d8, #352d27);
+    --app-ink: light-dark(#2b2420, #efe8e1);
+    --app-ink-soft: light-dark(#4f4640, #cfc5bc);
+    --app-ink-muted: light-dark(#62584f, #ada298);
+    --app-ink-inverse: light-dark(#ffffff, #1a1613);
+    --app-line: light-dark(#e6dccd, #3a322b);
+    --app-line-strong: light-dark(#d4c7b4, #4a4037);
+    --app-line-control: light-dark(#8a7c6e, #857a70);
+
+    --app-neutral: light-dark(#62584f, #ada298);
+    --app-neutral-hover: light-dark(#4f4640, #cfc5bc);
+    --app-neutral-soft: light-dark(#f7f1e8, #2c2621);
+    --app-neutral-ink: light-dark(#4f4640, #cfc5bc);
+    --app-on-neutral: light-dark(#ffffff, #1a1613);
+    --app-accent: light-dark(#1f5f6b, #7fc3d0);
+    --app-accent-hover: light-dark(#174a54, #a0d4de);
+    --app-accent-soft: light-dark(#d6e8f0, #16343a);
+    --app-accent-ink: light-dark(#123f47, #c6ebf1);
+    --app-on-accent: light-dark(#ffffff, #1a1613);
+
+    --app-success: light-dark(#067a46, #34c98a);
+    --app-success-hover: light-dark(#05603a, #5fd8a3);
+    --app-success-soft: light-dark(#e3f5eb, #0f2e22);
+    --app-success-ink: light-dark(#05603a, #b6f0d4);
+    --app-on-success: light-dark(#ffffff, #1a1613);
+    --app-warning: light-dark(#9a5200, #f0a63c);
+    --app-warning-hover: light-dark(#7c4100, #f6bd68);
+    --app-warning-soft: light-dark(#fdf0dc, #3a2a0e);
+    --app-warning-ink: light-dark(#6b3a00, #ffdca8);
+    --app-on-warning: light-dark(#ffffff, #1a1613);
+    --app-danger: light-dark(#c0261b, #ff7a6e);
+    --app-danger-hover: light-dark(#a11e15, #ff9b91);
+    --app-danger-soft: light-dark(#fbeceb, #3d1714);
+    --app-danger-ink: light-dark(#8f1a12, #ffc9c3);
+    --app-on-danger: light-dark(#ffffff, #1a1613);
+    --app-info: light-dark(#1d5fd1, #6ea8ff);
+    --app-info-hover: light-dark(#164bab, #93bfff);
+    --app-info-soft: light-dark(#e6eefc, #13254a);
+    --app-info-ink: light-dark(#123c8a, #cfe0ff);
+    --app-on-info: light-dark(#ffffff, #1a1613);
+
+    /* Les couleurs qui distinguent : olive, ardoise bleue, prune, sauge, bistre, violet. */
+    --app-hue-1: light-dark(#5f6a1e, #b8c46a);
+    --app-on-hue-1: light-dark(#ffffff, #1a1613);
+    --app-hue-2: light-dark(#3b5f86, #94b6dc);
+    --app-on-hue-2: light-dark(#ffffff, #1a1613);
+    --app-hue-3: light-dark(#7d3f62, #d9a0c0);
+    --app-on-hue-3: light-dark(#ffffff, #1a1613);
+    --app-hue-4: light-dark(#3f6b57, #8fc7ac);
+    --app-on-hue-4: light-dark(#ffffff, #1a1613);
+    --app-hue-5: light-dark(#6b4f2a, #c9a77a);
+    --app-on-hue-5: light-dark(#ffffff, #1a1613);
+    --app-hue-6: light-dark(#6b47b8, #b79cf0);
+    --app-on-hue-6: light-dark(#ffffff, #1a1613);
+
+    /* Le menu flotte : détaché des bords, arrondi, sans filet, porté par une ombre douce. */
+    --app-sidebar-inset: 12px;
+    --app-sidebar-radius: var(--app-radius);
+    --app-sidebar-line: transparent;
+    --app-sidebar-shadow: 0 12px 32px -16px light-dark(rgb(73 52 33 / .28), rgb(0 0 0 / .6));
+
+    /* Des blocs sans contour, détachés par leur teinte ; la barre du haut se confond avec la page. */
+    --app-card-line: transparent;
+    --app-card-shadow: 0 1px 2px light-dark(rgb(73 52 33 / .05), rgb(0 0 0 / .3)), 0 8px 24px -12px light-dark(rgb(73 52 33 / .14), rgb(0 0 0 / .4));
+    --app-header-bg: var(--app-bg);
+    --app-header-line: transparent;
+}

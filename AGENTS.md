@@ -48,7 +48,7 @@ d'aujourd'hui, doit rester exact et utile. S'il ne l'est pas, il ne doit pas exi
 
 ## Ce que ce paquet promet, et ce qu'il ne promet pas
 
-Il tient **cinq règles**, et chacune est tenue par un fichier, pas par ce paragraphe :
+Il tient **six règles**, et chacune est tenue par un fichier, pas par ce paragraphe :
 
 1. aucun composant n'écrit de couleur, de taille ni d'espacement absolus — tout passe par un
    alias, et `design-system:doctor` refuse le contraire ;
@@ -60,6 +60,14 @@ Il tient **cinq règles**, et chacune est tenue par un fichier, pas par ce parag
    `aria-current`, `aria-sort`, `aria-selected` ou `disabled`, elle ne les remplace pas ;
 5. un composant coloré n'a qu'une règle pour tous les tons — il cite `--app-tone`, jamais
    `--app-danger`.
+6. une palette change l'allure des blocs, jamais leur ordre ni leur présence — elle peut faire
+   flotter le menu, ôter le cadre des cartes, grossir le titre ou serrer les blocs, mais elle
+   ne déclare que des jetons, et aucune zone n'y perd sa taille : `qa/themes.py` refuse le
+   contraire. Mettre un contenu en avant — un chiffre vedette, par exemple — n'est pas une
+   affaire de palette : c'est l'écran qui le décide. Une palette livrée par le paquet change
+   d'ailleurs la forme, pas seulement les couleurs : le paquet garde peu de palettes, mais
+   vraiment différentes, et `qa/themes.py` refuse celle qui ne déplacerait que l'accent — le
+   contraste renforcé seul en est dispensé.
 
 ## La grammaire
 

@@ -7,9 +7,9 @@
 theme:
     label: Thème
     indigo: Indigo
-    violet: Violet
-    magenta: Magenta
-    multicolor: Multicolore
+    registre: Registre
+    atelier: Atelier
+    galet: Galet
     contrast: Contraste renforcé
 
 mode:
@@ -23,6 +23,19 @@ skip:
 
 sidebar:
     menu: Menu
+    collapse: Réduire le menu
+    expand: Déplier le menu
+
+tabbar:
+    label: Navigation principale
+
+confirm:
+    unsaved: Quitter la page ? Les modifications non enregistrées seront perdues.
+    leave: Quitter sans enregistrer
+
+copy:
+    label: Copier
+    done: Copié
 
 action:
     save: Enregistrer
@@ -66,6 +79,7 @@ styleguide:
         disclosure: Menu et accordéon
         topbar: Barre du haut
         modal: Fenêtre modale
+        feedback: Aides et retours
         behaviors: Comportements
 
     tokens:
@@ -88,6 +102,15 @@ styleguide:
         hint: remplir le bloc « sidebar » suffit à passer en deux colonnes
         example: Exemple de menu latéral
         body: Le contenu prend la colonne qui reste. Sous 60 caractères de large, le menu repasse au-dessus.
+        narrow: le menu réduit à ses icônes, par le bouton du bas de la colonne
+        example_narrow: Exemple de menu réduit
+        body_narrow: Le contenu reprend la largeur que le menu a rendue. Chaque lien garde son nom, lu à voix haute et montré au survol.
+        tabbar: la barre d'onglets du bas, sur un téléphone
+    tabbar:
+        home: Accueil
+        search: Chercher
+        alerts: Alertes
+        account: Compte
     disclosure:
         hint: deux emplois du même élément, que le navigateur ouvre et ferme lui-même
     topbar:
@@ -140,13 +163,23 @@ styleguide:
         content_width: la largeur au-delà de laquelle une ligne devient trop longue à suivre de l'œil
         content_narrow: la largeur d'une page qui ne porte qu'une chose — un formulaire, un message, une étape
         sidebar_width: la largeur du menu latéral, quand la charpente en porte un
+        sidebar_narrow: la largeur du menu réduit à ses icônes
+        sidebar_inset: l'écart entre le menu et les bords de la fenêtre — à zéro, il y est collé
+        sidebar_radius: l'arrondi du menu qui flotte
         topbar_height: la hauteur des barres du haut, la marque et le contexte sur la même ligne
+        tabbar_height: la hauteur de la barre d'onglets du bas, sur un téléphone
+        card_padding: la marge intérieure d'une carte — à zéro, la carte n'est plus qu'une partie de la page
+        line_width: l'épaisseur de tous les filets
         focus_width: l'épaisseur du halo qui dit où l'on est au clavier
         focus_offset: l'écart entre ce halo et l'élément qu'il entoure
         font_size: la taille de la racine, dont toute autre taille se déduit
         link_decoration: le soulignement des liens, qu'une palette destinée à la basse vision déplace
+        title_size: la taille du titre de la page
+        title_weight: la graisse du titre de la page
+        title_tracking: l'approche des titres, resserrée pour les grandes tailles
         z_sticky: ce qui reste collé pendant que la page défile
         z_dropdown: ce qui s'ouvre par-dessus le reste
+        z_tooltip: l'infobulle, au-dessus de ce qui s'ouvre
         z_skip: le lien d'évitement, devant tout, quoi qu'il arrive
 
     variant:
@@ -300,6 +333,15 @@ styleguide:
         open: Ouvrir la fenêtre
         title: Confirmer la suppression
         body: Cette action ne peut pas être annulée.
+        open_wide: Fenêtre large
+        title_wide: Modifier le contrat
+        body_wide: Une fenêtre plus large, pour un formulaire de plusieurs colonnes ou un tableau.
+        open_end: Tiroir à droite
+        title_end: Fiche du client
+        body_end: Le tiroir s'ouvre contre un bord, sur toute la hauteur — on lit la fiche sans perdre la liste de vue.
+        open_start: Tiroir à gauche
+        title_start: Filtres
+        body_start: Le même tiroir, de l'autre côté. Sur un téléphone, il prend tout l'écran.
 
     behaviors:
         hint: ce que le navigateur ne fait pas seul, et rien de plus
@@ -321,7 +363,30 @@ styleguide:
         send: Envoyer
 
     confirm:
-        question: Supprimer « Clé bleue » ?
+        question: Supprimer « Clé bleue » de l'inventaire ? Elle ne sera plus proposée au prêt.
+
+    feedback:
+        hint: ce qui aide, prévient ou répond, sans quitter la page
+        tooltip: Infobulles
+        tooltip_badge: TVA 20 %
+        tooltip_more: Taux normal, appliqué à la main-d'œuvre et au matériel.
+        confirm: Confirmation
+        turbo_question: Envoyer le devis à Garage Lemoine ?
+        turbo_send: Envoyer le devis
+        confirmed_delete: "Suppression reçue par le serveur à %time%."
+        confirmed_send: "Envoi reçu par le serveur à %time%."
+        toast: Messages lancés depuis la page
+        toast_success: Réussite
+        toast_info: Information
+        toast_warning: Avertissement
+        toast_danger: Échec
+        copy: Bouton copier
+        copy_label: Lien de partage
+        unsaved: Modifications non enregistrées
+        unsaved_notice: Modifications non enregistrées
+        unsaved_label: Nom du client
+        unsaved_value: Boulangerie Martel
+        skeleton: Chargement
 
     autorefresh:
         clock: "Heure du serveur : %time% — relue toutes les cinq secondes."
@@ -332,3 +397,106 @@ styleguide:
         notice: Une copie a été envoyée par e-mail.
         warning: Deux fichiers ont été ignorés.
         error: L'envoi a échoué.
+
+    # Les pages d'exemple : une application inventée de suivi de dossiers.
+    example:
+        app: Suivi des dossiers
+        nav: Menu de l'application
+        admin: Administration
+        back: Retour au catalogue
+        due: échéance le
+        sidebar: Exemples
+        help: Aide et contact
+        late_count: en retard
+        page:
+            dashboard: Tableau de bord
+            records: Dossiers
+            form: Modifier un dossier
+            login: Connexion
+            clients: Clients
+            agenda: Agenda
+            settings: Réglages
+        status:
+            late: En retard
+            waiting: En attente du client
+            progress: En cours
+            done: Clos
+            new: Nouveau
+        dashboard:
+            title: Bonjour Camille
+            intro: Voici où en sont les dossiers de l'équipe ce mois-ci.
+            open: Dossiers ouverts
+            open_hint: dont 6 reçus cette semaine
+            closed: Dossiers clos
+            closed_hint: depuis le 1er décembre
+            delay: Délai moyen
+            delay_hint: entre la demande et la première visite
+            late: En retard
+            late_hint: échéance dépassée
+            late_title: Dossiers en retard
+            late_meta: à traiter en priorité, le plus ancien d'abord
+            late_days: "%days% j de retard"
+            see_all: Voir tous les dossiers
+            activity: Activité récente
+            activity_meta: ce que l'équipe a fait depuis hier
+            goals: Objectifs du mois
+            goals_meta: décembre 2026
+            goal_closed: Dossiers clos
+            goal_quotes: Devis envoyés
+            goal_late: Retards encore tolérés
+        records:
+            intro: Tous les dossiers ouverts, du plus récent au plus ancien. Le numéro ouvre la fiche.
+            new: Nouveau dossier
+            export: Exporter
+            search: Chercher un dossier
+            search_placeholder: Client, numéro, objet…
+            owner: Suivi par
+            everyone: Toute l'équipe
+            scope: Afficher
+            scope_open: Ouverts
+            scope_mine: Les miens
+            scope_closed: Clos
+            col_ref: Numéro
+            col_client: Client
+            col_owner: Suivi par
+            col_status: État
+            col_due: Échéance
+            col_amount: Montant
+            contact: Contact
+            step_received: Reçu
+            step_work: Intervention
+            step_billed: Facturé
+            close_record: Clore le dossier
+            close_question: "Clore le dossier %ref% ? Il passera dans les dossiers clos."
+            closed: "Le dossier %ref% est clos."
+            copy_ref: Copier le numéro
+        form:
+            title: Modifier le dossier
+            alert: "Le dossier n'est pas enregistré : l'adresse e-mail est à corriger."
+            alert_link: Aller au champ
+            client_name: Nom du client
+            amount: Montant (€)
+            unsaved: Modifications non enregistrées
+            saved: "Les modifications du dossier %ref% sont enregistrées."
+            client: Client
+            email: Adresse e-mail
+            phone: Téléphone
+            work: Intervention
+            subject: Objet
+            details: Ce qu'il faut faire
+            details_hint: Visible du client sur le devis.
+            priority: Priorité
+            priority_low: Basse
+            priority_normal: Normale
+            priority_high: Haute
+            notify: Prévenir
+            notify_client: Envoyer un e-mail au client à chaque étape
+            notify_team: Prévenir toute l'équipe
+            billable: Intervention facturable
+        login:
+            title: Connexion
+            intro: Entrez votre adresse et votre mot de passe.
+            password: Mot de passe
+            password_missing: Saisissez votre mot de passe.
+            remember: Rester connecté sur cet appareil
+            submit: Se connecter

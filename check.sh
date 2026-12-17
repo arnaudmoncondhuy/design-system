@@ -91,10 +91,22 @@ else
     echo -e "${RED}✘ Des paires passent sous leur seuil.${NC}"
 fi
 
-# ── 4. Catalogue ───────────────────────────────────────────────────────────────────────────
+# ── 4. Palettes ────────────────────────────────────────────────────────────────────────────
+# Une palette change l'allure des blocs, jamais leur ordre ni leur présence : elle ne déclare
+# que des jetons, et aucune zone n'y perd sa taille.
+echo -e "\n${YELLOW}Étape 4 : les palettes ne changent que l'allure…${NC}"
+python3 "$QA_DIR/themes.py" public/themes/*.css
+PALETTES_EXIT=$?
+if [ $PALETTES_EXIT -eq 0 ]; then
+    echo -e "${GREEN}✔ Chaque palette ne déclare que des jetons.${NC}"
+else
+    echo -e "${RED}✘ Une palette touche à l'ordre ou à la présence des blocs.${NC}"
+fi
+
+# ── 5. Catalogue ───────────────────────────────────────────────────────────────────────────
 # Un composant ou un jeton que la vitrine ne montre pas n'est pas cassé : il est introuvable,
 # et rien d'autre que ce rapprochement ne le dit.
-echo -e "\n${YELLOW}Étape 4 : le catalogue montre tout ce qu'il déclare…${NC}"
+echo -e "\n${YELLOW}Étape 5 : le catalogue montre tout ce qu'il déclare…${NC}"
 python3 "$QA_DIR/catalogue.py"
 CATALOGUE_EXIT=$?
 if [ $CATALOGUE_EXIT -eq 0 ]; then
@@ -103,10 +115,34 @@ else
     echo -e "${RED}✘ Le catalogue ne montre pas tout, ou une feuille ne se tient pas.${NC}"
 fi
 
-# ── 5. Fonctions de mise au point oubliées ─────────────────────────────────────────────────
+# ── 6. Décisions ───────────────────────────────────────────────────────────────────────────
+# Une règle convenue pour le paquet ne se perd pas sans bruit : chaque contrôle porte son nom,
+# et la redit quand un changement la contredit.
+echo -e "\n${YELLOW}Étape 6 : les règles décidées tiennent…${NC}"
+python3 "$QA_DIR/decisions.py"
+DECISIONS_EXIT=$?
+if [ $DECISIONS_EXIT -eq 0 ]; then
+    echo -e "${GREEN}✔ Toutes les règles décidées tiennent.${NC}"
+else
+    echo -e "${RED}✘ Un changement contredit une règle décidée.${NC}"
+fi
+
+# ── 7. Traductions ─────────────────────────────────────────────────────────────────────────
+# Un fichier de traduction illisible arrête l'application entière, et aucune autre étape ne
+# le lit.
+echo -e "\n${YELLOW}Étape 7 : les traductions se lisent…${NC}"
+python3 "$QA_DIR/translations.py"
+TRADUCTIONS_EXIT=$?
+if [ $TRADUCTIONS_EXIT -eq 0 ]; then
+    echo -e "${GREEN}✔ Traductions lisibles.${NC}"
+else
+    echo -e "${RED}✘ Un fichier de traduction ne se lit pas.${NC}"
+fi
+
+# ── 8. Fonctions de mise au point oubliées ─────────────────────────────────────────────────
 # Les deux langages du paquet, parce qu'un `console.log` oublié dans un contrôleur Stimulus
 # part chez tous les visiteurs de toutes les applications qui l'installent.
-echo -e "\n${YELLOW}Étape 5 : détection des fonctions de debug…${NC}"
+echo -e "\n${YELLOW}Étape 8 : détection des fonctions de debug…${NC}"
 DEBUG_PHP=$(grep -rE "(^|[^a-zA-Z_>])(var_dump|dump|dd)\(" src config \
     --include="*.php" 2>/dev/null || true)
 DEBUG_JS=$(grep -rnE "(^|[^a-zA-Z_.])(console\.(log|debug|warn)|debugger)\b" public/controllers \
@@ -122,10 +158,10 @@ else
     DEBUG_EXIT=1
 fi
 
-# ── 6. Secrets ─────────────────────────────────────────────────────────────────────────────
+# ── 9. Secrets ─────────────────────────────────────────────────────────────────────────────
 # `detect` scanne l'historique complet, pas seulement le diff : un secret retiré d'un fichier
 # reste dans les objets git.
-echo -e "\n${YELLOW}Étape 6 : détection de secrets (Gitleaks)…${NC}"
+echo -e "\n${YELLOW}Étape 9 : détection de secrets (Gitleaks)…${NC}"
 GITLEAKS="$QA_DIR/bin/gitleaks"
 if [ ! -x "$GITLEAKS" ]; then
     echo -e "${YELLOW}→ Installation de Gitleaks…${NC}"
@@ -152,7 +188,9 @@ fi
 # ── Bilan ──────────────────────────────────────────────────────────────────────────────────
 echo -e "\n----------------------------------------"
 if [ "${COMPOSER_EXIT:-0}" -eq 0 ] && [ "${SYNTAXE_EXIT:-0}" -eq 0 ] \
-   && [ "${CONTRASTE_EXIT:-0}" -eq 0 ] && [ "${CATALOGUE_EXIT:-0}" -eq 0 ] \
+   && [ "${CONTRASTE_EXIT:-0}" -eq 0 ] && [ "${PALETTES_EXIT:-0}" -eq 0 ] \
+   && [ "${CATALOGUE_EXIT:-0}" -eq 0 ] && [ "${DECISIONS_EXIT:-0}" -eq 0 ] \
+   && [ "${TRADUCTIONS_EXIT:-0}" -eq 0 ] \
    && [ "${DEBUG_EXIT:-0}" -eq 0 ] && [ "${GITLEAKS_EXIT:-0}" -eq 0 ]; then
     echo -e "${GREEN}TOUT EST OK — le paquet est publiable.${NC}"
     exit 0

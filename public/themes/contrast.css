@@ -31,6 +31,10 @@
     --app-line-strong: #ffffff;
     --app-line-control: #ffffff;
 
+    /* Un contenu qui arrive reste une forme sourde : blanc comme les filets, il se lirait comme
+       un bloc plein. */
+    --app-skeleton: var(--app-hover);
+
     /* Les six tons. Le survol est blanc partout : sur cette palette il n'existe pas de teinte
        intermédiaire entre une couleur saturée et le blanc qui garde ses 7:1. */
     --app-neutral: #ffffff;

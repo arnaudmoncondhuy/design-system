@@ -10,10 +10,12 @@
     des deux montrer : c'est le seul cas où un script se pose dans `<head>`, avant toute peinture.
 
     Les blocs qu'une application remplit : `title`, `javascripts`, `brand`, `nav`,
-    `header_actions`, `sidebar`, `sidebar_actions`, `body`, `footer`. `stylesheets` appelle
-    `parent()` pour garder les feuilles du paquet.
+    `header_actions`, `sidebar`, `sidebar_actions`, `sidebar_collapsible`, `sidebar_size`, `tabbar`,
+    `shell_attributes`, `header_attributes`, `body`, `footer`. `stylesheets` appelle
+    `parent()` pour garder les feuilles du paquet. `confirm_dialog`, vidé, rend les questions de
+    confirmation à la boîte du navigateur.
 
-    `sidebar_actions` se pose en tête du menu latéral, entre la marque et le bouton de repli : ce
+    `sidebar_actions` se pose en tête du menu latéral, entre la marque et le bouton qui le réduit : ce
     qui doit rester sous la main même menu replié, comme un lanceur d'applications.
 
     Remplir `sidebar` suffit à faire passer la charpente en deux colonnes : le bloc est rendu
@@ -23,6 +25,18 @@
     Une page qui ne porte qu'une chose — une connexion, une erreur — remplit `layout` avec
     `centered` ; un menu latéral, s'il y en a un, l'emporte sur ce choix.
 
+    Remplir `sidebar_collapsible` (n'importe quel texte) offre de réduire le menu latéral à ses
+    icônes. Chaque lien du menu porte alors son dessin, et son nom dans un `<span
+    class="app-nav-label">`. Le choix se garde dans le cookie `sidebar` ; `sidebar_size` le relit, et
+    une application qui le range ailleurs — sur le compte connecté — remplit ce bloc avec `narrow`
+    ou `wide`.
+
+    `tabbar` porte, sur un téléphone, les quatre ou cinq destinations les plus courantes au bas de
+    l'écran : des liens `app-tabbar-item`, chacun avec son dessin et un nom court.
+
+    `shell_attributes` et `header_attributes` ajoutent des attributs à la charpente et à
+    l'en-tête — `data-sticky` sur l'en-tête, par exemple, ou un contrôleur Stimulus.
+
     La marque va là où se trouve le coin haut gauche : en tête du menu latéral s'il y en a un,
     dans l'en-tête sinon. Le bloc `brand` est défini une seule fois, et rendu à l'endroit qui
     convient.
@@ -31,6 +45,12 @@
 {% set has_sidebar = sidebar|trim is not empty %}
 {% set layout %}{% block layout %}{% endblock %}{% endset %}
 {% set layout = has_sidebar ? 'sidebar' : layout|trim %}
+{% set sidebar_collapsible %}{% block sidebar_collapsible %}{% endblock %}{% endset %}
+{% set sidebar_collapsible = has_sidebar and sidebar_collapsible|trim is not empty %}
+{% set sidebar_size %}{% block sidebar_size %}{{ app.request and app.request.cookies.get('sidebar') == 'narrow' ? 'narrow' : 'wide' }}{% endblock %}{% endset %}
+{% set sidebar_size = sidebar_collapsible and sidebar_size|trim == 'narrow' ? 'narrow' : 'wide' %}
+{% set tabbar %}{% block tabbar %}{% endblock %}{% endset %}
+{% set has_tabbar = tabbar|trim is not empty %}
 <!DOCTYPE html>
 {% set appearance = theme_appearance() %}
 <html lang="{% block lang %}fr{% endblock %}" data-theme="{{ appearance.shown.value }}" data-mode="{{ appearance.mode.value }}" data-theme-light="{{ appearance.light.value }}" data-theme-dark="{{ appearance.dark.value }}">
@@ -63,18 +83,39 @@
 
         {% block javascripts %}{% endblock %}
     </head>
-    <body>
+    {# Les infobulles valent pour toute la page : un seul comportement les sert toutes. #}
+    <body data-controller="tooltip">
         <a class="app-skip-link" href="#app-content">{{ 'skip.content'|trans({}, 'design_system') }}</a>
 
-        <div class="app-shell"{% if layout %} data-layout="{{ layout }}"{% endif %}>
+        <div class="app-shell"{% if layout %} data-layout="{{ layout }}"{% endif %}{% if sidebar_collapsible %} data-sidebar-size="{{ sidebar_size }}"{% endif %}{% if has_tabbar %} data-tabbar{% endif %} {% block shell_attributes %}{% endblock %}>
             {% if has_sidebar %}
                 {# Le bouton n'apparaît que sur un écran étroit, où le comportement `sidebar`
                    replie le panneau. `aria-controls` et `aria-expanded` disent au lecteur
                    d'écran ce que le bouton commande, et dans quel état il se trouve. #}
-                <aside class="app-sidebar" data-controller="sidebar">
+                <aside class="app-sidebar" data-controller="sidebar"{% if sidebar_collapsible %} data-sidebar-size="{{ sidebar_size }}"{% endif %}
+                       data-sidebar-collapse-label-value="{{ 'sidebar.collapse'|trans({}, 'design_system') }}"
+                       data-sidebar-expand-label-value="{{ 'sidebar.expand'|trans({}, 'design_system') }}">
                     <div class="app-sidebar-head">
                         {{ block('brand') }}
                         {% block sidebar_actions %}{% endblock %}
+                        {% if sidebar_collapsible %}
+                            {# Caché tant que le comportement ne l'a pas découvert : sans script, il
+                               ne réduirait rien, et une commande sans effet n'a pas à s'afficher. #}
+                            <button type="button" class="app-btn app-sidebar-collapse" data-variant="ghost" data-icon hidden
+                                    data-sidebar-target="collapse" data-action="sidebar#resize">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect width="18" height="18" x="3" y="3" rx="2" />
+                                    <path d="M9 3v18" />
+                                    <path d="m16 15-3-3 3-3" />
+                                </svg>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect width="18" height="18" x="3" y="3" rx="2" />
+                                    <path d="M9 3v18" />
+                                    <path d="m14 9 3 3-3 3" />
+                                </svg>
+                                <span class="app-sr-only" data-sidebar-target="collapseLabel">{{ (sidebar_size == 'narrow' ? 'sidebar.expand' : 'sidebar.collapse')|trans({}, 'design_system') }}</span>
+                            </button>
+                        {% endif %}
                         <button type="button" class="app-btn app-sidebar-toggle" data-variant="subtle" data-icon
                                 data-sidebar-target="toggle" data-action="sidebar#toggle"
                                 aria-expanded="true" aria-controls="app-sidebar-panel">
@@ -99,14 +140,21 @@
                             <span class="app-sr-only">{{ 'action.close'|trans({}, 'design_system') }}</span>
                         </button>
                         {{ sidebar }}
+                        {# Le choix du thème, rendu une seconde fois au bas du tiroir : sur un écran
+                           étroit, il quitte l'en-tête pour lui laisser une seule ligne. Une
+                           application qui vide `theme_picker` le retire des deux endroits. #}
+                        {% set drawer_theme %}{% with {theme_field_suffix: '-drawer'} %}{{ block('theme_picker') }}{% endwith %}{% endset %}
+                        {% if drawer_theme|trim is not empty %}
+                            <div class="app-sidebar-theme">{{ drawer_theme }}</div>
+                        {% endif %}
                     </dialog>
                 </aside>
             {% endif %}
 
             {% block header %}
-                <header class="app-header">
+                <header class="app-header" {% block header_attributes %}{% endblock %}>
                     {% if not has_sidebar %}
-                        {% block brand %}<span class="app-brand">{% block brand_label %}{% endblock %}</span>{% endblock %}
+                        {% block brand %}<span class="app-brand"><span class="app-brand-label">{% block brand_label %}{% endblock %}</span></span>{% endblock %}
                     {% endif %}
                     {% block nav %}{% endblock %}
                     <span class="app-header-spacer"></span>
@@ -116,7 +164,8 @@
                         application qui le veut ailleurs — au bas de son menu de compte — vide
                         `theme_picker` et appelle `block('theme_control')` où elle veut, ou
                         `block('theme_select')` et `block('mode_select')` séparément, chacun sous
-                        sa propre étiquette.
+                        sa propre étiquette. Avec un menu latéral, le bloc est rendu aussi au bas du
+                        tiroir, et c'est là qu'il s'affiche sur un écran étroit.
                     #}
                     {% block theme_picker %}
                         {% block theme_control %}
@@ -124,8 +173,8 @@
                                 {% block theme_select %}
                                     {% set appearance = theme_appearance() %}
                                     <div class="app-field" data-size="sm" data-controller="theme">
-                                        <label class="app-sr-only" for="app-theme">{{ 'theme.label'|trans({}, 'design_system') }}</label>
-                                        <select id="app-theme" data-action="theme#chooseTheme">
+                                        <label class="app-sr-only" for="app-theme{{ theme_field_suffix ?? '' }}">{{ 'theme.label'|trans({}, 'design_system') }}</label>
+                                        <select id="app-theme{{ theme_field_suffix ?? '' }}" data-action="theme#chooseTheme">
                                             {% for palette in available_themes() %}
                                                 {# Le libellé vient de la feuille quand elle en déclare un ; sinon de la traduction. #}
                                                 <option value="{{ palette.value }}" data-light="{{ theme_shown_in(palette, 'light') }}" data-dark="{{ theme_shown_in(palette, 'dark') }}"{{ appearance.theme.value == palette.value ? ' selected' : '' }}>
@@ -138,8 +187,8 @@
                                 {% block mode_select %}
                                     {% set appearance = theme_appearance() %}
                                     <div class="app-field" data-size="sm" data-controller="theme">
-                                        <label class="app-sr-only" for="app-mode">{{ 'mode.label'|trans({}, 'design_system') }}</label>
-                                        <select id="app-mode" data-action="theme#chooseMode">
+                                        <label class="app-sr-only" for="app-mode{{ theme_field_suffix ?? '' }}">{{ 'mode.label'|trans({}, 'design_system') }}</label>
+                                        <select id="app-mode{{ theme_field_suffix ?? '' }}" data-action="theme#chooseMode">
                                             {% for mode in theme_modes() %}
                                                 <option value="{{ mode.value }}"{{ appearance.mode == mode ? ' selected' : '' }}>
                                                     {{ ('mode.' ~ mode.value)|trans({}, 'design_system') }}
@@ -165,6 +214,30 @@
             </main>
 
             {% block footer %}{% endblock %}
+
+            {% if has_tabbar %}
+                <nav class="app-tabbar" aria-label="{{ 'tabbar.label'|trans({}, 'design_system') }}">{{ tabbar }}</nav>
+            {% endif %}
         </div>
+
+        {#
+            La question posée avant une action — par le comportement `confirm`, par `unsaved`, et
+            par `data-turbo-confirm` de Turbo. Rendue une fois, vide : la question et le nom du
+            bouton d'action viennent de celui qui demande. « Annuler » reçoit le focus en premier.
+        #}
+        {% block confirm_dialog %}
+            <dialog class="app-modal app-confirm" data-controller="confirmation" aria-labelledby="app-confirm-question"
+                    data-confirmation-accept-value="{{ 'action.confirm'|trans({}, 'design_system') }}"
+                    data-confirmation-unsaved-value="{{ 'confirm.unsaved'|trans({}, 'design_system') }}"
+                    data-confirmation-leave-value="{{ 'confirm.leave'|trans({}, 'design_system') }}">
+                <form method="dialog">
+                    <p class="app-confirm-question" id="app-confirm-question" data-confirmation-target="question"></p>
+                    <div class="app-modal-footer">
+                        <button type="submit" class="app-btn" data-variant="ghost" value="cancel" autofocus>{{ 'action.cancel'|trans({}, 'design_system') }}</button>
+                        <button type="submit" class="app-btn" value="confirm" data-confirmation-target="accept">{{ 'action.confirm'|trans({}, 'design_system') }}</button>
+                    </div>
+                </form>
+            </dialog>
+        {% endblock %}
     </body>
 </html>

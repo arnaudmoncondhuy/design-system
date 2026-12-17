@@ -1,0 +1,108 @@
+{#
+    La charpente commune des pages d'exemple : une application inventée de suivi de dossiers,
+    avec son menu, sa barre du haut et son compte. Chaque page dit laquelle elle est par le bloc
+    `current`, et remplit `breadcrumb` et `body`.
+
+    Les données sont inventées et écrites ici, comme les rendrait un contrôleur : aucune ne
+    vient d'une application. Comme la vitrine, cette page étend le gabarit de l'application,
+    qui pose ses scripts.
+#}
+{% extends 'base.html.twig' %}
+
+{% set current %}{% block current %}{% endblock %}{% endset %}
+{% set current = current|trim %}
+{% set late_count = records|filter((item) => item.status == 'late')|length %}
+{% set icons = {
+    dashboard: '<rect width="7" height="9" x="3" y="3" rx="1" /> <rect width="7" height="5" x="14" y="3" rx="1" /> <rect width="7" height="9" x="14" y="12" rx="1" /> <rect width="7" height="5" x="3" y="16" rx="1" />',
+    records: '<path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2" />',
+    clients: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" />',
+    agenda: '<path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" />',
+    settings: '<path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /> <circle cx="12" cy="12" r="3" />',
+    catalogue: '<path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z" /> <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /> <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /> <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /> <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />',
+} %}
+
+{% block title %}{% block page_title %}{% endblock %} — {{ 'styleguide.example.app'|trans({}, 'design_system') }}{% endblock %}
+
+{% block brand_label %}{{ 'styleguide.example.app'|trans({}, 'design_system') }}{% endblock %}
+
+{% block sidebar_collapsible %}1{% endblock %}
+
+{# Ce que le serveur dirait après un envoi : la page d'exemple n'enregistre rien, elle le
+   rejoue d'après l'adresse. #}
+{% block flashes %}
+    {% set request = app.request.query %}
+    {% if request.has('closed') %}
+        {{ include('@DesignSystem/flashes.html.twig', {flashes: {success: ['styleguide.example.records.closed'|trans({'%ref%': request.get('closed')}, 'design_system')]}}) }}
+    {% elseif request.has('saved') %}
+        {{ include('@DesignSystem/flashes.html.twig', {flashes: {success: ['styleguide.example.form.saved'|trans({'%ref%': request.get('saved')}, 'design_system')]}}) }}
+    {% else %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}
+
+{% block sidebar %}
+    {% set links = {
+        dashboard: path('design_system_styleguide_example', {page: 'dashboard'}),
+        records: path('design_system_styleguide_example', {page: 'records'}),
+    } %}
+    <nav class="app-nav" data-orientation="vertical" aria-label="{{ 'styleguide.example.nav'|trans({}, 'design_system') }}">
+        {% for page, href in links %}
+            <a class="app-nav-item" href="{{ href }}"{% if page == current %} aria-current="page"{% endif %}>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ icons[page]|raw }}</svg>
+                <span class="app-nav-label">{{ ('styleguide.example.page.' ~ page)|trans({}, 'design_system') }}</span>
+                {% if page == 'records' %}<span class="app-badge" data-variant="solid" data-tone="danger">{{ late_count }}<span class="app-sr-only"> {{ 'styleguide.example.late_count'|trans({}, 'design_system') }}</span></span>{% endif %}
+            </a>
+        {% endfor %}
+        {# Les pages que l'exemple ne construit pas restent à leur place, sans destination. #}
+        {% for page in ['clients', 'agenda'] %}
+            <a class="app-nav-item" aria-disabled="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ icons[page]|raw }}</svg>
+                <span class="app-nav-label">{{ ('styleguide.example.page.' ~ page)|trans({}, 'design_system') }}</span>
+            </a>
+        {% endfor %}
+        <span class="app-nav-heading">{{ 'styleguide.example.admin'|trans({}, 'design_system') }}</span>
+        <a class="app-nav-item" aria-disabled="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ icons.settings|raw }}</svg>
+            <span class="app-nav-label">{{ 'styleguide.example.page.settings'|trans({}, 'design_system') }}</span>
+        </a>
+        <a class="app-nav-item" href="{{ path('design_system_styleguide') }}">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ icons.catalogue|raw }}</svg>
+            <span class="app-nav-label">{{ 'styleguide.example.back'|trans({}, 'design_system') }}</span>
+        </a>
+    </nav>
+    <div class="app-sidebar-footer">
+        <details class="app-menu" data-controller="menu" data-drop="up" data-align="start">
+            <summary class="app-account">
+                <span class="app-avatar" data-hue="2">CL</span>
+                <span class="app-account-name">Camille Laurent</span>
+            </summary>
+            <div class="app-menu-panel">
+                <div class="app-menu-head">
+                    <span class="app-avatar" data-hue="2">CL</span>
+                    <div>
+                        <p class="app-list-title">Camille Laurent</p>
+                        <p class="app-list-meta">camille.laurent@example.org</p>
+                    </div>
+                </div>
+                <a class="app-menu-item" aria-disabled="true">{{ 'styleguide.menu.profile'|trans({}, 'design_system') }}</a>
+                <a class="app-menu-item" aria-disabled="true">{{ 'styleguide.example.help'|trans({}, 'design_system') }}</a>
+                <hr class="app-menu-separator">
+                {{ block('theme_control') }}
+                <hr class="app-menu-separator">
+                <a class="app-menu-item" data-tone="danger" href="{{ path('design_system_styleguide_example', {page: 'login'}) }}">{{ 'styleguide.menu.logout'|trans({}, 'design_system') }}</a>
+            </div>
+        </details>
+    </div>
+{% endblock %}
+
+{% block nav %}
+    <nav aria-label="{{ 'styleguide.breadcrumb.label'|trans({}, 'design_system') }}">
+        <ol class="app-breadcrumb">
+            <li><a href="{{ path('design_system_styleguide_example', {page: 'dashboard'}) }}">{{ 'styleguide.breadcrumb.home'|trans({}, 'design_system') }}</a></li>
+            {% block breadcrumb %}{% endblock %}
+        </ol>
+    </nav>
+{% endblock %}
+
+{# Comme dans une application réelle, la palette se choisit dans le menu du compte. #}
+{% block theme_picker %}{% endblock %}

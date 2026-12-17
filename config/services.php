@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use ArnaudMoncondhuy\DesignSystem\Controller\StyleguideController;
+use ArnaudMoncondhuy\DesignSystem\Controller\StyleguideExampleController;
 use ArnaudMoncondhuy\DesignSystem\DesignSystemBundle;
 use ArnaudMoncondhuy\DesignSystem\Theme\CookieThemeStorage;
 use ArnaudMoncondhuy\DesignSystem\Theme\NoThemeStorage;
@@ -41,5 +42,9 @@ return static function (Symfony\Component\DependencyInjection\Loader\Configurato
     // La vitrine n'est joignable que si l'application importe `config/routes.php`.
     $services->set(StyleguideController::class)
         ->args([service('twig')])
+        ->tag('controller.service_arguments');
+
+    $services->set(StyleguideExampleController::class)
+        ->args([service('twig'), service('router')])
         ->tag('controller.service_arguments');
 };

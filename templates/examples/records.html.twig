@@ -1,0 +1,193 @@
+{#
+    Page d'exemple : la liste des dossiers, ses filtres, son tri et sa pagination. Le numéro d'un
+    dossier ouvre sa fiche dans un tiroir, sans quitter la liste. La ligne du dossier que
+    l'adresse nomme est celle qui est retenue.
+#}
+{% extends '@DesignSystem/examples/base.html.twig' %}
+
+{% block current %}records{% endblock %}
+{% block page_title %}{{ 'styleguide.example.page.records'|trans({}, 'design_system') }}{% endblock %}
+
+{% block breadcrumb %}
+    <li><span aria-current="page">{{ 'styleguide.example.page.records'|trans({}, 'design_system') }}</span></li>
+{% endblock %}
+
+{% block body %}
+    {% set statuses = {
+        late: 'danger',
+        waiting: 'warning',
+        progress: 'accent',
+        new: 'neutral',
+    } %}
+
+    <div class="app-stack">
+        <div>
+            <h1>{{ 'styleguide.example.page.records'|trans({}, 'design_system') }}</h1>
+            <p class="app-muted">{{ 'styleguide.example.records.intro'|trans({}, 'design_system') }}</p>
+        </div>
+
+        <div class="app-row">
+            <a class="app-btn" data-tone="accent" href="{{ path('design_system_styleguide_example', {page: 'form'}) }}">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14" />
+                    <path d="M12 5v14" />
+                </svg>
+                {{ 'styleguide.example.records.new'|trans({}, 'design_system') }}
+            </a>
+            <button type="button" class="app-btn" data-variant="subtle">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 15V3" />
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <path d="m7 10 5 5 5-5" />
+                </svg>
+                {{ 'styleguide.example.records.export'|trans({}, 'design_system') }}
+            </button>
+        </div>
+
+        <form class="app-grid" role="search" onsubmit="return false">
+            <div class="app-field">
+                <label class="app-field-label" for="records-search">{{ 'styleguide.example.records.search'|trans({}, 'design_system') }}</label>
+                <div class="app-input-group">
+                    <input id="records-search" type="search" placeholder="{{ 'styleguide.example.records.search_placeholder'|trans({}, 'design_system') }}">
+                    <button type="submit" class="app-btn" data-variant="subtle">{{ 'styleguide.form.search_action'|trans({}, 'design_system') }}</button>
+                </div>
+            </div>
+            <div class="app-field">
+                <label class="app-field-label" for="records-owner">{{ 'styleguide.example.records.owner'|trans({}, 'design_system') }}</label>
+                <select id="records-owner">
+                    <option>{{ 'styleguide.example.records.everyone'|trans({}, 'design_system') }}</option>
+                    <option>Camille Laurent</option>
+                    <option>Inès Garnier</option>
+                    <option>Yanis Morel</option>
+                </select>
+            </div>
+            <fieldset class="app-field">
+                <legend class="app-field-label">{{ 'styleguide.example.records.scope'|trans({}, 'design_system') }}</legend>
+                <div class="app-segmented">
+                    {% for value in ['open', 'mine', 'closed'] %}
+                        <label>
+                            <input type="radio" name="records-scope"{{ value == 'open' ? ' checked' : '' }}>
+                            <span>{{ ('styleguide.example.records.scope_' ~ value)|trans({}, 'design_system') }}</span>
+                        </label>
+                    {% endfor %}
+                </div>
+            </fieldset>
+        </form>
+
+        <div data-controller="dialog">
+            <div class="app-table-wrap">
+                <table class="app-table" data-stack>
+                    <thead>
+                        <tr>
+                            <th scope="col" aria-sort="descending"><a class="app-table-sort" href="#">{{ 'styleguide.example.records.col_ref'|trans({}, 'design_system') }}</a></th>
+                            <th scope="col"><a class="app-table-sort" href="#">{{ 'styleguide.example.records.col_client'|trans({}, 'design_system') }}</a></th>
+                            <th scope="col">{{ 'styleguide.example.records.col_owner'|trans({}, 'design_system') }}</th>
+                            <th scope="col"><a class="app-table-sort" href="#">{{ 'styleguide.example.records.col_status'|trans({}, 'design_system') }}</a></th>
+                            <th scope="col"><a class="app-table-sort" href="#">{{ 'styleguide.example.records.col_due'|trans({}, 'design_system') }}</a></th>
+                            <th scope="col" data-numeric>{{ 'styleguide.example.records.col_amount'|trans({}, 'design_system') }}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in records %}
+                            <tr{% if item.ref == selected %} aria-selected="true"{% endif %}>
+                                <td data-slot="title">
+                                    {# Un lien vers la fiche, comme dans une application ; ici, il l'ouvre en tiroir. #}
+                                    <a href="{{ path('design_system_styleguide_example', {page: 'records', record: item.ref}) }}"
+                                       data-action="dialog#open:prevent" data-dialog-id-param="record-{{ item.ref }}">{{ item.ref }}</a>
+                                </td>
+                                <td data-slot="detail">
+                                    <strong>{{ item.client }}</strong><br>
+                                    <span class="app-muted">{{ item.subject }}</span>
+                                </td>
+                                <td>
+                                    <span class="app-row">
+                                        <span class="app-avatar" data-hue="{{ item.hue }}" data-size="sm">{{ item.initials }}</span>
+                                        {{ item.owner }}
+                                    </span>
+                                </td>
+                                <td data-slot="aside"><span class="app-badge" data-tone="{{ statuses[item.status] }}">{{ ('styleguide.example.status.' ~ item.status)|trans({}, 'design_system') }}</span></td>
+                                <td class="app-tabular-nums">{{ item.due|date('d/m/Y') }}</td>
+                                <td data-numeric>{{ item.amount ?? '—' }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            {# La fiche de chaque dossier, posée contre le bord : on la lit sans perdre la liste. #}
+            {% for item in records %}
+            <dialog class="app-modal" data-side="end" data-dialog-target="dialog" id="record-{{ item.ref }}" aria-labelledby="record-{{ item.ref }}-title">
+                <div class="app-modal-header">
+                    <div>
+                        <div class="app-row">
+                            <h2 id="record-{{ item.ref }}-title">{{ item.ref }}</h2>
+                            <button type="button" class="app-btn" data-variant="ghost" data-size="sm" data-icon hidden
+                                    data-controller="copy" data-action="copy#copy" data-copy-text-value="{{ item.ref }}"
+                                    data-copy-done-value="{{ 'copy.done'|trans({}, 'design_system') }}"
+                                    data-tooltip="{{ 'styleguide.example.records.copy_ref'|trans({}, 'design_system') }}">
+                            <svg data-copy-target="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+                            </svg>
+                            <svg data-copy-target="doneIcon" hidden width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M20 6 9 17l-5-5" />
+                            </svg>
+                                <span class="app-sr-only" data-copy-target="label" aria-live="polite">{{ 'styleguide.example.records.copy_ref'|trans({}, 'design_system') }}</span>
+                            </button>
+                        </div>
+                        <p class="app-muted">{{ item.client }} — {{ item.subject }}</p>
+                    </div>
+                    <button type="button" class="app-btn" data-variant="ghost" data-size="sm" data-icon
+                            data-action="dialog#close" aria-label="{{ 'action.close'|trans({}, 'design_system') }}">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M18 6 6 18" />
+                            <path d="m6 6 12 12" />
+                        </svg>
+                    </button>
+                </div>
+                <div class="app-stack">
+                    <ol class="app-steps">
+                        {% for step in ['received', 'work', 'billed'] %}
+                            <li class="app-steps-item"{% if loop.index < item.step %} data-done{% elseif loop.index == item.step %} aria-current="step"{% endif %}>{{ ('styleguide.example.records.step_' ~ step)|trans({}, 'design_system') }}</li>
+                        {% endfor %}
+                    </ol>
+                    <dl class="app-dl">
+                        <dt>{{ 'styleguide.example.records.col_status'|trans({}, 'design_system') }}</dt>
+                        <dd><span class="app-badge" data-tone="{{ statuses[item.status] }}">{{ ('styleguide.example.status.' ~ item.status)|trans({}, 'design_system') }}</span></dd>
+                        <dt>{{ 'styleguide.example.records.col_owner'|trans({}, 'design_system') }}</dt>
+                        <dd>{{ item.owner }}</dd>
+                        <dt>{{ 'styleguide.example.records.contact'|trans({}, 'design_system') }}</dt>
+                        <dd>{{ item.contact }} — <a href="tel:+33{{ item.phone|replace({' ': ''})|slice(1) }}">{{ item.phone }}</a></dd>
+                        <dt>{{ 'styleguide.example.records.col_due'|trans({}, 'design_system') }}</dt>
+                        <dd class="app-tabular-nums">{{ item.due|date('d/m/Y') }}</dd>
+                        <dt>{{ 'styleguide.example.records.col_amount'|trans({}, 'design_system') }}</dt>
+                        <dd class="app-tabular-nums">{{ item.amount ?? '—' }}</dd>
+                    </dl>
+                    {% if item.note is defined %}
+                        <p class="app-alert" data-tone="info">{{ item.note }}</p>
+                    {% endif %}
+                </div>
+                <div class="app-modal-footer">
+                    <a class="app-btn" data-variant="ghost" href="{{ path('design_system_styleguide_example', {page: 'form', record: item.ref}) }}">{{ 'action.edit'|trans({}, 'design_system') }}</a>
+                    <form method="get" data-controller="confirm" data-action="submit->confirm#ask"
+                          data-confirm-question-value="{{ 'styleguide.example.records.close_question'|trans({'%ref%': item.ref}, 'design_system') }}">
+                        <button type="submit" class="app-btn" data-tone="success" name="closed" value="{{ item.ref }}">{{ 'styleguide.example.records.close_record'|trans({}, 'design_system') }}</button>
+                    </form>
+                </div>
+            </dialog>
+            {% endfor %}
+        </div>
+
+        <nav aria-label="{{ 'styleguide.pagination.label'|trans({}, 'design_system') }}">
+            <ol class="app-pagination">
+                <li><a class="app-pagination-item" href="#" aria-disabled="true">{{ 'styleguide.pagination.previous'|trans({}, 'design_system') }}</a></li>
+                <li><a class="app-pagination-item" href="#" aria-current="page">1</a></li>
+                <li><a class="app-pagination-item" href="#">2</a></li>
+                <li><a class="app-pagination-item" href="#">3</a></li>
+                <li><span class="app-pagination-gap">…</span></li>
+                <li><a class="app-pagination-item" href="#">6</a></li>
+                <li><a class="app-pagination-item" href="#">{{ 'styleguide.pagination.next'|trans({}, 'design_system') }}</a></li>
+            </ol>
+        </nav>
+    </div>
+{% endblock %}
