@@ -466,6 +466,7 @@ styleguide:
             records: Dossiers
             form: Modifier un dossier
             login: Connexion
+            assistant: Assistant
             clients: Clients
             agenda: Agenda
             settings: Réglages
@@ -553,3 +554,14 @@ styleguide:
             password_missing: Saisissez votre mot de passe.
             remember: Rester connecté sur cet appareil
             submit: Se connecter
+        assistant:
+            intro: Posez une question sur les dossiers ; la réponse cite ceux qu'elle a trouvés.
+            title: Dossiers en retard
+            question: Quels dossiers sont en retard ?
+            trace: Deux étapes
+            trace_one: "Lecture des %count% dossiers ouverts"
+            trace_two: Tri par échéance, la plus ancienne d'abord
+            answer: "%count% dossiers ont dépassé leur échéance :"
+            offer: Voulez-vous que je prépare un message pour prévenir ces clients ?
+            demo: Ceci est une page d'exemple, je ne réponds pas pour de vrai. Votre question est pourtant bien arrivée.
+            hint: Entrée pour envoyer, Maj + Entrée pour aller à la ligne

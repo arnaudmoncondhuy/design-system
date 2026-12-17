@@ -32,6 +32,7 @@ final readonly class StyleguideExampleController
         'records' => '@DesignSystem/examples/records.html.twig',
         'form' => '@DesignSystem/examples/form.html.twig',
         'login' => '@DesignSystem/examples/login.html.twig',
+        'assistant' => '@DesignSystem/examples/assistant.html.twig',
     ];
 
     /** Le dossier que le formulaire modifie quand l'adresse n'en nomme aucun. */

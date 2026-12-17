@@ -504,9 +504,63 @@ L'en-tête reste au-dessus — le choix de palette doit rester joignable avant m
 menu latéral, s'il y en a un, l'emporte sur ce choix. La largeur de la colonne est le jeton
 `--app-content-narrow`.
 
+### Une conversation
+
+Un fil de messages — avec une personne ou avec un assistant — se compose de quatre pièces :
+`app-chat` contient le fil `app-chat-thread`, où chaque tour `app-chat-turn` porte une bulle
+`app-chat-bubble`, et la zone de saisie `app-chat-composer` reste collée au bas. Ce qu'on a
+écrit soi-même passe à droite par `data-side="end"` ; le reste s'aligne à gauche, derrière un
+avatar.
+
+```twig
+<div class="app-chat" data-controller="chat">
+    <div class="app-chat-thread" role="log" data-chat-target="thread">
+        <p class="app-chat-day">Aujourd'hui</p>
+        <div class="app-chat-turn" data-side="end">
+            <div class="app-chat-body">
+                <div class="app-chat-bubble"><p>Quels dossiers sont en retard ?</p></div>
+                <p class="app-chat-meta"><time datetime="2026-12-17T09:41">9 h 41</time></p>
+            </div>
+        </div>
+        <div class="app-chat-turn">
+            <span class="app-avatar" data-tone="accent">…</span>
+            <div class="app-chat-body">
+                <details class="app-chat-trace"><summary>Deux étapes</summary><ol>…</ol></details>
+                <div class="app-chat-bubble">…</div>
+            </div>
+        </div>
+    </div>
+    <form class="app-chat-composer" method="post">
+        <textarea name="message" rows="1" data-chat-target="input"></textarea>
+        <div class="app-chat-composer-bar">…</div>
+    </form>
+</div>
+```
+
+Chaque état d'un message passe par la grammaire ou par un attribut standard, jamais par une
+classe de plus :
+
+- **un envoi qui a échoué** : `data-tone="danger"` sur la bulle, et un bouton « Réessayer » dans
+  `app-chat-meta` ;
+- **un envoi en cours** : `aria-busy="true"` sur le tour, qui pâlit ;
+- **une réponse qui s'écrit** : `app-chat-typing`, trois points qui s'arrêtent quand le système
+  demande moins d'animation ;
+- **ce qui accompagne un message** : `app-chat-files` pour les pièces jointes,
+  `app-chat-actions` pour des boutons de réponse, `app-chat-trace` pour les étapes suivies par un
+  assistant, `app-chat-note` pour une ligne du système au milieu du fil ;
+- **un fil vide** : `app-empty` et des `app-chat-suggestions`, des boutons qui remplissent le
+  champ par `data-action="chat#suggest"` et `data-chat-text-param`, sans l'envoyer ;
+- **la liste des fils** : une `app-list` où `app-chat-summary` porte le titre et
+  `app-chat-preview` la dernière ligne, coupée à une ligne.
+
+Le comportement `chat` ne fait que ce que le navigateur ne fait pas : le champ grandit avec son
+texte, Entrée envoie et Maj + Entrée va à la ligne, et le fil suit les nouveaux messages tant
+qu'on est en bas — il ne bouge plus quand on remonte lire. Le paquet ne dit rien de l'envoi
+lui-même ni de la façon dont la réponse arrive : c'est l'affaire de l'application.
+
 ### Les comportements
 
-Huit gestes que chaque application finit par écrire, et que le navigateur ne fait pas seul. Chacun
+Neuf gestes que chaque application finit par écrire, et que le navigateur ne fait pas seul. Chacun
 s'enregistre sous le nom de son fichier, comme `menu` ou `dialog`.
 
 | Comportement | Ce qu'il fait | Où le poser |
@@ -519,6 +573,7 @@ s'enregistre sous le nom de son fichier, comme `menu` ou `dialog`.
 | `confirm` | pose une question avant une action qui ne se rattrape pas | un formulaire ou un lien |
 | `unsaved` | prévient avant de quitter un formulaire dont les modifications ne sont pas enregistrées | le formulaire |
 | `copy` | copie un texte dans le presse-papiers, et le dit sur le bouton | le bouton, ou ce qui contient le bouton et le texte |
+| `chat` | fait grandir le champ, envoie sur Entrée et suit le fil tant qu'on est en bas | ce qui contient le fil et le champ |
 
 ```twig
 {# Le bouton tourne pendant l'envoi ; la liste s'applique d'elle-même. #}

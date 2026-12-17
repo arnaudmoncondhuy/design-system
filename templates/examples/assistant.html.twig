@@ -1,0 +1,97 @@
+{#
+    Page d'exemple : l'assistant de l'application inventée — un fil où l'on pose une question
+    sur les dossiers, et où la réponse cite ceux qu'elle a trouvés.
+
+    La page ne répond pas pour de vrai : une question envoyée revient dans l'adresse, et le fil
+    l'affiche suivie d'une réponse toute faite.
+#}
+{% extends '@DesignSystem/examples/base.html.twig' %}
+
+{% block current %}assistant{% endblock %}
+{% block page_title %}{{ 'styleguide.example.page.assistant'|trans({}, 'design_system') }}{% endblock %}
+
+{% block breadcrumb %}
+    <li><span aria-current="page">{{ 'styleguide.example.page.assistant'|trans({}, 'design_system') }}</span></li>
+{% endblock %}
+
+{% block body %}
+    {% set today = date('2026-12-17') %}
+    {% set late = records|filter((item) => item.status == 'late')|sort((a, b) => a.due <=> b.due) %}
+    {% set bot %}<span class="app-avatar" data-tone="accent" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8" /><rect width="16" height="12" x="4" y="8" rx="2" /><path d="M2 14h2" /><path d="M20 14h2" /><path d="M15 13v2" /><path d="M9 13v2" /></svg></span>{% endset %}
+
+    <div class="app-stack">
+        <div>
+            <h1>{{ 'styleguide.example.page.assistant'|trans({}, 'design_system') }}</h1>
+            <p class="app-muted">{{ 'styleguide.example.assistant.intro'|trans({}, 'design_system') }}</p>
+        </div>
+
+        <div class="app-card">
+            <div class="app-chat" data-controller="chat">
+                <div class="app-chat-head">
+                    <h2 class="app-chat-title">{{ 'styleguide.example.assistant.title'|trans({}, 'design_system') }}</h2>
+                </div>
+                <div class="app-chat-thread" role="log" data-chat-target="thread">
+                    <p class="app-chat-day">{{ 'styleguide.chat.today'|trans({}, 'design_system') }}</p>
+                    <div class="app-chat-turn" data-side="end">
+                        <div class="app-chat-body">
+                            <div class="app-chat-bubble"><p>{{ 'styleguide.example.assistant.question'|trans({}, 'design_system') }}</p></div>
+                            <p class="app-chat-meta"><time datetime="2026-12-17T08:52">8 h 52</time></p>
+                        </div>
+                    </div>
+                    <div class="app-chat-turn">
+                        {{ bot }}
+                        <div class="app-chat-body">
+                            <p class="app-chat-meta"><span class="app-chat-author">{{ 'styleguide.chat.assistant'|trans({}, 'design_system') }}</span><time datetime="2026-12-17T08:52">8 h 52</time></p>
+                            <details class="app-chat-trace">
+                                <summary>{{ 'styleguide.example.assistant.trace'|trans({}, 'design_system') }}</summary>
+                                <ol>
+                                    <li>{{ 'styleguide.example.assistant.trace_one'|trans({'%count%': records|length}, 'design_system') }}</li>
+                                    <li>{{ 'styleguide.example.assistant.trace_two'|trans({}, 'design_system') }}</li>
+                                </ol>
+                            </details>
+                            <div class="app-chat-bubble">
+                                <p>{{ 'styleguide.example.assistant.answer'|trans({'%count%': late|length}, 'design_system') }}</p>
+                                <ul>
+                                    {% for item in late %}
+                                        <li><a href="{{ path('design_system_styleguide_example', {page: 'records', record: item.ref}) }}">{{ item.ref }}</a> — {{ item.client }}, {{ 'styleguide.example.dashboard.late_days'|trans({'%days%': today.diff(date(item.due)).days}, 'design_system') }}</li>
+                                    {% endfor %}
+                                </ul>
+                                <p>{{ 'styleguide.example.assistant.offer'|trans({}, 'design_system') }}</p>
+                                <div class="app-chat-actions">
+                                    <button type="button" class="app-btn" data-tone="accent" data-size="sm">{{ 'styleguide.chat.yes'|trans({}, 'design_system') }}</button>
+                                    <button type="button" class="app-btn" data-variant="subtle" data-size="sm">{{ 'styleguide.chat.no'|trans({}, 'design_system') }}</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% set question = app.request.query.get('question')|trim %}
+                    {% if question is not empty %}
+                        <div class="app-chat-turn" data-side="end">
+                            <div class="app-chat-body">
+                                <div class="app-chat-bubble"><p>{{ question }}</p></div>
+                            </div>
+                        </div>
+                        <div class="app-chat-turn">
+                            {{ bot }}
+                            <div class="app-chat-body">
+                                <p class="app-chat-meta"><span class="app-chat-author">{{ 'styleguide.chat.assistant'|trans({}, 'design_system') }}</span></p>
+                                <div class="app-chat-bubble"><p>{{ 'styleguide.example.assistant.demo'|trans({}, 'design_system') }}</p></div>
+                            </div>
+                        </div>
+                    {% endif %}
+                </div>
+                <form class="app-chat-composer" method="get">
+                    <label class="app-sr-only" for="assistant-question">{{ 'styleguide.chat.placeholder'|trans({}, 'design_system') }}</label>
+                    <textarea id="assistant-question" name="question" rows="1" data-chat-target="input" placeholder="{{ 'styleguide.chat.placeholder'|trans({}, 'design_system') }}"></textarea>
+                    <div class="app-chat-composer-bar">
+                        <span class="app-chat-meta">{{ 'styleguide.example.assistant.hint'|trans({}, 'design_system') }}</span>
+                        <button type="submit" class="app-btn" data-tone="accent" data-icon data-tooltip="{{ 'styleguide.chat.send'|trans({}, 'design_system') }}">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" /><path d="m21.854 2.147-10.94 10.939" /></svg>
+                            <span class="app-sr-only">{{ 'styleguide.chat.send'|trans({}, 'design_system') }}</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+{% endblock %}
