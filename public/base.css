@@ -649,16 +649,15 @@ hr {
     margin-left: auto;
 }
 
-/* Dans un menu de compte, les deux champs se partagent la ligne et partent du bord des
-   commandes voisines. */
+/* Dans un menu de compte, les deux champs s'empilent sur toute la largeur et partent du bord
+   des commandes voisines : un menu ouvert depuis le bas d'un menu latéral étroit n'a pas la
+   place de deux noms de thème côte à côte. */
 .app-menu-panel > .app-theme-picker {
-    flex-wrap: nowrap;
+    flex-direction: column;
     padding: var(--app-space-sm) var(--app-space-md);
 }
 
 .app-menu-panel > .app-theme-picker > .app-field {
-    flex: 1 1 0;
-    min-width: 0;
     max-width: none;
 }
 
