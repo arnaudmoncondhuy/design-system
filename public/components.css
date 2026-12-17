@@ -1387,6 +1387,401 @@ fieldset.app-field {
     }
 }
 
+/* ═══ Conversation ═════════════════════════════════════════════════════════════════════ */
+
+/*
+ * Un fil d'échange : les messages de l'autre — une personne, un assistant — à gauche, les siens
+ * à droite, et en bas la zone où l'on écrit. Le fil porte `role="log"` : un lecteur d'écran
+ * annonce ce qui s'y ajoute sans interrompre ce qu'il lit.
+ *
+ * Le fil ne fixe aucune hauteur. Sans rien de plus, il s'allonge avec la page et la zone de
+ * saisie reste collée au bas de l'écran ; une application qui donne une hauteur à `.app-chat`
+ * le fait défiler en lui-même. Le comportement `chat` le ramène sur le dernier message.
+ */
+.app-chat {
+    display: flex;
+    flex-direction: column;
+    gap: var(--app-space-lg);
+    min-height: 0;
+}
+
+.app-chat-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--app-space-sm);
+    padding-bottom: var(--app-space-md);
+    border-bottom: var(--app-line-width) solid var(--app-line);
+}
+
+.app-chat-title {
+    min-width: 0;
+    font-size: var(--app-text-lg);
+    font-weight: var(--app-weight-semibold);
+}
+
+.app-chat-tools {
+    display: flex;
+    gap: var(--app-space-xs);
+}
+
+.app-chat-thread {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--app-space-lg);
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    list-style: none;
+}
+
+/* Un tour de parole : la pastille de l'auteur, puis la colonne de ce qu'il dit. `data-side="end"`
+   le range à droite, du côté où se lit la fin d'une ligne : ce sont les messages de soi. */
+.app-chat-turn {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--app-space-sm);
+    max-width: min(46rem, 100%);
+}
+
+.app-chat-turn[data-side="end"] {
+    flex-direction: row-reverse;
+    align-self: flex-end;
+}
+
+.app-chat-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--app-space-xs);
+    min-width: 0;
+}
+
+.app-chat-turn[data-side="end"] > .app-chat-body {
+    align-items: flex-end;
+}
+
+/* Le nom et l'heure : ce qu'on lit en second, donc plus petit et plus pâle que le message. */
+.app-chat-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--app-space-2xs) var(--app-space-sm);
+    font-size: var(--app-text-xs);
+    color: var(--app-ink-muted);
+}
+
+.app-chat-author {
+    font-weight: var(--app-weight-semibold);
+    color: var(--app-ink-soft);
+}
+
+/*
+ * La bulle porte un texte mis en forme — paragraphes, listes, tableau, code — et chaque bloc
+ * s'y écarte du précédent comme dans un article. Ses propres messages se posent sur le fond
+ * discret de l'accent, ceux de l'autre sur le relief, cernés d'un filet — le relief seul se
+ * confond avec une carte claire : on reconnaît son camp sans lire le nom.
+ */
+.app-chat-bubble {
+    min-width: 0;
+    max-width: 100%;
+    padding: var(--app-space-sm) var(--app-space-md);
+    border: var(--app-line-width) solid var(--app-line);
+    border-radius: var(--app-radius);
+    background: var(--app-raised);
+    color: var(--app-ink);
+    overflow-wrap: anywhere;
+}
+
+.app-chat-turn[data-side="end"] .app-chat-bubble {
+    border-color: transparent;
+    background: var(--app-accent-soft);
+}
+
+.app-chat-bubble > * + * {
+    margin-top: var(--app-space-sm);
+}
+
+.app-chat-bubble :is(ul, ol) {
+    margin-bottom: 0;
+    padding-left: var(--app-space-xl);
+}
+
+/* Sur le relief, le code se détache par la carte : le fond du code et celui de la bulle seraient
+   sinon le même. */
+.app-chat-bubble :is(code, pre) {
+    background: var(--app-surface);
+}
+
+.app-chat-bubble pre {
+    padding: var(--app-space-sm) var(--app-space-md);
+    border-radius: var(--app-radius-ui);
+    overflow-x: auto;
+}
+
+.app-chat-bubble pre code {
+    padding: 0;
+    background: none;
+}
+
+.app-chat-bubble table {
+    border-collapse: collapse;
+    font-size: var(--app-text-sm);
+}
+
+.app-chat-bubble :is(th, td) {
+    padding: var(--app-space-2xs) var(--app-space-sm);
+    border: var(--app-line-width) solid var(--app-line-strong);
+    text-align: left;
+}
+
+/* Un message qui n'est pas parti : la bulle prend le ton de l'échec, et la ligne qui la suit dit
+   pourquoi et propose de réessayer. Le ton l'emporte sur le camp. */
+.app-chat-turn .app-chat-bubble[data-tone] {
+    border-color: transparent;
+    background: var(--app-tone-soft);
+    color: var(--app-tone-ink);
+}
+
+/* Un message en route : `aria-busy` sur le tour le dit au lecteur d'écran, la bulle pâlit. */
+.app-chat-turn[aria-busy="true"] .app-chat-bubble {
+    opacity: .65;
+}
+
+/* « En train d'écrire » : trois points qui s'allument tour à tour. Un texte caché dit la même
+   chose au lecteur d'écran ; sans animation demandée, les points restent fixes. */
+.app-chat-typing {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--app-space-2xs);
+    min-height: 1.5em;
+}
+
+.app-chat-typing > span[aria-hidden] {
+    width: .45em;
+    height: .45em;
+    border-radius: var(--app-radius-pill);
+    background: var(--app-ink-muted);
+    animation: app-chat-typing 1.2s var(--app-ease) infinite;
+}
+
+.app-chat-typing > span[aria-hidden]:nth-of-type(2) {
+    animation-delay: .2s;
+}
+
+.app-chat-typing > span[aria-hidden]:nth-of-type(3) {
+    animation-delay: .4s;
+}
+
+@keyframes app-chat-typing {
+    0%,
+    60%,
+    100% {
+        opacity: .3;
+    }
+
+    30% {
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .app-chat-typing > span[aria-hidden] {
+        animation: none;
+        opacity: .6;
+    }
+}
+
+/* Les fichiers joints à un message : chacun une ligne qu'on ouvre, son nom puis sa taille. */
+.app-chat-files {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--app-space-xs);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.app-chat-file {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--app-space-xs);
+    max-width: 100%;
+    padding: var(--app-space-xs) var(--app-space-sm);
+    border: var(--app-line-width) solid var(--app-line-strong);
+    border-radius: var(--app-radius-ui);
+    background: var(--app-surface);
+    color: var(--app-ink);
+    font-size: var(--app-text-sm);
+    text-decoration: none;
+}
+
+.app-chat-file:hover {
+    background: var(--app-hover);
+}
+
+.app-chat-file > svg {
+    flex: none;
+    color: var(--app-ink-muted);
+}
+
+.app-chat-file-name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.app-chat-file-size {
+    flex: none;
+    color: var(--app-ink-muted);
+}
+
+/* Ce que l'assistant a fait pour répondre : un `<details>` replié, qu'on ouvre si l'on veut
+   vérifier. Il se lit en marge du fil, pas comme un message. */
+.app-chat-trace {
+    font-size: var(--app-text-sm);
+    color: var(--app-ink-soft);
+}
+
+.app-chat-trace > summary {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--app-space-xs);
+    cursor: pointer;
+    list-style: none;
+}
+
+.app-chat-trace > summary::-webkit-details-marker {
+    display: none;
+}
+
+.app-chat-trace > summary::before {
+    content: "";
+    width: .4em;
+    height: .4em;
+    border-right: 2px solid currentcolor;
+    border-bottom: 2px solid currentcolor;
+    rotate: -45deg;
+    transition: rotate var(--app-speed) var(--app-ease);
+}
+
+.app-chat-trace[open] > summary::before {
+    rotate: 45deg;
+}
+
+.app-chat-trace > ol {
+    margin: var(--app-space-xs) 0 0;
+    padding-left: var(--app-space-xl);
+    color: var(--app-ink-muted);
+}
+
+/* Ce qu'un message propose de faire : les réponses en boutons, sous la question. */
+.app-chat-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--app-space-xs);
+}
+
+/* Ce qui se dit au milieu du fil sans être un message : un changement d'état, une reprise. Le
+   jour, lui, se pose entre deux filets, comme un intertitre. */
+.app-chat-note {
+    align-self: center;
+    max-width: 36rem;
+    font-size: var(--app-text-sm);
+    text-align: center;
+    color: var(--app-ink-muted);
+}
+
+.app-chat-day {
+    display: flex;
+    align-items: center;
+    gap: var(--app-space-md);
+    font-size: var(--app-text-xs);
+    font-weight: var(--app-weight-semibold);
+    color: var(--app-ink-muted);
+}
+
+.app-chat-day::before,
+.app-chat-day::after {
+    content: "";
+    flex: 1;
+    height: var(--app-line-width);
+    background: var(--app-line);
+}
+
+/* Un fil vide : ce qu'on peut demander, en boutons qui remplissent la zone de saisie. */
+.app-chat-suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--app-space-sm);
+    margin-top: var(--app-space-md);
+}
+
+/* La zone de saisie : le texte, puis la ligne des commandes — joindre à gauche, envoyer à
+   droite. Elle reste collée au bas de l'écran pendant que le fil défile. */
+.app-chat-composer {
+    position: sticky;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--app-space-xs);
+    padding: var(--app-space-sm);
+    border: var(--app-line-width) solid var(--app-line-control);
+    border-radius: var(--app-radius);
+    background: var(--app-surface);
+}
+
+.app-chat-composer:focus-within {
+    border-color: var(--app-accent);
+}
+
+.app-chat-composer > textarea {
+    width: 100%;
+    min-height: 2.5em;
+    max-height: 12em;
+    padding: var(--app-space-xs) var(--app-space-sm);
+    border: 0;
+    background: none;
+    color: var(--app-ink);
+    font: inherit;
+    resize: none;
+}
+
+.app-chat-composer > textarea:focus-visible {
+    outline: none;
+}
+
+.app-chat-composer > textarea::placeholder {
+    color: var(--app-ink-muted);
+    opacity: 1;
+}
+
+.app-chat-composer-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--app-space-sm);
+}
+
+/* L'aperçu d'un fil dans une liste : son nom, puis sa dernière ligne, coupée au bout de la
+   place plutôt que d'élargir la ligne. */
+.app-chat-summary {
+    flex: 1;
+    min-width: 0;
+}
+
+.app-chat-preview {
+    overflow: hidden;
+    font-size: var(--app-text-sm);
+    color: var(--app-ink-soft);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
 /* ═══ Menu déroulant ═══════════════════════════════════════════════════════════════════ */
 
 /* Un `<details>` : il s'ouvre et se ferme sans script, et le comportement `menu` y ajoute ce

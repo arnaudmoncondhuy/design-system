@@ -80,6 +80,7 @@ styleguide:
         topbar: Barre du haut
         modal: Fenêtre modale
         feedback: Aides et retours
+        chat: Conversation
         behaviors: Comportements
 
     tokens:
@@ -387,6 +388,58 @@ styleguide:
         unsaved_label: Nom du client
         unsaved_value: Boulangerie Martel
         skeleton: Chargement
+
+    chat:
+        hint: un échange avec une personne ou un assistant, et la liste des fils
+        thread: Un fil
+        title: Où en est le dossier DOS-2026-128 ?
+        rename: Renommer
+        today: Aujourd'hui
+        resumed: Conversation reprise depuis la fiche DOS-2026-128.
+        assistant: Assistant
+        me: Vous
+        question: Où en est le dossier DOS-2026-128 ?
+        answer_intro: "Le dossier <strong>DOS-2026-128</strong> concerne les portables de l'école Jules-Ferry :"
+        answer_one: six portables livrés le 18 décembre ;
+        answer_two: les six autres le 8 janvier.
+        answer_code: "Le numéro de série du premier est <code>PF3K9Z1</code>."
+        trace: 2 recherches faites
+        trace_one: a lu la fiche DOS-2026-128
+        trace_two: a lu le planning de livraison
+        attach_text: Voici le bon de livraison signé.
+        file_name: bon-de-livraison-DOS-2026-128.pdf
+        file_size: 182 Ko
+        decision: Je joins le bon au dossier et je passe l'étape « Intervention » à fait ?
+        yes: Oui, vas-y
+        no: Non
+        failed_text: Préviens Mme Perrin que la livraison est confirmée.
+        failed: Non envoyé — la connexion a été coupée.
+        retry: Réessayer
+        sending_text: Et ajoute une note pour la seconde livraison.
+        sending: Envoi…
+        typing: L'assistant écrit…
+        stopped_text: Je prépare le message pour Mme Perrin
+        stopped: Réponse interrompue.
+        placeholder: Écrivez votre message…
+        attach: Joindre un fichier
+        send: Envoyer
+        empty: Un fil vide
+        empty_title: Que voulez-vous savoir ?
+        empty_text: L'assistant lit les dossiers et le planning de l'équipe.
+        suggest_one: Quels dossiers sont en retard ?
+        suggest_two: Prépare le devis du Garage Lemoine
+        suggest_three: Qui intervient demain ?
+        list: La liste des fils
+        list_one: Garage Lemoine
+        list_one_last: "Mme Lemoine : le poste redémarre encore seul ce matin."
+        list_one_time: 9 h 12
+        list_one_unread: 2 non lus
+        list_two: Pharmacie des Tilleuls
+        list_two_last: "Vous : je passe jeudi pour la messagerie."
+        list_two_time: Hier
+        list_three: Cabinet Rousseau
+        list_three_last: "M. Rousseau : merci, la sauvegarde est repartie."
+        list_three_time: Lundi
 
     autorefresh:
         clock: "Heure du serveur : %time% — relue toutes les cinq secondes."

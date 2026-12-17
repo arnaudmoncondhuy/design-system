@@ -36,6 +36,7 @@
     topbar: 'styleguide.section.topbar',
     modal: 'styleguide.section.modal',
     feedback: 'styleguide.section.feedback',
+    chat: 'styleguide.section.chat',
     behaviors: 'styleguide.section.behaviors',
 } %}
 
@@ -64,6 +65,7 @@
     topbar: '<rect width="18" height="18" x="3" y="3" rx="2" /> <path d="M3 9h18" />',
     modal: '<rect x="2" y="4" width="20" height="16" rx="2" /> <path d="M14 4v4" /> <path d="M18 4v4" /> <path d="M2 8h20" />',
     feedback: '<path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /> <path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" />',
+    chat: '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />',
     behaviors: '<path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" />',
 } %}
 
@@ -1293,6 +1295,194 @@
                         <span class="app-skeleton"></span>
                         <span class="app-skeleton"></span>
                         <span class="app-skeleton"></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="app-sg-section" id="chat">
+            <div class="app-section-title">
+                <h2>{{ 'styleguide.section.chat'|trans({}, 'design_system') }}</h2>
+                <span class="app-muted">{{ 'styleguide.chat.hint'|trans({}, 'design_system') }}</span>
+            </div>
+            {% set bot %}<span class="app-avatar" data-tone="accent" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8" /><rect width="16" height="12" x="4" y="8" rx="2" /><path d="M2 14h2" /><path d="M20 14h2" /><path d="M15 13v2" /><path d="M9 13v2" /></svg></span>{% endset %}
+            {% set composer %}
+                <form class="app-chat-composer" action="#chat" onsubmit="return false">
+                    <label class="app-sr-only" for="sg-chat-input-">{{ 'styleguide.chat.placeholder'|trans({}, 'design_system') }}</label>
+                    <textarea id="sg-chat-input-" rows="1" data-chat-target="input" placeholder="{{ 'styleguide.chat.placeholder'|trans({}, 'design_system') }}"></textarea>
+                    <div class="app-chat-composer-bar">
+                        <button type="button" class="app-btn" data-variant="ghost" data-icon data-tooltip="{{ 'styleguide.chat.attach'|trans({}, 'design_system') }}">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551" /></svg>
+                            <span class="app-sr-only">{{ 'styleguide.chat.attach'|trans({}, 'design_system') }}</span>
+                        </button>
+                        <button type="submit" class="app-btn" data-tone="accent" data-icon data-tooltip="{{ 'styleguide.chat.send'|trans({}, 'design_system') }}">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" /><path d="m21.854 2.147-10.94 10.939" /></svg>
+                            <span class="app-sr-only">{{ 'styleguide.chat.send'|trans({}, 'design_system') }}</span>
+                        </button>
+                    </div>
+                </form>
+            {% endset %}
+            <div class="app-stack">
+                {# Un fil complet : chaque forme qu'un message peut prendre, dans l'ordre d'un vrai
+                   échange. #}
+                <div class="app-card">
+                    <h3>{{ 'styleguide.chat.thread'|trans({}, 'design_system') }}</h3>
+                    <div class="app-chat" data-controller="chat">
+                        <div class="app-chat-head">
+                            <h4 class="app-chat-title">{{ 'styleguide.chat.title'|trans({}, 'design_system') }}</h4>
+                            <div class="app-chat-tools">
+                                <button type="button" class="app-btn" data-variant="ghost" data-size="sm" data-icon data-tooltip="{{ 'styleguide.chat.rename'|trans({}, 'design_system') }}">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /><path d="m15 5 4 4" /></svg>
+                                    <span class="app-sr-only">{{ 'styleguide.chat.rename'|trans({}, 'design_system') }}</span>
+                                </button>
+                                <button type="button" class="app-btn" data-variant="ghost" data-size="sm" data-icon data-tooltip="{{ 'action.delete'|trans({}, 'design_system') }}">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 11v6" /><path d="M14 11v6" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><path d="M3 6h18" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg>
+                                    <span class="app-sr-only">{{ 'action.delete'|trans({}, 'design_system') }}</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="app-chat-thread" role="log" data-chat-target="thread">
+                            <p class="app-chat-day">{{ 'styleguide.chat.today'|trans({}, 'design_system') }}</p>
+                            <p class="app-chat-note">{{ 'styleguide.chat.resumed'|trans({}, 'design_system') }}</p>
+                            <div class="app-chat-turn" data-side="end">
+                                <div class="app-chat-body">
+                                    <div class="app-chat-bubble"><p>{{ 'styleguide.chat.question'|trans({}, 'design_system') }}</p></div>
+                                    <p class="app-chat-meta"><time datetime="2026-12-17T09:41">9 h 41</time></p>
+                                </div>
+                            </div>
+                            <div class="app-chat-turn">
+                                {{ bot }}
+                                <div class="app-chat-body">
+                                    <p class="app-chat-meta"><span class="app-chat-author">{{ 'styleguide.chat.assistant'|trans({}, 'design_system') }}</span><time datetime="2026-12-17T09:41">9 h 41</time></p>
+                                    <details class="app-chat-trace">
+                                        <summary>{{ 'styleguide.chat.trace'|trans({}, 'design_system') }}</summary>
+                                        <ol>
+                                            <li>{{ 'styleguide.chat.trace_one'|trans({}, 'design_system') }}</li>
+                                            <li>{{ 'styleguide.chat.trace_two'|trans({}, 'design_system') }}</li>
+                                        </ol>
+                                    </details>
+                                    <div class="app-chat-bubble">
+                                        <p>{{ 'styleguide.chat.answer_intro'|trans({}, 'design_system')|raw }}</p>
+                                        <ul>
+                                            <li>{{ 'styleguide.chat.answer_one'|trans({}, 'design_system') }}</li>
+                                            <li>{{ 'styleguide.chat.answer_two'|trans({}, 'design_system') }}</li>
+                                        </ul>
+                                        <p>{{ 'styleguide.chat.answer_code'|trans({}, 'design_system')|raw }}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="app-chat-turn" data-side="end">
+                                <div class="app-chat-body">
+                                    <div class="app-chat-bubble">
+                                        <p>{{ 'styleguide.chat.attach_text'|trans({}, 'design_system') }}</p>
+                                        <ul class="app-chat-files">
+                                            <li>
+                                                <a class="app-chat-file" href="#chat">
+                                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></svg>
+                                                    <span class="app-chat-file-name">{{ 'styleguide.chat.file_name'|trans({}, 'design_system') }}</span>
+                                                    <span class="app-chat-file-size">{{ 'styleguide.chat.file_size'|trans({}, 'design_system') }}</span>
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                    <p class="app-chat-meta"><time datetime="2026-12-17T09:43">9 h 43</time></p>
+                                </div>
+                            </div>
+                            <div class="app-chat-turn">
+                                {{ bot }}
+                                <div class="app-chat-body">
+                                    <p class="app-chat-meta"><span class="app-chat-author">{{ 'styleguide.chat.assistant'|trans({}, 'design_system') }}</span><time datetime="2026-12-17T09:43">9 h 43</time></p>
+                                    <div class="app-chat-bubble">
+                                        <p>{{ 'styleguide.chat.decision'|trans({}, 'design_system') }}</p>
+                                        <div class="app-chat-actions">
+                                            <button type="button" class="app-btn" data-tone="accent" data-size="sm">{{ 'styleguide.chat.yes'|trans({}, 'design_system') }}</button>
+                                            <button type="button" class="app-btn" data-variant="subtle" data-size="sm">{{ 'styleguide.chat.no'|trans({}, 'design_system') }}</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="app-chat-turn" data-side="end">
+                                <div class="app-chat-body">
+                                    <div class="app-chat-bubble" data-tone="danger"><p>{{ 'styleguide.chat.failed_text'|trans({}, 'design_system') }}</p></div>
+                                    <p class="app-chat-meta">
+                                        <span>{{ 'styleguide.chat.failed'|trans({}, 'design_system') }}</span>
+                                        <button type="button" class="app-btn" data-variant="ghost" data-tone="danger" data-size="sm">
+                                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /></svg>
+                                            {{ 'styleguide.chat.retry'|trans({}, 'design_system') }}
+                                        </button>
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="app-chat-turn" data-side="end" aria-busy="true">
+                                <div class="app-chat-body">
+                                    <div class="app-chat-bubble"><p>{{ 'styleguide.chat.sending_text'|trans({}, 'design_system') }}</p></div>
+                                    <p class="app-chat-meta">{{ 'styleguide.chat.sending'|trans({}, 'design_system') }}</p>
+                                </div>
+                            </div>
+                            <div class="app-chat-turn">
+                                {{ bot }}
+                                <div class="app-chat-body">
+                                    <p class="app-chat-meta"><span class="app-chat-author">{{ 'styleguide.chat.assistant'|trans({}, 'design_system') }}</span></p>
+                                    <div class="app-chat-bubble"><p>{{ 'styleguide.chat.stopped_text'|trans({}, 'design_system') }}…</p></div>
+                                    <p class="app-chat-meta">{{ 'styleguide.chat.stopped'|trans({}, 'design_system') }}</p>
+                                </div>
+                            </div>
+                            <div class="app-chat-turn">
+                                {{ bot }}
+                                <div class="app-chat-body">
+                                    <div class="app-chat-bubble">
+                                        <span class="app-chat-typing"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span class="app-sr-only">{{ 'styleguide.chat.typing'|trans({}, 'design_system') }}</span></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {{ composer|replace({'sg-chat-input-': 'sg-chat-input-thread'})|raw }}
+                    </div>
+                </div>
+
+                <div class="app-grid" data-cols="2">
+                    {# Un fil sans message : ce qu'on peut demander, en boutons qui remplissent le
+                       champ sans l'envoyer. #}
+                    <div class="app-card">
+                        <h3>{{ 'styleguide.chat.empty'|trans({}, 'design_system') }}</h3>
+                        <div class="app-chat" data-controller="chat">
+                            <div class="app-chat-thread" role="log" data-chat-target="thread">
+                                <div class="app-empty">
+                                    <p class="app-empty-title">{{ 'styleguide.chat.empty_title'|trans({}, 'design_system') }}</p>
+                                    <p>{{ 'styleguide.chat.empty_text'|trans({}, 'design_system') }}</p>
+                                    <div class="app-chat-suggestions">
+                                        {% for entry in ['one', 'two', 'three'] %}
+                                            {% set text = ('styleguide.chat.suggest_' ~ entry)|trans({}, 'design_system') %}
+                                            <button type="button" class="app-btn" data-variant="subtle" data-size="sm" data-action="chat#suggest" data-chat-text-param="{{ text }}">{{ text }}</button>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                            </div>
+                            {{ composer|replace({'sg-chat-input-': 'sg-chat-input-empty'})|raw }}
+                        </div>
+                    </div>
+
+                    {# La liste des fils : la dernière ligne de chacun, son heure, et ce qui n'a
+                       pas encore été lu. #}
+                    <div class="app-card">
+                        <h3>{{ 'styleguide.chat.list'|trans({}, 'design_system') }}</h3>
+                        <ul class="app-list">
+                            {% for entry in [{key: 'one', initials: 'GL', hue: 2}, {key: 'two', initials: 'PT', hue: 4}, {key: 'three', initials: 'CR', hue: 6}] %}
+                                <li class="app-list-item">
+                                    <div class="app-row">
+                                        <span class="app-avatar" data-hue="{{ entry.hue }}">{{ entry.initials }}</span>
+                                        <div class="app-chat-summary">
+                                            <p class="app-list-title"><a href="#chat">{{ ('styleguide.chat.list_' ~ entry.key)|trans({}, 'design_system') }}</a></p>
+                                            <p class="app-chat-preview">{{ ('styleguide.chat.list_' ~ entry.key ~ '_last')|trans({}, 'design_system') }}</p>
+                                        </div>
+                                    </div>
+                                    <div class="app-stack" style="--app-stack-gap: var(--app-space-2xs)">
+                                        <span class="app-list-meta">{{ ('styleguide.chat.list_' ~ entry.key ~ '_time')|trans({}, 'design_system') }}</span>
+                                        {% if entry.key == 'one' %}<span class="app-badge" data-tone="accent">{{ 'styleguide.chat.list_one_unread'|trans({}, 'design_system') }}</span>{% endif %}
+                                    </div>
+                                </li>
+                            {% endfor %}
+                        </ul>
                     </div>
                 </div>
             </div>
