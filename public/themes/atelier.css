@@ -41,7 +41,6 @@
     --app-card-padding: var(--app-space-lg);
     --app-sidebar-width: 13.5rem;
     --app-sidebar-narrow: 3.75rem;
-    --app-topbar-height: 3rem;
 
     --app-bg: light-dark(#eceef1, #0f1419);
     --app-surface: light-dark(#ffffff, #171e25);

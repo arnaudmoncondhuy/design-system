@@ -137,7 +137,7 @@
             </div>
             <div class="app-stack">
                 <div class="app-sg-palette">
-                    {% for token in ['app-bg', 'app-surface', 'app-raised', 'app-hover', 'app-ink', 'app-ink-soft', 'app-ink-muted', 'app-ink-inverse', 'app-line', 'app-line-strong', 'app-line-control', 'app-card-bg', 'app-card-line', 'app-header-bg', 'app-header-line', 'app-backdrop', 'app-tooltip-bg', 'app-tooltip-ink', 'app-skeleton'] %}
+                    {% for token in ['app-bg', 'app-surface', 'app-raised', 'app-hover', 'app-ink', 'app-ink-soft', 'app-ink-muted', 'app-ink-inverse', 'app-line', 'app-line-strong', 'app-line-control', 'app-card-bg', 'app-card-line', 'app-chat-backdrop', 'app-header-bg', 'app-header-line', 'app-backdrop', 'app-tooltip-bg', 'app-tooltip-ink', 'app-skeleton'] %}
                         <span class="app-sg-swatch" style="--app-sg-color: var(--{{ token }})">--{{ token }}</span>
                     {% endfor %}
                 </div>
@@ -284,7 +284,7 @@
                 </div>
                 <h3>{{ 'styleguide.shapes.shadow'|trans({}, 'design_system') }}</h3>
                 <div class="app-sg-palette">
-                    {% for token in ['app-shadow-sm', 'app-shadow', 'app-shadow-pop', 'app-shadow-focus', 'app-card-shadow', 'app-accent-glow', 'app-sidebar-shadow', 'app-sidebar-current-shadow'] %}
+                    {% for token in ['app-shadow-sm', 'app-shadow', 'app-shadow-pop', 'app-shadow-focus', 'app-card-shadow', 'app-chat-composer-shadow', 'app-accent-glow', 'app-sidebar-shadow', 'app-sidebar-current-shadow'] %}
                         <span class="app-sg-shape" style="--app-sg-shadow: var(--{{ token }})">--{{ token }}</span>
                     {% endfor %}
                 </div>
@@ -326,6 +326,7 @@
                     'app-topbar-height': 'styleguide.measures.topbar_height',
                     'app-tabbar-height': 'styleguide.measures.tabbar_height',
                     'app-card-padding': 'styleguide.measures.card_padding',
+                    'app-chat-fade': 'styleguide.measures.chat_fade',
                     'app-line-width': 'styleguide.measures.line_width',
                     'app-focus-width': 'styleguide.measures.focus_width',
                     'app-focus-offset': 'styleguide.measures.focus_offset',
@@ -1453,7 +1454,9 @@
                                 </div>
                             </div>
                         </div>
-                        {{ composer|replace({'sg-chat-input-': 'sg-chat-input-thread'})|raw }}
+                        <div class="app-chat-dock">
+                            {{ composer|replace({'sg-chat-input-': 'sg-chat-input-thread'})|raw }}
+                        </div>
                     </div>
                 </div>
 

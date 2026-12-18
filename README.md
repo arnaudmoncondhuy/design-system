@@ -541,6 +541,11 @@ Un fil de messages — avec une personne ou avec un assistant — se compose de 
 écrit soi-même passe à droite par `data-side="end"` ; le reste s'aligne à gauche, derrière un
 avatar.
 
+Quand c'est la page entière qui défile, et non le fil, la saisie se pose dans la bande
+`app-chat-dock` : elle reste au bas de l'écran, et le fil passe dessous en s'effaçant en fondu.
+Son fond est `--app-chat-backdrop`, celui de la carte d'ordinaire ; une discussion posée à même
+la page le relève au fond de la page.
+
 ```twig
 <div class="app-chat" data-controller="chat">
     <div class="app-chat-thread" role="log" data-chat-target="thread">

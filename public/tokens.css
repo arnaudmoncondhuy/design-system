@@ -245,6 +245,11 @@
        blocs ne se séparent plus que par l'espace et par les filets. */
     --app-card-bg: var(--app-surface);
 
+    /* Le fond de la bande qui tient la saisie d'une discussion au bas de l'écran : celui du
+       cadre où la discussion est posée, une carte d'ordinaire. Une discussion posée à même la
+       page lui donne le fond de la page. */
+    --app-chat-backdrop: var(--app-card-bg);
+
     /* La barre du haut, et la barre d'onglets qui en tient lieu au bas d'un téléphone. Une
        palette qui la fond dans la page lui donne le fond de la page et un filet transparent. */
     --app-header-bg: var(--app-surface);
@@ -342,6 +347,9 @@
        ramène à zéro : le contenu s'aligne alors sur le reste de la page. */
     --app-card-padding: var(--app-space-xl);
 
+    /* La hauteur du fondu où le fil d'une discussion s'efface au-dessus de sa saisie. */
+    --app-chat-fade: calc(var(--app-space-xl) * 2);
+
     /* La largeur du menu latéral, quand la charpente en porte un, et celle qu'il garde une fois
        réduit à ses icônes. */
     --app-sidebar-width: 15rem;
@@ -357,8 +365,10 @@
 
     /* La hauteur des barres du haut. Une seule valeur pour les deux : la marque, à gauche, et
        le contexte de la page, à droite, se posent alors sur la même ligne, et leurs filets se
-       rejoignent. Une application qui met plus haut qu'elle dans son en-tête la relève ici. */
-    --app-topbar-height: 3.5rem;
+       rejoignent. Elle tient une cible de la taille du doigt, ses marges et son filet : c'est ce
+       que l'en-tête porte de plus haut — un bouton, le choix du thème. Une application qui met
+       plus haut encore dans son en-tête la relève ici. */
+    --app-topbar-height: calc(var(--app-touch) + 2 * var(--app-space-sm) + var(--app-line-width));
 
     /* Le halo de focus au clavier : le même partout, et la seule chose qui dise où l'on est. */
     --app-focus-width: 2px;
@@ -370,6 +380,11 @@
     --app-shadow-pop: 0 10px 15px -3px light-dark(rgba(15, 23, 42, .1), rgba(0, 0, 0, .45)),
                       0 4px 6px -4px light-dark(rgba(15, 23, 42, .1), rgba(0, 0, 0, .4));
     --app-shadow-focus: 0 0 0 3px var(--app-accent-soft);
+
+    /* L'ombre de la saisie d'une discussion : diffuse, vers le haut comme vers le bas, pour
+       qu'elle se lise posée au-dessus du fil qui passe dessous. */
+    --app-chat-composer-shadow: 0 -2px 16px light-dark(rgba(15, 23, 42, .05), rgba(0, 0, 0, .3)),
+        0 4px 20px light-dark(rgba(15, 23, 42, .05), rgba(0, 0, 0, .3));
 
     /* Le voile posé derrière une fenêtre modale. */
     --app-backdrop: light-dark(rgb(15 23 42 / .45), rgb(0 0 0 / .6));

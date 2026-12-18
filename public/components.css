@@ -1556,6 +1556,9 @@ fieldset.app-field {
 }
 
 .app-chat-thread {
+    /* Repère des textes réservés aux lecteurs d'écran qu'il contient : sans lui, ils sortent de la
+       zone qui défile et allongent la page entière. */
+    position: relative;
     display: flex;
     flex: 1;
     flex-direction: column;
@@ -1850,6 +1853,23 @@ fieldset.app-field {
     margin-top: var(--app-space-md);
 }
 
+/* La bande qui tient la saisie au bas de l'écran quand c'est la page entière qui défile : le fil
+   passe dessous et s'y efface en fondu. Son fond est celui qu'elle recouvre,
+   `--app-chat-backdrop` ; seule la saisie y reçoit le pointeur, le fondu laisse cliquer au
+   travers. */
+.app-chat-dock {
+    position: sticky;
+    bottom: 0;
+    z-index: var(--app-z-sticky);
+    padding-block: var(--app-chat-fade) var(--app-space-md);
+    background: linear-gradient(to top, var(--app-chat-backdrop) calc(100% - var(--app-chat-fade)), transparent);
+    pointer-events: none;
+}
+
+.app-chat-dock > * {
+    pointer-events: auto;
+}
+
 /* La zone de saisie : le texte, puis la ligne des commandes — joindre à gauche, envoyer à
    droite. Elle reste collée au bas de l'écran pendant que le fil défile. */
 .app-chat-composer {
@@ -1862,10 +1882,12 @@ fieldset.app-field {
     border: var(--app-line-width) solid var(--app-line-control);
     border-radius: var(--app-radius);
     background: var(--app-surface);
+    box-shadow: var(--app-chat-composer-shadow);
 }
 
 .app-chat-composer:focus-within {
     border-color: var(--app-accent);
+    box-shadow: var(--app-chat-composer-shadow), var(--app-shadow-focus);
 }
 
 .app-chat-composer > textarea {

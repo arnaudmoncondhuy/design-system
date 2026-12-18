@@ -170,6 +170,7 @@ styleguide:
         topbar_height: la hauteur des barres du haut, la marque et le contexte sur la même ligne
         tabbar_height: la hauteur de la barre d'onglets du bas, sur un téléphone
         card_padding: la marge intérieure d'une carte — à zéro, la carte n'est plus qu'une partie de la page
+        chat_fade: la hauteur du fondu où le fil d'une discussion s'efface au-dessus de sa saisie
         line_width: l'épaisseur de tous les filets
         focus_width: l'épaisseur du halo qui dit où l'on est au clavier
         focus_offset: l'écart entre ce halo et l'élément qu'il entoure
