@@ -538,8 +538,10 @@ menu latéral, s'il y en a un, l'emporte sur ce choix. La largeur de la colonne 
 Un fil de messages — avec une personne ou avec un assistant — se compose de quatre pièces :
 `app-chat` contient le fil `app-chat-thread`, où chaque tour `app-chat-turn` porte une bulle
 `app-chat-bubble`, et la zone de saisie `app-chat-composer` reste collée au bas. Ce qu'on a
-écrit soi-même passe à droite par `data-side="end"` ; le reste s'aligne à gauche, derrière un
-avatar.
+écrit soi-même passe à droite par `data-side="end"`, dans une bulle au fond discret de
+l'accent ; le reste s'aligne à gauche, derrière un avatar, et se lit à même le fond, sans cadre,
+sur toute la largeur du fil. Le texte d'une bulle peut être mis en forme : titres, listes,
+citations, code et tableaux y gardent leur rythme, et un tableau trop large défile sur place.
 
 Quand c'est la page entière qui défile, et non le fil, la saisie se pose dans la bande
 `app-chat-dock` : elle reste au bas de l'écran, et le fil passe dessous en s'effaçant en fondu.
@@ -582,8 +584,9 @@ classe de plus :
 - **ce qui accompagne un message** : `app-chat-files` pour les pièces jointes,
   `app-chat-actions` pour des boutons de réponse, `app-chat-trace` pour les étapes suivies par un
   assistant, `app-chat-note` pour une ligne du système au milieu du fil ;
-- **un fil vide** : `app-empty` et des `app-chat-suggestions`, des boutons qui remplissent le
-  champ par `data-action="chat#suggest"` et `data-chat-text-param`, sans l'envoyer ;
+- **un fil vide** : `app-empty`, qui s'y pose sans cadre, son icône `app-empty-icon` et des
+  `app-chat-suggestions`, des boutons qui remplissent le champ par `data-action="chat#suggest"`
+  et `data-chat-text-param`, sans l'envoyer ;
 - **la liste des fils** : une `app-list` où `app-chat-summary` porte le titre et
   `app-chat-preview` la dernière ligne, coupée à une ligne.
 

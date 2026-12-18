@@ -946,6 +946,24 @@ fieldset.app-field {
     color: var(--app-ink);
 }
 
+/* Une icône qui dit d'un coup d'œil de quoi la zone parle, posée dans un rond sur le fond
+   discret de l'accent. */
+.app-empty-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: var(--app-radius-pill);
+    background: var(--app-accent-soft);
+    color: var(--app-accent-ink);
+}
+
+.app-empty-icon > svg {
+    width: 1.5rem;
+    height: 1.5rem;
+}
+
 /* ═══ Liste de définitions ═════════════════════════════════════════════════════════════ */
 
 /* Les paires intitulé/valeur d'une fiche. Sur un écran étroit, la valeur passe sous son
@@ -1612,17 +1630,14 @@ fieldset.app-field {
 
 /*
  * La bulle porte un texte mis en forme — paragraphes, listes, tableau, code — et chaque bloc
- * s'y écarte du précédent comme dans un article. Ses propres messages se posent sur le fond
- * discret de l'accent, ceux de l'autre sur le relief, cernés d'un filet — le relief seul se
- * confond avec une carte claire : on reconnaît son camp sans lire le nom.
+ * s'y écarte du précédent comme dans un article. Ce que dit l'autre se lit à même le fond, sans
+ * cadre, sur toute la largeur du fil : une longue réponse se lit comme une page. Ses propres
+ * messages, eux, se posent dans une bulle sur le fond discret de l'accent : on reconnaît son
+ * camp sans lire le nom.
  */
 .app-chat-bubble {
     min-width: 0;
     max-width: 100%;
-    padding: var(--app-space-sm) var(--app-space-md);
-    border: var(--app-line-width) solid var(--app-line);
-    border-radius: var(--app-radius);
-    background: var(--app-raised);
     color: var(--app-ink);
     overflow-wrap: anywhere;
 }
@@ -1633,12 +1648,17 @@ fieldset.app-field {
 }
 
 .app-chat-turn[data-side="end"] .app-chat-bubble {
-    border-color: transparent;
+    padding: var(--app-space-sm) var(--app-space-md);
+    border-radius: var(--app-radius);
     background: var(--app-accent-soft);
 }
 
 .app-chat-bubble > * + * {
-    margin-top: var(--app-space-sm);
+    margin-top: var(--app-space-md);
+}
+
+.app-chat-bubble :is(h1, h2, h3, h4) {
+    font-size: var(--app-text-lg);
 }
 
 .app-chat-bubble :is(ul, ol) {
@@ -1646,15 +1666,14 @@ fieldset.app-field {
     padding-left: var(--app-space-xl);
 }
 
-/* Sur le relief, le code se détache par la carte : le fond du code et celui de la bulle seraient
-   sinon le même. */
-.app-chat-bubble :is(code, pre) {
-    background: var(--app-surface);
+.app-chat-bubble li + li {
+    margin-top: var(--app-space-2xs);
 }
 
 .app-chat-bubble pre {
     padding: var(--app-space-sm) var(--app-space-md);
     border-radius: var(--app-radius-ui);
+    background: var(--app-raised);
     overflow-x: auto;
 }
 
@@ -1663,7 +1682,18 @@ fieldset.app-field {
     background: none;
 }
 
+.app-chat-bubble blockquote {
+    margin-inline: 0;
+    padding-left: var(--app-space-md);
+    border-left: 3px solid var(--app-line-strong);
+    color: var(--app-ink-soft);
+}
+
+/* Un tableau plus large que le fil défile dans sa propre bande, sans élargir la page. */
 .app-chat-bubble table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
     border-collapse: collapse;
     font-size: var(--app-text-sm);
 }
@@ -1677,7 +1707,8 @@ fieldset.app-field {
 /* Un message qui n'est pas parti : la bulle prend le ton de l'échec, et la ligne qui la suit dit
    pourquoi et propose de réessayer. Le ton l'emporte sur le camp. */
 .app-chat-turn .app-chat-bubble[data-tone] {
-    border-color: transparent;
+    padding: var(--app-space-sm) var(--app-space-md);
+    border-radius: var(--app-radius);
     background: var(--app-tone-soft);
     color: var(--app-tone-ink);
 }
@@ -1847,6 +1878,12 @@ fieldset.app-field {
     flex: 1;
     height: var(--app-line-width);
     background: var(--app-line);
+}
+
+/* Un fil vide est l'espace même où la conversation va s'écrire : son état vide s'y pose sans
+   cadre. */
+.app-chat-thread > .app-empty {
+    border-color: transparent;
 }
 
 /* Un fil vide : ce qu'on peut demander, en boutons qui remplissent la zone de saisie. */

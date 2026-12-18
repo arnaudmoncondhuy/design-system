@@ -127,7 +127,7 @@ PAIRS = [
  ('menu : marque',          'sidebar-ink-strong', 'sidebar-bg',      4.5),
  ('menu : texte discret',   'sidebar-ink-muted',  'sidebar-bg',      4.5),
  ('estompé / relief',       'ink-muted',          'raised',          4.5),
- # La bulle de l'autre côté d'une conversation porte un texte courant sur le fond en relief.
+ # Une alerte sans ton porte un texte courant sur le fond en relief.
  ('texte courant / relief', 'ink',                'raised',          4.5),
  # L'infobulle est un texte comme un autre, sur un fond qui n'est pas celui de la page.
  ('infobulle',              'tooltip-ink',        'tooltip-bg',      4.5),
