@@ -531,6 +531,22 @@
                          role="progressbar" aria-label="{{ 'styleguide.progress.full'|trans({}, 'design_system') }}"
                          aria-valuenow="92" aria-valuemin="0" aria-valuemax="100"></div>
                 </div>
+                {# Chaque barre dit sa hauteur en part de la plus haute valeur logée (ici 16, au-dessus
+                   de l'objectif). Une étiquette sur deux reste lue sans s'afficher. #}
+                <figure class="app-chart">
+                    <div class="app-chart-plot">
+                        <ol class="app-chart-bars">
+                            {% for day, count in {'02/12': 6, '03/12': 9, '04/12': 4, '05/12': 0, '06/12': 0, '07/12': 11, '08/12': 8, '09/12': 14, '10/12': 7, '11/12': 10, '12/12': 0, '13/12': 3, '14/12': 12, '15/12': 5} %}
+                                <li class="app-chart-bar" style="--app-chart-value: {{ (count * 100 / 16)|round }}%"{% if count >= 12 %} data-tone="danger"{% endif %}>
+                                    <span class="app-chart-label{{ loop.index is even ? ' app-sr-only' : '' }}">{{ day }}</span>
+                                    <span class="app-chart-value">{{ 'styleguide.chart.unit'|trans({'%count%': count}, 'design_system') }}</span>
+                                </li>
+                            {% endfor %}
+                        </ol>
+                        <div class="app-chart-line" data-tone="danger" style="--app-chart-value: 75%"><span>{{ 'styleguide.chart.line'|trans({}, 'design_system') }}</span></div>
+                    </div>
+                    <figcaption class="app-muted">{{ 'styleguide.chart.caption'|trans({}, 'design_system') }}</figcaption>
+                </figure>
             </div>
         </section>
 

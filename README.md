@@ -240,7 +240,7 @@ et un code à six chiffres cesse de ressembler à un champ qui en attendrait tre
 
 Boutons, cartes, étiquettes, formulaires, champs accolés, cases à cocher, boutons radio,
 interrupteurs, contrôle segmenté, tableaux triables, listes d'objets avec leur action,
-messages, chiffres clés et leur pastille, barre de progression,
+messages, chiffres clés et leur pastille, barre de progression, graphique en barres,
 listes de définitions, état vide, fil d'étapes, fenêtre modale, menu déroulant, accordéon,
 navigation principale et latérale, fil d'Ariane, onglets, pagination, avatar et initiales, grilles. Le
 préfixe `app-` se renomme d'un remplacement, dans `public/` et dans
@@ -270,6 +270,35 @@ Des initiales sur un aplat distinguent deux noms voisins : `<span class="app-ava
 data-size="sm">CL</span>`. Une étiquette qui dit un état — en ligne, en panne — prend un point en
 tête avec `data-variant="dot"`. Une jauge que l'on compare d'une ligne à l'autre s'épaissit avec
 `data-size="lg"`.
+
+### Un graphique en barres
+
+Une série dans le temps — une dépense par jour, des dossiers par semaine — se trace en CSS seul,
+une barre par pas. L'écran calcule la hauteur de chaque barre en part de la plus haute valeur
+qu'il veut loger, et la pose comme l'avancement d'une jauge. Chaque barre garde son étiquette et
+sa valeur en texte : un lecteur d'écran lit la série comme une liste, et la valeur paraît dans une
+bulle au survol. Une étiquette que la largeur ne permet pas de montrer prend `app-sr-only`, et
+reste lue. Une ligne de repère — un plafond, un objectif — se pose à la même échelle, et
+`data-tone` colore une barre comme une ligne.
+
+```twig
+<figure class="app-chart">
+    <div class="app-chart-plot">
+        <ol class="app-chart-bars">
+            <li class="app-chart-bar" style="--app-chart-value: 42%">
+                <span class="app-chart-label">17/12</span>
+                <span class="app-chart-value">0,0336 USD</span>
+            </li>
+            <li class="app-chart-bar" style="--app-chart-value: 100%" data-tone="danger">…</li>
+        </ol>
+        <div class="app-chart-line" data-tone="danger" style="--app-chart-value: 80%"><span>Plafond 0,05 USD</span></div>
+    </div>
+    <figcaption>Dépense par jour, sur trente jours.</figcaption>
+</figure>
+```
+
+Le graphique ne calcule rien : quelle échelle, quels jours étiqueter, quelle barre colorer, c'est
+l'écran qui le décide.
 
 ### Des chiffres qui s'alignent
 

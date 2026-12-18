@@ -227,6 +227,10 @@ styleguide:
         label: Avancement du traitement
         late: Dossiers traités dans les délais
         full: Espace occupé sur le disque
+    chart:
+        caption: "Dossiers ouverts chaque jour, sur deux semaines. Le jour qui passe l'objectif est en rouge."
+        line: Objectif de 12
+        unit: "%count% dossiers"
 
     form:
         text: Champ texte

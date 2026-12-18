@@ -1105,6 +1105,135 @@ fieldset.app-field {
     height: var(--app-space-lg);
 }
 
+/* ═══ Graphique en barres ═════════════════════════════════════════════════════════════ */
+
+/* Une série dans le temps, une barre par pas. La hauteur se pose sur l'instance, en part de la
+   valeur la plus haute que l'écran veut loger : `style="--app-chart-value: 42%"`, comme
+   l'avancement d'une jauge. Chaque barre garde son étiquette et sa valeur en texte : c'est ce
+   qu'un lecteur d'écran lit, et la valeur paraît au-dessus de la barre survolée. Une étiquette
+   que la largeur ne permet pas de montrer porte `app-sr-only` : elle reste lue, sans s'afficher.
+
+   Une ligne de repère — un plafond, un objectif — se pose dans la zone du tracé, à la même
+   échelle que les barres ; `data-tone` la colore. */
+.app-chart {
+    margin: 0;
+}
+
+.app-chart-plot {
+    position: relative;
+    height: calc(var(--app-space-3xl) * 3);
+    /* La bulle de la barre la plus haute dépasse du tracé, et les étiquettes pendent dessous :
+       l'une et les autres ont leur place réservée, pour ne rien couvrir autour. */
+    margin-top: calc(var(--app-text-xs) * var(--app-leading) + var(--app-space-sm));
+    margin-bottom: calc(var(--app-text-xs) * var(--app-leading) + var(--app-space-xs));
+    border-bottom: var(--app-line-width) solid var(--app-line-control);
+}
+
+.app-chart-bars {
+    display: flex;
+    align-items: stretch;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.app-chart-bar {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.app-chart-bar::before {
+    content: "";
+    position: absolute;
+    /* L'écart entre deux barres est pris sur chacune, en part de sa largeur : il suit leur
+       nombre, et quatre-vingt-dix jours tiennent encore sur un téléphone. */
+    inset-inline: 12%;
+    bottom: 0;
+    /* Le repli rend visible la barre dont l'écran a oublié de poser la valeur. */
+    height: var(--app-chart-value, 0%);
+    border-radius: calc(var(--app-radius-ui) * .5) calc(var(--app-radius-ui) * .5) 0 0;
+    background: var(--app-accent-fill);
+    transition: background-color var(--app-speed) var(--app-ease);
+}
+
+.app-chart-bar:hover::before {
+    background: var(--app-accent-fill-hover);
+}
+
+.app-chart-bar[data-tone]::before {
+    background: var(--app-tone);
+}
+
+.app-chart-label {
+    position: absolute;
+    top: calc(100% + var(--app-space-xs));
+    left: 50%;
+    translate: -50% 0;
+    font-size: var(--app-text-xs);
+    line-height: var(--app-leading);
+    color: var(--app-ink-muted);
+    white-space: nowrap;
+}
+
+/* Cachée comme `app-sr-only`, et non retirée : la valeur se lit avant d'être survolée. */
+.app-chart-value {
+    position: absolute;
+    bottom: calc(var(--app-chart-value, 0%) + var(--app-space-2xs));
+    left: 50%;
+    z-index: var(--app-z-tooltip);
+    translate: -50% 0;
+    padding: var(--app-space-2xs) var(--app-space-xs);
+    border-radius: var(--app-radius-ui);
+    font-size: var(--app-text-xs);
+    line-height: var(--app-leading);
+    color: var(--app-tooltip-ink);
+    background: var(--app-tooltip-bg);
+    white-space: nowrap;
+    pointer-events: none;
+    clip-path: inset(50%);
+}
+
+.app-chart-bar:hover .app-chart-value {
+    clip-path: none;
+}
+
+/* Au bord du tracé, la bulle s'aligne sur la barre au lieu de déborder du bloc. */
+.app-chart-bar:first-child .app-chart-value {
+    left: 0;
+    translate: none;
+}
+
+.app-chart-bar:last-child .app-chart-value {
+    left: auto;
+    right: 0;
+    translate: none;
+}
+
+.app-chart-line {
+    position: absolute;
+    inset-inline: 0;
+    bottom: var(--app-chart-value, 0%);
+    border-top: var(--app-line-width) dashed var(--app-line-control);
+    pointer-events: none;
+}
+
+.app-chart-line[data-tone] {
+    border-top-color: var(--app-tone);
+}
+
+.app-chart-line > span {
+    position: absolute;
+    right: 0;
+    bottom: var(--app-space-2xs);
+    padding-inline: var(--app-space-2xs);
+    font-size: var(--app-text-xs);
+    line-height: var(--app-leading);
+    color: var(--app-ink-soft);
+    background: var(--app-card-bg);
+}
+
 /* ═══ Fil d'étapes ═════════════════════════════════════════════════════════════════════ */
 
 /* Où l'on en est dans une suite d'écrans. L'étape courante se marque par `aria-current="step"`

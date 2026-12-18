@@ -148,6 +148,10 @@ PAIRS = [
  ('barre du haut : discret','ink-soft',     'header-bg',   4.5),
  ('onglet en cours',        'accent-ink',   'header-bg',   4.5),
  # L'aplat de l'action principale peut différer de l'accent — un dégradé, par exemple.
+ # Une barre de graphique est une forme qui porte une valeur : le seuil d'un objet graphique,
+ # sur la carte comme sur le bloc qui l'accueille.
+ ('barre de graphique / carte', 'accent-fill', 'surface',         3.0),
+ ('barre de graphique / bloc',  'accent-fill', 'card-bg',         3.0),
  ('action principale',          'on-accent', 'accent-fill',       4.5),
  ('action principale survolée', 'on-accent', 'accent-fill-hover', 4.5),
 ]
