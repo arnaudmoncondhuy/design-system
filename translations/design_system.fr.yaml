@@ -388,6 +388,10 @@ styleguide:
         toast_danger: Échec
         copy: Bouton copier
         copy_label: Lien de partage
+        select: Cocher plusieurs lignes
+        select_all: Tout cocher
+        select_name: Nom
+        select_action: Supprimer la sélection
         unsaved: Modifications non enregistrées
         unsaved_notice: Modifications non enregistrées
         unsaved_label: Nom du client

@@ -1289,6 +1289,32 @@
                     </div>
                 </div>
 
+                {# Cocher plusieurs lignes : la case de tête coche tout, le bouton attend une ligne. #}
+                <form class="app-card" method="get" action="#feedback" onsubmit="return false" data-controller="select">
+                    <h3>{{ 'styleguide.feedback.select'|trans({}, 'design_system') }}</h3>
+                    <div class="app-table-wrap">
+                        <table class="app-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col"><label class="app-check"><input type="checkbox" hidden data-select-target="all" data-action="select#toggleAll" aria-label="{{ 'styleguide.feedback.select_all'|trans({}, 'design_system') }}"></label></th>
+                                    <th scope="col">{{ 'styleguide.feedback.select_name'|trans({}, 'design_system') }}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for name in ['Devis Martin', 'Relance Durand', 'Panne imprimante'] %}
+                                    <tr>
+                                        <td><label class="app-check"><input type="checkbox" name="sg-select[]" value="{{ loop.index }}" data-select-target="item" data-action="select#refresh" aria-label="{{ name }}"></label></td>
+                                        <td>{{ name }}</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="app-sg-demo">
+                        <button type="submit" class="app-btn" data-tone="danger" data-select-target="action">{{ 'styleguide.feedback.select_action'|trans({}, 'design_system') }} (<span data-select-target="count">0</span>)</button>
+                    </div>
+                </form>
+
                 {# L'alerte avant de quitter : changer un champ, puis suivre un lien du menu. #}
                 <form class="app-card" method="get" data-controller="unsaved"
                       data-unsaved-question-value="{{ 'confirm.unsaved'|trans({}, 'design_system') }}">

@@ -594,7 +594,7 @@ lui-même ni de la façon dont la réponse arrive : c'est l'affaire de l'applica
 
 ### Les comportements
 
-Neuf gestes que chaque application finit par écrire, et que le navigateur ne fait pas seul. Chacun
+Dix gestes que chaque application finit par écrire, et que le navigateur ne fait pas seul. Chacun
 s'enregistre sous le nom de son fichier, comme `menu` ou `dialog`.
 
 | Comportement | Ce qu'il fait | Où le poser |
@@ -607,6 +607,7 @@ s'enregistre sous le nom de son fichier, comme `menu` ou `dialog`.
 | `confirm` | pose une question avant une action qui ne se rattrape pas | un formulaire ou un lien |
 | `unsaved` | prévient avant de quitter un formulaire dont les modifications ne sont pas enregistrées | le formulaire |
 | `copy` | copie un texte dans le presse-papiers, et le dit sur le bouton | le bouton, ou ce qui contient le bouton et le texte |
+| `select` | coche plusieurs lignes d'une liste, ou toutes d'un coup, pour agir sur elles ensemble | le formulaire qui contient la liste et ses boutons |
 | `chat` | fait grandir le champ, envoie sur Entrée et suit le fil tant qu'on est en bas | ce qui contient le fil et le champ |
 
 ```twig
@@ -638,6 +639,17 @@ s'enregistre sous le nom de son fichier, comme `menu` ou `dialog`.
     <svg data-copy-target="doneIcon" hidden …>…</svg>
     <span data-copy-target="label" aria-live="polite">{{ 'copy.label'|trans({}, 'design_system') }}</span>
 </button>
+
+{# Cocher plusieurs lignes : la case de tête, cachée sans script, coche tout ; le bouton reste
+   grisé tant qu'aucune ligne ne l'est, et dit combien le sont. #}
+<form method="post" data-controller="select">
+    <input type="checkbox" hidden data-select-target="all" data-action="select#toggleAll" aria-label="Tout cocher">
+    <input type="checkbox" name="ids[]" value="12" data-select-target="item" data-action="select#refresh">
+    …
+    <button type="submit" class="app-btn" data-tone="danger" data-select-target="action">
+        Supprimer (<span data-select-target="count">0</span>)
+    </button>
+</form>
 
 {# Rechargé chaque minute ; 15 secondes sans valeur. #}
 <turbo-frame id="etat" data-controller="autorefresh" data-autorefresh-interval-value="60000">…</turbo-frame>

@@ -1627,6 +1627,11 @@ fieldset.app-field {
     overflow-wrap: anywhere;
 }
 
+/* Un message fait d'une pièce jointe seule n'a rien à dire : sa bulle ne se montre pas. */
+.app-chat-bubble:empty {
+    display: none;
+}
+
 .app-chat-turn[data-side="end"] .app-chat-bubble {
     border-color: transparent;
     background: var(--app-accent-soft);
